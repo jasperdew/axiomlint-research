@@ -20,8 +20,9 @@ def concordance(t, col, w):
     return np.divide(num, den, out=np.full_like(num, np.nan), where=den > 0)
 
 
-def analyze(model):
-    d = pd.read_csv(P / f"fixed_{model}.csv")
+def analyze(model, d=None):
+    if d is None:
+        d = pd.read_csv(P / f"fixed_{model}.csv")
     src = pd.DataFrame(panel())
     pd.testing.assert_frame_equal(src, d[src.columns])
     assert len(d) == 576 and np.isfinite(d.base).all()
