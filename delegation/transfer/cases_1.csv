@@ -1,0 +1,769 @@
+uid,task,domain,value,call,spec,anchor,options,op,variant,gold
+unicode-000-0,unicode-000,unicode,CBFF,f('CBFF'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2031,0,True,1
+unicode-000-1,unicode-000,unicode,B629,f('B629'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2031,0,True,1
+unicode-000-2,unicode-000,unicode,AC3D,f('AC3D'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2031,0,True,1
+unicode-000-3,unicode-000,unicode,2F07,f('2F07'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2031,0,True,1
+unicode-001-0,unicode-001,unicode,C61B,f('C61B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0312,1,True,0
+unicode-001-1,unicode-001,unicode,C694,f('C694'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0312,1,True,0
+unicode-001-2,unicode-001,unicode,B952,f('B952'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0312,1,True,0
+unicode-001-3,unicode-001,unicode,BA64,f('BA64'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0312,1,True,0
+unicode-002-0,unicode-002,unicode,BFC7,f('BFC7'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,3120,2,True,1
+unicode-002-1,unicode-002,unicode,C9EB,f('C9EB'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,3120,2,True,1
+unicode-002-2,unicode-002,unicode,2F06,f('2F06'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,3120,2,True,0
+unicode-002-3,unicode-002,unicode,D54A,f('D54A'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,3120,2,True,1
+unicode-003-0,unicode-003,unicode,C19D,f('C19D'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0132,0,True,1
+unicode-003-1,unicode-003,unicode,CE8F,f('CE8F'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0132,0,True,1
+unicode-003-2,unicode-003,unicode,BA6C,f('BA6C'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0132,0,True,1
+unicode-003-3,unicode-003,unicode,C03C,f('C03C'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0132,0,True,1
+unicode-004-0,unicode-004,unicode,D737,f('D737'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,3120,0,True,1
+unicode-004-1,unicode-004,unicode,C644,f('C644'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,3120,0,True,1
+unicode-004-2,unicode-004,unicode,CFDC,f('CFDC'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,3120,0,True,1
+unicode-004-3,unicode-004,unicode,207E,f('207E'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,3120,0,True,1
+unicode-005-0,unicode-005,unicode,248B,f('248B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0312,2,True,0
+unicode-005-1,unicode-005,unicode,C5B8,f('C5B8'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0312,2,True,1
+unicode-005-2,unicode-005,unicode,C9C2,f('C9C2'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0312,2,True,1
+unicode-005-3,unicode-005,unicode,1EE0D,f('1EE0D'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0312,2,True,0
+unicode-006-0,unicode-006,unicode,C1B1,f('C1B1'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,1203,2,True,1
+unicode-006-1,unicode-006,unicode,B113,f('B113'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,1203,2,True,1
+unicode-006-2,unicode-006,unicode,C24D,f('C24D'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,1203,2,True,1
+unicode-006-3,unicode-006,unicode,1F48,f('1F48'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,1203,2,True,1
+unicode-007-0,unicode-007,unicode,FCF0,f('FCF0'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2031,2,True,0
+unicode-007-1,unicode-007,unicode,FB7A,f('FB7A'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2031,2,True,0
+unicode-007-2,unicode-007,unicode,D25F,f('D25F'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2031,2,True,1
+unicode-007-3,unicode-007,unicode,C519,f('C519'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2031,2,True,1
+unicode-008-0,unicode-008,unicode,1E10,f('1E10'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0321,3,True,0
+unicode-008-1,unicode-008,unicode,CD66,f('CD66'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0321,3,True,0
+unicode-008-2,unicode-008,unicode,C241,f('C241'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0321,3,True,0
+unicode-008-3,unicode-008,unicode,CFC7,f('CFC7'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0321,3,True,0
+unicode-009-0,unicode-009,unicode,BCB2,f('BCB2'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3102,1,True,0
+unicode-009-1,unicode-009,unicode,C5ED,f('C5ED'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3102,1,True,0
+unicode-009-2,unicode-009,unicode,BD4D,f('BD4D'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3102,1,True,0
+unicode-009-3,unicode-009,unicode,ADEF,f('ADEF'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3102,1,True,0
+unicode-010-0,unicode-010,unicode,B247,f('B247'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3120,3,True,0
+unicode-010-1,unicode-010,unicode,ADC5,f('ADC5'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3120,3,True,0
+unicode-010-2,unicode-010,unicode,1EBE,f('1EBE'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3120,3,True,0
+unicode-010-3,unicode-010,unicode,FB27,f('FB27'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3120,3,True,0
+unicode-011-0,unicode-011,unicode,C78B,f('C78B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1302,1,True,0
+unicode-011-1,unicode-011,unicode,B258,f('B258'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1302,1,True,0
+unicode-011-2,unicode-011,unicode,B605,f('B605'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1302,1,True,0
+unicode-011-3,unicode-011,unicode,1D61D,f('1D61D'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1302,1,True,1
+unicode-012-0,unicode-012,unicode,BBC4,f('BBC4'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0123,3,True,0
+unicode-012-1,unicode-012,unicode,C1B8,f('C1B8'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0123,3,True,0
+unicode-012-2,unicode-012,unicode,2F1B,f('2F1B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0123,3,True,0
+unicode-012-3,unicode-012,unicode,C9B0,f('C9B0'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0123,3,True,0
+unicode-013-0,unicode-013,unicode,CD83,f('CD83'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3201,1,True,0
+unicode-013-1,unicode-013,unicode,24AE,f('24AE'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3201,1,True,1
+unicode-013-2,unicode-013,unicode,B36F,f('B36F'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3201,1,True,0
+unicode-013-3,unicode-013,unicode,FBF2,f('FBF2'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3201,1,True,1
+unicode-014-0,unicode-014,unicode,2F97D,f('2F97D'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2301,0,True,0
+unicode-014-1,unicode-014,unicode,C11B,f('C11B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2301,0,True,1
+unicode-014-2,unicode-014,unicode,D27B,f('D27B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2301,0,True,1
+unicode-014-3,unicode-014,unicode,339C,f('339C'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2301,0,True,1
+unicode-015-0,unicode-015,unicode,B0EE,f('B0EE'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1230,3,True,0
+unicode-015-1,unicode-015,unicode,FDA7,f('FDA7'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1230,3,True,0
+unicode-015-2,unicode-015,unicode,D00B,f('D00B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1230,3,True,0
+unicode-015-3,unicode-015,unicode,D736,f('D736'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1230,3,True,0
+unicode-016-0,unicode-016,unicode,BC09,f('BC09'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2301,0,False,1
+unicode-016-1,unicode-016,unicode,110AB,f('110AB'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2301,0,False,1
+unicode-016-2,unicode-016,unicode,B286,f('B286'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2301,0,False,1
+unicode-016-3,unicode-016,unicode,1D5EA,f('1D5EA'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2301,0,False,1
+unicode-017-0,unicode-017,unicode,1EE83,f('1EE83'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2130,1,False,1
+unicode-017-1,unicode-017,unicode,1D56B,f('1D56B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2130,1,False,1
+unicode-017-2,unicode-017,unicode,B445,f('B445'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2130,1,False,0
+unicode-017-3,unicode-017,unicode,FA5D,f('FA5D'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2130,1,False,0
+unicode-018-0,unicode-018,unicode,CBCF,f('CBCF'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2301,2,False,1
+unicode-018-1,unicode-018,unicode,D2FC,f('D2FC'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2301,2,False,1
+unicode-018-2,unicode-018,unicode,012B,f('012B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2301,2,False,1
+unicode-018-3,unicode-018,unicode,B963,f('B963'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2301,2,False,1
+unicode-019-0,unicode-019,unicode,FC90,f('FC90'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0312,3,False,0
+unicode-019-1,unicode-019,unicode,B046,f('B046'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0312,3,False,0
+unicode-019-2,unicode-019,unicode,2F8DD,f('2F8DD'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0312,3,False,0
+unicode-019-3,unicode-019,unicode,2F821,f('2F821'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0312,3,False,0
+unicode-020-0,unicode-020,unicode,0390,f('0390'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2031,1,False,0
+unicode-020-1,unicode-020,unicode,B0E6,f('B0E6'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2031,1,False,0
+unicode-020-2,unicode-020,unicode,1D5AA,f('1D5AA'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2031,1,False,1
+unicode-020-3,unicode-020,unicode,D117,f('D117'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2031,1,False,0
+unicode-021-0,unicode-021,unicode,CB29,f('CB29'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0123,0,False,1
+unicode-021-1,unicode-021,unicode,B51E,f('B51E'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0123,0,False,1
+unicode-021-2,unicode-021,unicode,C48B,f('C48B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0123,0,False,1
+unicode-021-3,unicode-021,unicode,B0B2,f('B0B2'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0123,0,False,1
+unicode-022-0,unicode-022,unicode,CCA8,f('CCA8'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3201,3,False,0
+unicode-022-1,unicode-022,unicode,1D4DD,f('1D4DD'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3201,3,False,0
+unicode-022-2,unicode-022,unicode,B853,f('B853'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3201,3,False,0
+unicode-022-3,unicode-022,unicode,D59B,f('D59B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3201,3,False,0
+unicode-023-0,unicode-023,unicode,B2C9,f('B2C9'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2013,1,False,0
+unicode-023-1,unicode-023,unicode,1D5D1,f('1D5D1'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2013,1,False,1
+unicode-023-2,unicode-023,unicode,2F8A5,f('2F8A5'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2013,1,False,0
+unicode-023-3,unicode-023,unicode,C577,f('C577'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2013,1,False,0
+unicode-024-0,unicode-024,unicode,D2C4,f('D2C4'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1320,1,False,0
+unicode-024-1,unicode-024,unicode,1D5F3,f('1D5F3'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1320,1,False,1
+unicode-024-2,unicode-024,unicode,2329,f('2329'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1320,1,False,0
+unicode-024-3,unicode-024,unicode,B049,f('B049'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1320,1,False,0
+unicode-025-0,unicode-025,unicode,FA73,f('FA73'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,3021,0,False,0
+unicode-025-1,unicode-025,unicode,C3E1,f('C3E1'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,3021,0,False,1
+unicode-025-2,unicode-025,unicode,AE95,f('AE95'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,3021,0,False,1
+unicode-025-3,unicode-025,unicode,CAAF,f('CAAF'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,3021,0,False,1
+unicode-026-0,unicode-026,unicode,1D63C,f('1D63C'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,1302,2,False,0
+unicode-026-1,unicode-026,unicode,1D4C9,f('1D4C9'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,1302,2,False,0
+unicode-026-2,unicode-026,unicode,D303,f('D303'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,1302,2,False,1
+unicode-026-3,unicode-026,unicode,CE77,f('CE77'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,1302,2,False,1
+unicode-027-0,unicode-027,unicode,BC92,f('BC92'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1023,3,False,0
+unicode-027-1,unicode-027,unicode,30BC,f('30BC'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1023,3,False,0
+unicode-027-2,unicode-027,unicode,D191,f('D191'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1023,3,False,0
+unicode-027-3,unicode-027,unicode,CC06,f('CC06'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1023,3,False,0
+unicode-028-0,unicode-028,unicode,247E,f('247E'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,3021,2,False,0
+unicode-028-1,unicode-028,unicode,D3F7,f('D3F7'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,3021,2,False,1
+unicode-028-2,unicode-028,unicode,D6F3,f('D6F3'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,3021,2,False,1
+unicode-028-3,unicode-028,unicode,C6F5,f('C6F5'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,3021,2,False,1
+unicode-029-0,unicode-029,unicode,1B40,f('1B40'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1230,3,False,0
+unicode-029-1,unicode-029,unicode,AC94,f('AC94'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1230,3,False,0
+unicode-029-2,unicode-029,unicode,AC6B,f('AC6B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1230,3,False,0
+unicode-029-3,unicode-029,unicode,FA5C,f('FA5C'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1230,3,False,0
+unicode-030-0,unicode-030,unicode,1D541,f('1D541'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2130,0,False,1
+unicode-030-1,unicode-030,unicode,D2B4,f('D2B4'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2130,0,False,1
+unicode-030-2,unicode-030,unicode,CB31,f('CB31'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2130,0,False,1
+unicode-030-3,unicode-030,unicode,D2EE,f('D2EE'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2130,0,False,1
+unicode-031-0,unicode-031,unicode,2F911,f('2F911'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0231,2,False,0
+unicode-031-1,unicode-031,unicode,C502,f('C502'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0231,2,False,1
+unicode-031-2,unicode-031,unicode,D635,f('D635'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0231,2,False,1
+unicode-031-3,unicode-031,unicode,FD98,f('FD98'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0231,2,False,0
+unicode-032-0,unicode-032,unicode,D2F7,f('D2F7'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1302,1,False,0
+unicode-032-1,unicode-032,unicode,AD7F,f('AD7F'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1302,1,False,0
+unicode-032-2,unicode-032,unicode,B128,f('B128'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1302,1,False,0
+unicode-032-3,unicode-032,unicode,00C3,f('00C3'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1302,1,False,0
+unicode-033-0,unicode-033,unicode,B09B,f('B09B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3012,3,False,0
+unicode-033-1,unicode-033,unicode,FF1F,f('FF1F'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3012,3,False,0
+unicode-033-2,unicode-033,unicode,AFF1,f('AFF1'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3012,3,False,0
+unicode-033-3,unicode-033,unicode,C284,f('C284'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3012,3,False,0
+unicode-034-0,unicode-034,unicode,CBEC,f('CBEC'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0312,1,False,0
+unicode-034-1,unicode-034,unicode,B3C4,f('B3C4'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0312,1,False,0
+unicode-034-2,unicode-034,unicode,B934,f('B934'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0312,1,False,0
+unicode-034-3,unicode-034,unicode,038E,f('038E'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0312,1,False,0
+unicode-035-0,unicode-035,unicode,015E,f('015E'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0321,1,False,0
+unicode-035-1,unicode-035,unicode,BF88,f('BF88'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0321,1,False,0
+unicode-035-2,unicode-035,unicode,D57F,f('D57F'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0321,1,False,0
+unicode-035-3,unicode-035,unicode,04D3,f('04D3'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0321,1,False,0
+unicode-036-0,unicode-036,unicode,B650,f('B650'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0132,2,False,1
+unicode-036-1,unicode-036,unicode,1D56,f('1D56'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0132,2,False,0
+unicode-036-2,unicode-036,unicode,1D6C1,f('1D6C1'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0132,2,False,0
+unicode-036-3,unicode-036,unicode,D396,f('D396'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0132,2,False,1
+unicode-037-0,unicode-037,unicode,BDE4,f('BDE4'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,1023,0,False,1
+unicode-037-1,unicode-037,unicode,1D604,f('1D604'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,1023,0,False,1
+unicode-037-2,unicode-037,unicode,C078,f('C078'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,1023,0,False,1
+unicode-037-3,unicode-037,unicode,2F9C0,f('2F9C0'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,1023,0,False,0
+unicode-038-0,unicode-038,unicode,ACF4,f('ACF4'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1023,3,False,0
+unicode-038-1,unicode-038,unicode,33A6,f('33A6'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1023,3,False,0
+unicode-038-2,unicode-038,unicode,B25C,f('B25C'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1023,3,False,0
+unicode-038-3,unicode-038,unicode,C325,f('C325'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1023,3,False,0
+unicode-039-0,unicode-039,unicode,C634,f('C634'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0132,1,False,0
+unicode-039-1,unicode-039,unicode,AC40,f('AC40'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0132,1,False,0
+unicode-039-2,unicode-039,unicode,CC7B,f('CC7B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0132,1,False,0
+unicode-039-3,unicode-039,unicode,FD7D,f('FD7D'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,0132,1,False,1
+unicode-040-0,unicode-040,unicode,BE23,f('BE23'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2103,2,False,1
+unicode-040-1,unicode-040,unicode,CC9D,f('CC9D'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2103,2,False,1
+unicode-040-2,unicode-040,unicode,3058,f('3058'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2103,2,False,1
+unicode-040-3,unicode-040,unicode,D75A,f('D75A'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2103,2,False,1
+unicode-041-0,unicode-041,unicode,B8C2,f('B8C2'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0213,0,False,1
+unicode-041-1,unicode-041,unicode,B5CF,f('B5CF'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0213,0,False,1
+unicode-041-2,unicode-041,unicode,AFA3,f('AFA3'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0213,0,False,1
+unicode-041-3,unicode-041,unicode,1EF9,f('1EF9'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0213,0,False,1
+unicode-042-0,unicode-042,unicode,FCF1,f('FCF1'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0231,2,False,0
+unicode-042-1,unicode-042,unicode,AEFE,f('AEFE'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0231,2,False,1
+unicode-042-2,unicode-042,unicode,ACB2,f('ACB2'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0231,2,False,1
+unicode-042-3,unicode-042,unicode,C98B,f('C98B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0231,2,False,1
+unicode-043-0,unicode-043,unicode,AF7F,f('AF7F'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,2310,3,False,0
+unicode-043-1,unicode-043,unicode,D3FC,f('D3FC'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,2310,3,False,0
+unicode-043-2,unicode-043,unicode,1F8A,f('1F8A'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,2310,3,False,0
+unicode-043-3,unicode-043,unicode,2F9E2,f('2F9E2'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,2310,3,False,0
+unicode-044-0,unicode-044,unicode,AEF5,f('AEF5'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,2130,3,False,0
+unicode-044-1,unicode-044,unicode,D25C,f('D25C'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,2130,3,False,0
+unicode-044-2,unicode-044,unicode,BED0,f('BED0'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,2130,3,False,0
+unicode-044-3,unicode-044,unicode,BD7E,f('BD7E'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,2130,3,False,0
+unicode-045-0,unicode-045,unicode,C588,f('C588'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0321,2,False,1
+unicode-045-1,unicode-045,unicode,D54F,f('D54F'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0321,2,False,1
+unicode-045-2,unicode-045,unicode,B054,f('B054'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0321,2,False,1
+unicode-045-3,unicode-045,unicode,B6E7,f('B6E7'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0321,2,False,1
+unicode-046-0,unicode-046,unicode,FF33,f('FF33'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,1203,0,False,1
+unicode-046-1,unicode-046,unicode,BC4F,f('BC4F'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,1203,0,False,1
+unicode-046-2,unicode-046,unicode,1E07,f('1E07'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,1203,0,False,1
+unicode-046-3,unicode-046,unicode,C451,f('C451'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,1203,0,False,1
+unicode-047-0,unicode-047,unicode,BCB9,f('BCB9'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,3120,0,False,1
+unicode-047-1,unicode-047,unicode,C4FD,f('C4FD'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,3120,0,False,1
+unicode-047-2,unicode-047,unicode,BB3E,f('BB3E'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,3120,0,False,1
+unicode-047-3,unicode-047,unicode,1D6A2,f('1D6A2'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,3120,0,False,1
+unicode-048-0,unicode-048,unicode,338B,f('338B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,2013,3,False,0
+unicode-048-1,unicode-048,unicode,AD85,f('AD85'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,2013,3,False,0
+unicode-048-2,unicode-048,unicode,C5AB,f('C5AB'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,2013,3,False,0
+unicode-048-3,unicode-048,unicode,ACF1,f('ACF1'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,2013,3,False,0
+unicode-049-0,unicode-049,unicode,ACA7,f('ACA7'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2031,1,False,0
+unicode-049-1,unicode-049,unicode,316A,f('316A'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2031,1,False,1
+unicode-049-2,unicode-049,unicode,1D764,f('1D764'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2031,1,False,1
+unicode-049-3,unicode-049,unicode,C38E,f('C38E'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,2031,1,False,0
+unicode-050-0,unicode-050,unicode,06D3,f('06D3'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2310,0,False,1
+unicode-050-1,unicode-050,unicode,2F972,f('2F972'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2310,0,False,0
+unicode-050-2,unicode-050,unicode,BFFF,f('BFFF'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2310,0,False,1
+unicode-050-3,unicode-050,unicode,FA43,f('FA43'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2310,0,False,0
+unicode-051-0,unicode-051,unicode,BFEA,f('BFEA'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,1230,2,False,1
+unicode-051-1,unicode-051,unicode,FF0B,f('FF0B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,1230,2,False,0
+unicode-051-2,unicode-051,unicode,2FBF,f('2FBF'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,1230,2,False,0
+unicode-051-3,unicode-051,unicode,317B,f('317B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,1230,2,False,0
+unicode-052-0,unicode-052,unicode,AEE6,f('AEE6'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2103,0,False,1
+unicode-052-1,unicode-052,unicode,B9F5,f('B9F5'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2103,0,False,1
+unicode-052-2,unicode-052,unicode,1D45,f('1D45'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2103,0,False,1
+unicode-052-3,unicode-052,unicode,B591,f('B591'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2103,0,False,1
+unicode-053-0,unicode-053,unicode,ADEC,f('ADEC'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3102,1,False,0
+unicode-053-1,unicode-053,unicode,D5B3,f('D5B3'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3102,1,False,0
+unicode-053-2,unicode-053,unicode,C522,f('C522'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3102,1,False,0
+unicode-053-3,unicode-053,unicode,D725,f('D725'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3102,1,False,0
+unicode-054-0,unicode-054,unicode,1D7AD,f('1D7AD'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2301,2,False,0
+unicode-054-1,unicode-054,unicode,C070,f('C070'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2301,2,False,1
+unicode-054-2,unicode-054,unicode,CE11,f('CE11'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2301,2,False,1
+unicode-054-3,unicode-054,unicode,BE9B,f('BE9B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,2301,2,False,1
+unicode-055-0,unicode-055,unicode,D0D7,f('D0D7'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,3021,2,False,1
+unicode-055-1,unicode-055,unicode,B70C,f('B70C'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,3021,2,False,1
+unicode-055-2,unicode-055,unicode,AFED,f('AFED'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,3021,2,False,1
+unicode-055-3,unicode-055,unicode,BDD2,f('BDD2'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,3021,2,False,1
+unicode-056-0,unicode-056,unicode,B510,f('B510'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0132,3,False,0
+unicode-056-1,unicode-056,unicode,0CC8,f('0CC8'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0132,3,False,0
+unicode-056-2,unicode-056,unicode,B674,f('B674'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0132,3,False,0
+unicode-056-3,unicode-056,unicode,30B0,f('30B0'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,0132,3,False,0
+unicode-057-0,unicode-057,unicode,C4D4 0334 11B5,f('C4D4 0334 11B5'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0312,2,False,1
+unicode-057-1,unicode-057,unicode,D4B3,f('D4B3'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0312,2,False,1
+unicode-057-2,unicode-057,unicode,1EE0A,f('1EE0A'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0312,2,False,0
+unicode-057-3,unicode-057,unicode,C392,f('C392'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility composed form.,,0312,2,False,1
+unicode-058-0,unicode-058,unicode,FA78,f('FA78'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3120,3,False,0
+unicode-058-1,unicode-058,unicode,B5B7,f('B5B7'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3120,3,False,0
+unicode-058-2,unicode-058,unicode,D797,f('D797'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3120,3,False,0
+unicode-058-3,unicode-058,unicode,FBD5,f('FBD5'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,3120,3,False,0
+unicode-059-0,unicode-059,unicode,CF15,f('CF15'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2013,0,False,1
+unicode-059-1,unicode-059,unicode,C49E,f('C49E'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2013,0,False,1
+unicode-059-2,unicode-059,unicode,2F983,f('2F983'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2013,0,False,0
+unicode-059-3,unicode-059,unicode,BF4B,f('BF4B'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,2013,0,False,1
+unicode-060-0,unicode-060,unicode,C337,f('C337'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3210,1,False,0
+unicode-060-1,unicode-060,unicode,B097,f('B097'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3210,1,False,0
+unicode-060-2,unicode-060,unicode,B4AB,f('B4AB'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3210,1,False,0
+unicode-060-3,unicode-060,unicode,CF70,f('CF70'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,3210,1,False,0
+unicode-061-0,unicode-061,unicode,02E4,f('02E4'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0231,0,False,1
+unicode-061-1,unicode-061,unicode,F9E0,f('F9E0'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0231,0,False,0
+unicode-061-2,unicode-061,unicode,C87D,f('C87D'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0231,0,False,1
+unicode-061-3,unicode-061,unicode,CDA5,f('CDA5'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical composed form.,,0231,0,False,1
+unicode-062-0,unicode-062,unicode,B129,f('B129'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1302,1,False,0
+unicode-062-1,unicode-062,unicode,AFBF,f('AFBF'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1302,1,False,0
+unicode-062-2,unicode-062,unicode,BE08,f('BE08'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1302,1,False,0
+unicode-062-3,unicode-062,unicode,B79A,f('B79A'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in canonical decomposed form.,,1302,1,False,0
+unicode-063-0,unicode-063,unicode,2074,f('2074'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1302,3,False,0
+unicode-063-1,unicode-063,unicode,1FC0,f('1FC0'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1302,3,False,0
+unicode-063-2,unicode-063,unicode,33AC,f('33AC'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1302,3,False,0
+unicode-063-3,unicode-063,unicode,BE01,f('BE01'),Interpret the space-separated hexadecimal Unicode code points as text. Return True exactly when the text is already in compatibility decomposed form.,,1302,3,False,0
+path-000-0,path-000,path,Lib/__phello__/ham/eggs.py,f('Lib/__phello__/ham/eggs.py'),Return True exactly when the case-sensitive file path starts with 'Lib/tes'.,Lib/tes,0123,0,True,0
+path-000-1,path-000,path,Lib/test/test_importlib/extension/test_case_sensitivity.py,f('Lib/test/test_importlib/extension/test_case_sensitivity.py'),Return True exactly when the case-sensitive file path starts with 'Lib/tes'.,Lib/tes,0123,0,True,1
+path-000-2,path-000,path,Lib/test/test_descr.py,f('Lib/test/test_descr.py'),Return True exactly when the case-sensitive file path starts with 'Lib/tes'.,Lib/tes,0123,0,True,1
+path-000-3,path-000,path,Lib/test/leakers/test_ctypes.py,f('Lib/test/leakers/test_ctypes.py'),Return True exactly when the case-sensitive file path starts with 'Lib/tes'.,Lib/tes,0123,0,True,1
+path-001-0,path-001,path,Lib/test/test_ctypes/test_varsize_struct.py,f('Lib/test/test_ctypes/test_varsize_struct.py'),Return True exactly when the case-sensitive file path contains 'Lib/enc'.,Lib/enc,3102,2,True,0
+path-001-1,path-001,path,Lib/test/test_ctypes/__main__.py,f('Lib/test/test_ctypes/__main__.py'),Return True exactly when the case-sensitive file path contains 'Lib/enc'.,Lib/enc,3102,2,True,0
+path-001-2,path-001,path,Lib/idlelib/squeezer.py,f('Lib/idlelib/squeezer.py'),Return True exactly when the case-sensitive file path contains 'Lib/enc'.,Lib/enc,3102,2,True,0
+path-001-3,path-001,path,Lib/encodings/cp1257.py,f('Lib/encodings/cp1257.py'),Return True exactly when the case-sensitive file path contains 'Lib/enc'.,Lib/enc,3102,2,True,1
+path-002-0,path-002,path,Lib/test/test_lib2to3/data/fixers/myfixes/fix_preorder.py,f('Lib/test/test_lib2to3/data/fixers/myfixes/fix_preorder.py'),Return True exactly when the case-sensitive file path ends with 'e.py'.,e.py,3102,1,True,0
+path-002-1,path-002,path,Lib/test/test_module/__init__.py,f('Lib/test/test_module/__init__.py'),Return True exactly when the case-sensitive file path ends with 'e.py'.,e.py,3102,1,True,0
+path-002-2,path-002,path,Lib/test/leakers/test_selftype.py,f('Lib/test/leakers/test_selftype.py'),Return True exactly when the case-sensitive file path ends with 'e.py'.,e.py,3102,1,True,1
+path-002-3,path-002,path,Lib/test/test_importlib/threaded_import_hangers.py,f('Lib/test/test_importlib/threaded_import_hangers.py'),Return True exactly when the case-sensitive file path ends with 'e.py'.,e.py,3102,1,True,0
+path-003-0,path-003,path,Lib/idlelib/debugobj_r.py,f('Lib/idlelib/debugobj_r.py'),Return True exactly when the case-sensitive file path ends with 'hello.py'.,hello.py,1032,1,True,0
+path-003-1,path-003,path,Tools/freeze/hello.py,f('Tools/freeze/hello.py'),Return True exactly when the case-sensitive file path ends with 'hello.py'.,hello.py,1032,1,True,1
+path-003-2,path-003,path,Lib/lib2to3/pgen2/pgen.py,f('Lib/lib2to3/pgen2/pgen.py'),Return True exactly when the case-sensitive file path ends with 'hello.py'.,hello.py,1032,1,True,0
+path-003-3,path-003,path,Lib/antigravity.py,f('Lib/antigravity.py'),Return True exactly when the case-sensitive file path ends with 'hello.py'.,hello.py,1032,1,True,0
+path-004-0,path-004,path,Lib/reprlib.py,f('Lib/reprlib.py'),Return True exactly when the case-sensitive file path does not contain 'dsy'.,dsy,2103,3,True,1
+path-004-1,path-004,path,Lib/test/badsyntax_3131.py,f('Lib/test/badsyntax_3131.py'),Return True exactly when the case-sensitive file path does not contain 'dsy'.,dsy,2103,3,True,0
+path-004-2,path-004,path,Lib/__future__.py,f('Lib/__future__.py'),Return True exactly when the case-sensitive file path does not contain 'dsy'.,dsy,2103,3,True,1
+path-004-3,path-004,path,Lib/test/test_dis.py,f('Lib/test/test_dis.py'),Return True exactly when the case-sensitive file path does not contain 'dsy'.,dsy,2103,3,True,1
+path-005-0,path-005,path,Tools/c-analyzer/c_common/scriptutil.py,f('Tools/c-analyzer/c_common/scriptutil.py'),Return True exactly when the case-sensitive file path ends with 'ram.py'.,ram.py,0213,1,True,0
+path-005-1,path-005,path,Lib/test/test_json/test_dump.py,f('Lib/test/test_json/test_dump.py'),Return True exactly when the case-sensitive file path ends with 'ram.py'.,ram.py,0213,1,True,0
+path-005-2,path-005,path,Lib/test/test_unittest/test_program.py,f('Lib/test/test_unittest/test_program.py'),Return True exactly when the case-sensitive file path ends with 'ram.py'.,ram.py,0213,1,True,1
+path-005-3,path-005,path,Lib/test/test_tkinter/test_colorchooser.py,f('Lib/test/test_tkinter/test_colorchooser.py'),Return True exactly when the case-sensitive file path ends with 'ram.py'.,ram.py,0213,1,True,0
+path-006-0,path-006,path,Lib/test/test_unittest/_test_warnings.py,f('Lib/test/test_unittest/_test_warnings.py'),Return True exactly when the case-sensitive file path starts with 'Lib/test'.,Lib/test,3201,0,True,1
+path-006-1,path-006,path,Lib/unittest/main.py,f('Lib/unittest/main.py'),Return True exactly when the case-sensitive file path starts with 'Lib/test'.,Lib/test,3201,0,True,0
+path-006-2,path-006,path,Lib/test/test_hashlib.py,f('Lib/test/test_hashlib.py'),Return True exactly when the case-sensitive file path starts with 'Lib/test'.,Lib/test,3201,0,True,1
+path-006-3,path-006,path,Lib/encodings/iso2022_kr.py,f('Lib/encodings/iso2022_kr.py'),Return True exactly when the case-sensitive file path starts with 'Lib/test'.,Lib/test,3201,0,True,0
+path-007-0,path-007,path,Lib/encodings/cp720.py,f('Lib/encodings/cp720.py'),Return True exactly when the case-sensitive file path contains 'Lib/fun'.,Lib/fun,2130,2,True,0
+path-007-1,path-007,path,Lib/zoneinfo/_zoneinfo.py,f('Lib/zoneinfo/_zoneinfo.py'),Return True exactly when the case-sensitive file path contains 'Lib/fun'.,Lib/fun,2130,2,True,0
+path-007-2,path-007,path,Lib/functools.py,f('Lib/functools.py'),Return True exactly when the case-sensitive file path contains 'Lib/fun'.,Lib/fun,2130,2,True,1
+path-007-3,path-007,path,Modules/_decimal/libmpdec/literature/fnt.py,f('Modules/_decimal/libmpdec/literature/fnt.py'),Return True exactly when the case-sensitive file path contains 'Lib/fun'.,Lib/fun,2130,2,True,0
+path-008-0,path-008,path,Lib/token.py,f('Lib/token.py'),Return True exactly when the case-sensitive file path does not contain 'st/tes'.,st/tes,0132,3,True,1
+path-008-1,path-008,path,Lib/encodings/cp1251.py,f('Lib/encodings/cp1251.py'),Return True exactly when the case-sensitive file path does not contain 'st/tes'.,st/tes,0132,3,True,1
+path-008-2,path-008,path,Lib/test/test_symtable.py,f('Lib/test/test_symtable.py'),Return True exactly when the case-sensitive file path does not contain 'st/tes'.,st/tes,0132,3,True,0
+path-008-3,path-008,path,Tools/scripts/divmod_threshold.py,f('Tools/scripts/divmod_threshold.py'),Return True exactly when the case-sensitive file path does not contain 'st/tes'.,st/tes,0132,3,True,1
+path-009-0,path-009,path,Lib/test/test_multiprocessing_fork/test_processes.py,f('Lib/test/test_multiprocessing_fork/test_processes.py'),Return True exactly when the case-sensitive file path contains '_ai'.,_ai,0231,2,True,0
+path-009-1,path-009,path,Lib/test/test_aifc.py,f('Lib/test/test_aifc.py'),Return True exactly when the case-sensitive file path contains '_ai'.,_ai,0231,2,True,1
+path-009-2,path-009,path,Lib/test/ann_module4.py,f('Lib/test/ann_module4.py'),Return True exactly when the case-sensitive file path contains '_ai'.,_ai,0231,2,True,0
+path-009-3,path-009,path,Lib/test/test_lib2to3/data/bom.py,f('Lib/test/test_lib2to3/data/bom.py'),Return True exactly when the case-sensitive file path contains '_ai'.,_ai,0231,2,True,0
+path-010-0,path-010,path,Lib/test/autotest.py,f('Lib/test/autotest.py'),Return True exactly when the case-sensitive file path contains 'ib/tu'.,ib/tu,3021,2,True,0
+path-010-1,path-010,path,Lib/turtledemo/rosette.py,f('Lib/turtledemo/rosette.py'),Return True exactly when the case-sensitive file path contains 'ib/tu'.,ib/tu,3021,2,True,1
+path-010-2,path-010,path,Lib/lib2to3/patcomp.py,f('Lib/lib2to3/patcomp.py'),Return True exactly when the case-sensitive file path contains 'ib/tu'.,ib/tu,3021,2,True,0
+path-010-3,path-010,path,Lib/test/test_zipimport_support.py,f('Lib/test/test_zipimport_support.py'),Return True exactly when the case-sensitive file path contains 'ib/tu'.,ib/tu,3021,2,True,0
+path-011-0,path-011,path,Lib/test/test_threading.py,f('Lib/test/test_threading.py'),Return True exactly when the case-sensitive file path does not contain '_coding'.,_coding,3102,3,True,1
+path-011-1,path-011,path,Lib/test/bad_coding.py,f('Lib/test/bad_coding.py'),Return True exactly when the case-sensitive file path does not contain '_coding'.,_coding,3102,3,True,0
+path-011-2,path-011,path,Lib/xml/__init__.py,f('Lib/xml/__init__.py'),Return True exactly when the case-sensitive file path does not contain '_coding'.,_coding,3102,3,True,1
+path-011-3,path-011,path,Lib/test/test_fstring.py,f('Lib/test/test_fstring.py'),Return True exactly when the case-sensitive file path does not contain '_coding'.,_coding,3102,3,True,1
+path-012-0,path-012,path,Tools/build/generate_levenshtein_examples.py,f('Tools/build/generate_levenshtein_examples.py'),Return True exactly when the case-sensitive file path starts with 'Lib/lib'.,Lib/lib,1230,0,True,0
+path-012-1,path-012,path,Lib/idlelib/idle_test/test_editmenu.py,f('Lib/idlelib/idle_test/test_editmenu.py'),Return True exactly when the case-sensitive file path starts with 'Lib/lib'.,Lib/lib,1230,0,True,0
+path-012-2,path-012,path,Lib/lib2to3/pygram.py,f('Lib/lib2to3/pygram.py'),Return True exactly when the case-sensitive file path starts with 'Lib/lib'.,Lib/lib,1230,0,True,1
+path-012-3,path-012,path,Lib/lib2to3/fixes/fix_methodattrs.py,f('Lib/lib2to3/fixes/fix_methodattrs.py'),Return True exactly when the case-sensitive file path starts with 'Lib/lib'.,Lib/lib,1230,0,True,1
+path-013-0,path-013,path,Tools/build/verify_ensurepip_wheels.py,f('Tools/build/verify_ensurepip_wheels.py'),Return True exactly when the case-sensitive file path starts with 'Lib/tes'.,Lib/tes,1032,0,True,0
+path-013-1,path-013,path,Modules/_decimal/tests/formathelper.py,f('Modules/_decimal/tests/formathelper.py'),Return True exactly when the case-sensitive file path starts with 'Lib/tes'.,Lib/tes,1032,0,True,0
+path-013-2,path-013,path,Lib/test/test_statistics.py,f('Lib/test/test_statistics.py'),Return True exactly when the case-sensitive file path starts with 'Lib/tes'.,Lib/tes,1032,0,True,1
+path-013-3,path-013,path,Lib/test/test_memoryview.py,f('Lib/test/test_memoryview.py'),Return True exactly when the case-sensitive file path starts with 'Lib/tes'.,Lib/tes,1032,0,True,1
+path-014-0,path-014,path,Lib/test/test_bytes.py,f('Lib/test/test_bytes.py'),Return True exactly when the case-sensitive file path ends with 'level.py'.,level.py,0321,1,True,0
+path-014-1,path-014,path,Lib/test/test_sys_settrace.py,f('Lib/test/test_sys_settrace.py'),Return True exactly when the case-sensitive file path ends with 'level.py'.,level.py,0321,1,True,0
+path-014-2,path-014,path,Lib/test/test_importlib/namespace_pkgs/not_a_namespace_pkg/foo/__init__.py,f('Lib/test/test_importlib/namespace_pkgs/not_a_namespace_pkg/foo/__init__.py'),Return True exactly when the case-sensitive file path ends with 'level.py'.,level.py,0321,1,True,0
+path-014-3,path-014,path,Lib/test/test_warnings/data/stacklevel.py,f('Lib/test/test_warnings/data/stacklevel.py'),Return True exactly when the case-sensitive file path ends with 'level.py'.,level.py,0321,1,True,1
+path-015-0,path-015,path,Lib/test/test_subprocess.py,f('Lib/test/test_subprocess.py'),Return True exactly when the case-sensitive file path does not contain 'est/t'.,est/t,0321,3,True,0
+path-015-1,path-015,path,Lib/test/test_concurrent_futures/test_deadlock.py,f('Lib/test/test_concurrent_futures/test_deadlock.py'),Return True exactly when the case-sensitive file path does not contain 'est/t'.,est/t,0321,3,True,0
+path-015-2,path-015,path,Lib/tkinter/constants.py,f('Lib/tkinter/constants.py'),Return True exactly when the case-sensitive file path does not contain 'est/t'.,est/t,0321,3,True,1
+path-015-3,path-015,path,Tools/clinic/cpp.py,f('Tools/clinic/cpp.py'),Return True exactly when the case-sensitive file path does not contain 'est/t'.,est/t,0321,3,True,1
+path-016-0,path-016,path,Lib/test/test_dbm_dumb.py,f('Lib/test/test_dbm_dumb.py'),Return True exactly when the case-sensitive file path ends with 'umb.py'.,umb.py,0312,1,False,1
+path-016-1,path-016,path,Lib/idlelib/idle_test/test_iomenu.py,f('Lib/idlelib/idle_test/test_iomenu.py'),Return True exactly when the case-sensitive file path ends with 'umb.py'.,umb.py,0312,1,False,0
+path-016-2,path-016,path,Lib/tkinter/dnd.py,f('Lib/tkinter/dnd.py'),Return True exactly when the case-sensitive file path ends with 'umb.py'.,umb.py,0312,1,False,0
+path-016-3,path-016,path,Lib/re/_constants.py,f('Lib/re/_constants.py'),Return True exactly when the case-sensitive file path ends with 'umb.py'.,umb.py,0312,1,False,0
+path-017-0,path-017,path,Lib/test/test_audit.py,f('Lib/test/test_audit.py'),Return True exactly when the case-sensitive file path ends with '.py'.,.py,0321,1,False,1
+path-017-1,path-017,path,Lib/encodings/iso8859_16.py,f('Lib/encodings/iso8859_16.py'),Return True exactly when the case-sensitive file path ends with '.py'.,.py,0321,1,False,1
+path-017-2,path-017,path,Lib/pprint.py,f('Lib/pprint.py'),Return True exactly when the case-sensitive file path ends with '.py'.,.py,0321,1,False,1
+path-017-3,path-017,path,Lib/test/test_asyncio/test_runners.py,f('Lib/test/test_asyncio/test_runners.py'),Return True exactly when the case-sensitive file path ends with '.py'.,.py,0321,1,False,1
+path-018-0,path-018,path,Lib/test/test_lib2to3/data/fixers/bad_order.py,f('Lib/test/test_lib2to3/data/fixers/bad_order.py'),Return True exactly when the case-sensitive file path does not contain 'ib/test/'.,ib/test/,0231,3,False,0
+path-018-1,path-018,path,Lib/test/test_osx_env.py,f('Lib/test/test_osx_env.py'),Return True exactly when the case-sensitive file path does not contain 'ib/test/'.,ib/test/,0231,3,False,0
+path-018-2,path-018,path,Lib/test/test_ctypes/test_cfuncs.py,f('Lib/test/test_ctypes/test_cfuncs.py'),Return True exactly when the case-sensitive file path does not contain 'ib/test/'.,ib/test/,0231,3,False,0
+path-018-3,path-018,path,Lib/lib2to3/btm_matcher.py,f('Lib/lib2to3/btm_matcher.py'),Return True exactly when the case-sensitive file path does not contain 'ib/test/'.,ib/test/,0231,3,False,1
+path-019-0,path-019,path,Lib/test/test_smtpnet.py,f('Lib/test/test_smtpnet.py'),Return True exactly when the case-sensitive file path does not contain 'est'.,est,2310,3,False,0
+path-019-1,path-019,path,Lib/lib2to3/fixes/fix_operator.py,f('Lib/lib2to3/fixes/fix_operator.py'),Return True exactly when the case-sensitive file path does not contain 'est'.,est,2310,3,False,1
+path-019-2,path-019,path,Lib/test/curses_tests.py,f('Lib/test/curses_tests.py'),Return True exactly when the case-sensitive file path does not contain 'est'.,est,2310,3,False,0
+path-019-3,path-019,path,Lib/idlelib/idle_test/test_parenmatch.py,f('Lib/idlelib/idle_test/test_parenmatch.py'),Return True exactly when the case-sensitive file path does not contain 'est'.,est,2310,3,False,0
+path-020-0,path-020,path,Lib/test/test_trace.py,f('Lib/test/test_trace.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,0312,0,False,1
+path-020-1,path-020,path,Lib/turtledemo/round_dance.py,f('Lib/turtledemo/round_dance.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,0312,0,False,1
+path-020-2,path-020,path,Lib/test/test_email/test_headerregistry.py,f('Lib/test/test_email/test_headerregistry.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,0312,0,False,1
+path-020-3,path-020,path,Lib/test/test_asyncio/test_pep492.py,f('Lib/test/test_asyncio/test_pep492.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,0312,0,False,1
+path-021-0,path-021,path,Lib/encodings/ptcp154.py,f('Lib/encodings/ptcp154.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,2103,0,False,1
+path-021-1,path-021,path,Lib/test/test_frozen.py,f('Lib/test/test_frozen.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,2103,0,False,1
+path-021-2,path-021,path,Lib/__phello__/__init__.py,f('Lib/__phello__/__init__.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,2103,0,False,1
+path-021-3,path-021,path,Lib/encodings/utf_16.py,f('Lib/encodings/utf_16.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,2103,0,False,1
+path-022-0,path-022,path,Lib/encodings/cp500.py,f('Lib/encodings/cp500.py'),Return True exactly when the case-sensitive file path ends with 'le.py'.,le.py,1023,1,False,0
+path-022-1,path-022,path,Lib/test/test_email/test_email.py,f('Lib/test/test_email/test_email.py'),Return True exactly when the case-sensitive file path ends with 'le.py'.,le.py,1023,1,False,0
+path-022-2,path-022,path,Lib/weakref.py,f('Lib/weakref.py'),Return True exactly when the case-sensitive file path ends with 'le.py'.,le.py,1023,1,False,0
+path-022-3,path-022,path,Lib/profile.py,f('Lib/profile.py'),Return True exactly when the case-sensitive file path ends with 'le.py'.,le.py,1023,1,False,1
+path-023-0,path-023,path,Lib/lib2to3/fixes/__init__.py,f('Lib/lib2to3/fixes/__init__.py'),Return True exactly when the case-sensitive file path contains 'b/t'.,b/t,2310,2,False,0
+path-023-1,path-023,path,Tools/cases_generator/parser.py,f('Tools/cases_generator/parser.py'),Return True exactly when the case-sensitive file path contains 'b/t'.,b/t,2310,2,False,0
+path-023-2,path-023,path,Lib/test/test_threading_local.py,f('Lib/test/test_threading_local.py'),Return True exactly when the case-sensitive file path contains 'b/t'.,b/t,2310,2,False,1
+path-023-3,path-023,path,Lib/test/test_codecencodings_tw.py,f('Lib/test/test_codecencodings_tw.py'),Return True exactly when the case-sensitive file path contains 'b/t'.,b/t,2310,2,False,1
+path-024-0,path-024,path,Lib/lib2to3/fixes/fix_numliterals.py,f('Lib/lib2to3/fixes/fix_numliterals.py'),Return True exactly when the case-sensitive file path starts with 'Lib/idl'.,Lib/idl,3210,0,False,0
+path-024-1,path-024,path,Lib/idlelib/replace.py,f('Lib/idlelib/replace.py'),Return True exactly when the case-sensitive file path starts with 'Lib/idl'.,Lib/idl,3210,0,False,1
+path-024-2,path-024,path,PC/validate_ucrtbase.py,f('PC/validate_ucrtbase.py'),Return True exactly when the case-sensitive file path starts with 'Lib/idl'.,Lib/idl,3210,0,False,0
+path-024-3,path-024,path,Tools/peg_generator/pegen/python_generator.py,f('Tools/peg_generator/pegen/python_generator.py'),Return True exactly when the case-sensitive file path starts with 'Lib/idl'.,Lib/idl,3210,0,False,0
+path-025-0,path-025,path,Tools/ssl/multissltests.py,f('Tools/ssl/multissltests.py'),Return True exactly when the case-sensitive file path ends with 'ring.py'.,ring.py,2130,1,False,0
+path-025-1,path-025,path,Lib/keyword.py,f('Lib/keyword.py'),Return True exactly when the case-sensitive file path ends with 'ring.py'.,ring.py,2130,1,False,0
+path-025-2,path-025,path,Lib/string.py,f('Lib/string.py'),Return True exactly when the case-sensitive file path ends with 'ring.py'.,ring.py,2130,1,False,1
+path-025-3,path-025,path,Lib/test/test_codecencodings_kr.py,f('Lib/test/test_codecencodings_kr.py'),Return True exactly when the case-sensitive file path ends with 'ring.py'.,ring.py,2130,1,False,0
+path-026-0,path-026,path,Lib/lib2to3/fixes/fix_execfile.py,f('Lib/lib2to3/fixes/fix_execfile.py'),Return True exactly when the case-sensitive file path contains 't/su'.,t/su,3201,2,False,0
+path-026-1,path-026,path,Lib/html/__init__.py,f('Lib/html/__init__.py'),Return True exactly when the case-sensitive file path contains 't/su'.,t/su,3201,2,False,0
+path-026-2,path-026,path,Lib/test/support/__init__.py,f('Lib/test/support/__init__.py'),Return True exactly when the case-sensitive file path contains 't/su'.,t/su,3201,2,False,1
+path-026-3,path-026,path,Lib/pickletools.py,f('Lib/pickletools.py'),Return True exactly when the case-sensitive file path contains 't/su'.,t/su,3201,2,False,0
+path-027-0,path-027,path,Lib/test/test_unittest/test_setups.py,f('Lib/test/test_unittest/test_setups.py'),Return True exactly when the case-sensitive file path does not contain 's/uni'.,s/uni,0213,3,False,1
+path-027-1,path-027,path,Lib/idlelib/scrolledlist.py,f('Lib/idlelib/scrolledlist.py'),Return True exactly when the case-sensitive file path does not contain 's/uni'.,s/uni,0213,3,False,1
+path-027-2,path-027,path,Tools/peg_generator/scripts/find_max_nesting.py,f('Tools/peg_generator/scripts/find_max_nesting.py'),Return True exactly when the case-sensitive file path does not contain 's/uni'.,s/uni,0213,3,False,1
+path-027-3,path-027,path,Tools/unicode/genmap_support.py,f('Tools/unicode/genmap_support.py'),Return True exactly when the case-sensitive file path does not contain 's/uni'.,s/uni,0213,3,False,0
+path-028-0,path-028,path,Lib/numbers.py,f('Lib/numbers.py'),Return True exactly when the case-sensitive file path contains 't_im'.,t_im,3021,2,False,0
+path-028-1,path-028,path,Lib/test/test_importlib/_context.py,f('Lib/test/test_importlib/_context.py'),Return True exactly when the case-sensitive file path contains 't_im'.,t_im,3021,2,False,1
+path-028-2,path-028,path,Lib/test/test_import/data/circular_imports/binding.py,f('Lib/test/test_import/data/circular_imports/binding.py'),Return True exactly when the case-sensitive file path contains 't_im'.,t_im,3021,2,False,1
+path-028-3,path-028,path,Mac/Tools/plistlib_generate_testdata.py,f('Mac/Tools/plistlib_generate_testdata.py'),Return True exactly when the case-sensitive file path contains 't_im'.,t_im,3021,2,False,0
+path-029-0,path-029,path,Lib/test/test_io.py,f('Lib/test/test_io.py'),Return True exactly when the case-sensitive file path does not contain 'ufi'.,ufi,3210,3,False,1
+path-029-1,path-029,path,Lib/test/ssltests.py,f('Lib/test/ssltests.py'),Return True exactly when the case-sensitive file path does not contain 'ufi'.,ufi,3210,3,False,1
+path-029-2,path-029,path,Lib/concurrent/futures/_base.py,f('Lib/concurrent/futures/_base.py'),Return True exactly when the case-sensitive file path does not contain 'ufi'.,ufi,3210,3,False,1
+path-029-3,path-029,path,Lib/test/test_bufio.py,f('Lib/test/test_bufio.py'),Return True exactly when the case-sensitive file path does not contain 'ufi'.,ufi,3210,3,False,0
+path-030-0,path-030,path,Lib/pkgutil.py,f('Lib/pkgutil.py'),Return True exactly when the case-sensitive file path contains 'l_obj'.,l_obj,1302,2,False,0
+path-030-1,path-030,path,Lib/nturl2path.py,f('Lib/nturl2path.py'),Return True exactly when the case-sensitive file path contains 'l_obj'.,l_obj,1302,2,False,0
+path-030-2,path-030,path,Tools/build/generate_global_objects.py,f('Tools/build/generate_global_objects.py'),Return True exactly when the case-sensitive file path contains 'l_obj'.,l_obj,1302,2,False,1
+path-030-3,path-030,path,Lib/test/test_xml_dom_minicompat.py,f('Lib/test/test_xml_dom_minicompat.py'),Return True exactly when the case-sensitive file path contains 'l_obj'.,l_obj,1302,2,False,0
+path-031-0,path-031,path,Lib/wsgiref/__init__.py,f('Lib/wsgiref/__init__.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,2013,0,False,1
+path-031-1,path-031,path,Lib/asyncio/constants.py,f('Lib/asyncio/constants.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,2013,0,False,1
+path-031-2,path-031,path,Lib/json/encoder.py,f('Lib/json/encoder.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,2013,0,False,1
+path-031-3,path-031,path,Lib/http/__init__.py,f('Lib/http/__init__.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,2013,0,False,1
+path-032-0,path-032,path,Lib/test/test_cppext/setup.py,f('Lib/test/test_cppext/setup.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,3201,0,False,1
+path-032-1,path-032,path,Lib/netrc.py,f('Lib/netrc.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,3201,0,False,1
+path-032-2,path-032,path,Lib/test/test_sqlite3/test_cli.py,f('Lib/test/test_sqlite3/test_cli.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,3201,0,False,1
+path-032-3,path-032,path,Lib/idlelib/parenmatch.py,f('Lib/idlelib/parenmatch.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,3201,0,False,1
+path-033-0,path-033,path,Lib/test/test_importlib/resources/test_open.py,f('Lib/test/test_importlib/resources/test_open.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,3210,0,False,1
+path-033-1,path-033,path,Lib/test/support/bytecode_helper.py,f('Lib/test/support/bytecode_helper.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,3210,0,False,1
+path-033-2,path-033,path,Lib/test/test_queue.py,f('Lib/test/test_queue.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,3210,0,False,1
+path-033-3,path-033,path,Lib/test/test_winsound.py,f('Lib/test/test_winsound.py'),Return True exactly when the case-sensitive file path starts with 'Lib'.,Lib,3210,0,False,1
+path-034-0,path-034,path,Lib/idlelib/format.py,f('Lib/idlelib/format.py'),Return True exactly when the case-sensitive file path contains 'Lib/i'.,Lib/i,3102,2,False,1
+path-034-1,path-034,path,Tools/c-analyzer/c_parser/parser/_compound_decl_body.py,f('Tools/c-analyzer/c_parser/parser/_compound_decl_body.py'),Return True exactly when the case-sensitive file path contains 'Lib/i'.,Lib/i,3102,2,False,0
+path-034-2,path-034,path,Tools/peg_generator/pegen/c_generator.py,f('Tools/peg_generator/pegen/c_generator.py'),Return True exactly when the case-sensitive file path contains 'Lib/i'.,Lib/i,3102,2,False,0
+path-034-3,path-034,path,Lib/multiprocessing/pool.py,f('Lib/multiprocessing/pool.py'),Return True exactly when the case-sensitive file path contains 'Lib/i'.,Lib/i,3102,2,False,0
+path-035-0,path-035,path,Lib/idlelib/idle.py,f('Lib/idlelib/idle.py'),Return True exactly when the case-sensitive file path does not contain '/idle'.,/idle,1302,3,False,0
+path-035-1,path-035,path,Tools/c-analyzer/c_parser/__main__.py,f('Tools/c-analyzer/c_parser/__main__.py'),Return True exactly when the case-sensitive file path does not contain '/idle'.,/idle,1302,3,False,1
+path-035-2,path-035,path,Lib/test/test_timeout.py,f('Lib/test/test_timeout.py'),Return True exactly when the case-sensitive file path does not contain '/idle'.,/idle,1302,3,False,1
+path-035-3,path-035,path,Lib/idlelib/searchengine.py,f('Lib/idlelib/searchengine.py'),Return True exactly when the case-sensitive file path does not contain '/idle'.,/idle,1302,3,False,0
+path-036-0,path-036,path,Lib/importlib/metadata/_meta.py,f('Lib/importlib/metadata/_meta.py'),Return True exactly when the case-sensitive file path starts with 'Lib/'.,Lib/,0321,0,False,1
+path-036-1,path-036,path,Lib/tracemalloc.py,f('Lib/tracemalloc.py'),Return True exactly when the case-sensitive file path starts with 'Lib/'.,Lib/,0321,0,False,1
+path-036-2,path-036,path,Lib/test/make_ssl_certs.py,f('Lib/test/make_ssl_certs.py'),Return True exactly when the case-sensitive file path starts with 'Lib/'.,Lib/,0321,0,False,1
+path-036-3,path-036,path,Lib/idlelib/calltip.py,f('Lib/idlelib/calltip.py'),Return True exactly when the case-sensitive file path starts with 'Lib/'.,Lib/,0321,0,False,1
+path-037-0,path-037,path,Lib/encodings/cp875.py,f('Lib/encodings/cp875.py'),Return True exactly when the case-sensitive file path ends with 'ock.py'.,ock.py,3012,1,False,0
+path-037-1,path-037,path,Lib/test/test_descrtut.py,f('Lib/test/test_descrtut.py'),Return True exactly when the case-sensitive file path ends with 'ock.py'.,ock.py,3012,1,False,0
+path-037-2,path-037,path,Lib/test/test_unittest/testmock/testmock.py,f('Lib/test/test_unittest/testmock/testmock.py'),Return True exactly when the case-sensitive file path ends with 'ock.py'.,ock.py,3012,1,False,1
+path-037-3,path-037,path,Lib/idlelib/idle_test/test_help_about.py,f('Lib/idlelib/idle_test/test_help_about.py'),Return True exactly when the case-sensitive file path ends with 'ock.py'.,ock.py,3012,1,False,0
+path-038-0,path-038,path,Lib/multiprocessing/__init__.py,f('Lib/multiprocessing/__init__.py'),Return True exactly when the case-sensitive file path does not contain 'vc9compi'.,vc9compi,0213,3,False,1
+path-038-1,path-038,path,Lib/dbm/dumb.py,f('Lib/dbm/dumb.py'),Return True exactly when the case-sensitive file path does not contain 'vc9compi'.,vc9compi,0213,3,False,1
+path-038-2,path-038,path,Lib/copyreg.py,f('Lib/copyreg.py'),Return True exactly when the case-sensitive file path does not contain 'vc9compi'.,vc9compi,0213,3,False,1
+path-038-3,path-038,path,Tools/c-analyzer/distutils/msvc9compiler.py,f('Tools/c-analyzer/distutils/msvc9compiler.py'),Return True exactly when the case-sensitive file path does not contain 'vc9compi'.,vc9compi,0213,3,False,0
+path-039-0,path-039,path,Lib/signal.py,f('Lib/signal.py'),Return True exactly when the case-sensitive file path ends with 'asic2.py'.,asic2.py,0321,1,False,0
+path-039-1,path-039,path,Lib/lib2to3/fixes/fix_getcwdu.py,f('Lib/lib2to3/fixes/fix_getcwdu.py'),Return True exactly when the case-sensitive file path ends with 'asic2.py'.,asic2.py,0321,1,False,0
+path-039-2,path-039,path,Lib/test/test_import/data/circular_imports/basic2.py,f('Lib/test/test_import/data/circular_imports/basic2.py'),Return True exactly when the case-sensitive file path ends with 'asic2.py'.,asic2.py,0321,1,False,1
+path-039-3,path-039,path,Lib/test/test_selectors.py,f('Lib/test/test_selectors.py'),Return True exactly when the case-sensitive file path ends with 'asic2.py'.,asic2.py,0321,1,False,0
+path-040-0,path-040,path,Lib/test/test__xxsubinterpreters.py,f('Lib/test/test__xxsubinterpreters.py'),Return True exactly when the case-sensitive file path ends with 'ters.py'.,ters.py,1320,1,False,1
+path-040-1,path-040,path,Lib/test/test_lib2to3/data/fixers/myfixes/__init__.py,f('Lib/test/test_lib2to3/data/fixers/myfixes/__init__.py'),Return True exactly when the case-sensitive file path ends with 'ters.py'.,ters.py,1320,1,False,0
+path-040-2,path-040,path,Lib/idlelib/idle_test/test_redirector.py,f('Lib/idlelib/idle_test/test_redirector.py'),Return True exactly when the case-sensitive file path ends with 'ters.py'.,ters.py,1320,1,False,0
+path-040-3,path-040,path,Tools/patchcheck/untabify.py,f('Tools/patchcheck/untabify.py'),Return True exactly when the case-sensitive file path ends with 'ters.py'.,ters.py,1320,1,False,0
+path-041-0,path-041,path,Lib/test/crashers/bogus_code_obj.py,f('Lib/test/crashers/bogus_code_obj.py'),Return True exactly when the case-sensitive file path does not contain 'e_obj.p'.,e_obj.p,0231,3,False,0
+path-041-1,path-041,path,Lib/encodings/iso8859_1.py,f('Lib/encodings/iso8859_1.py'),Return True exactly when the case-sensitive file path does not contain 'e_obj.p'.,e_obj.p,0231,3,False,1
+path-041-2,path-041,path,Tools/c-analyzer/c_parser/parser/_common.py,f('Tools/c-analyzer/c_parser/parser/_common.py'),Return True exactly when the case-sensitive file path does not contain 'e_obj.p'.,e_obj.p,0231,3,False,1
+path-041-3,path-041,path,Lib/lib2to3/fixes/fix_import.py,f('Lib/lib2to3/fixes/fix_import.py'),Return True exactly when the case-sensitive file path does not contain 'e_obj.p'.,e_obj.p,0231,3,False,1
+path-042-0,path-042,path,Lib/test/test_lltrace.py,f('Lib/test/test_lltrace.py'),Return True exactly when the case-sensitive file path contains 't_str'.,t_str,1230,2,False,0
+path-042-1,path-042,path,Lib/test/test_ctypes/test_keeprefs.py,f('Lib/test/test_ctypes/test_keeprefs.py'),Return True exactly when the case-sensitive file path contains 't_str'.,t_str,1230,2,False,0
+path-042-2,path-042,path,Lib/encodings/cp855.py,f('Lib/encodings/cp855.py'),Return True exactly when the case-sensitive file path contains 't_str'.,t_str,1230,2,False,0
+path-042-3,path-042,path,Lib/test/inspect_stringized_annotations_2.py,f('Lib/test/inspect_stringized_annotations_2.py'),Return True exactly when the case-sensitive file path contains 't_str'.,t_str,1230,2,False,1
+path-043-0,path-043,path,Doc/includes/newtypes/setup.py,f('Doc/includes/newtypes/setup.py'),Return True exactly when the case-sensitive file path does not contain '/tes'.,/tes,3210,3,False,1
+path-043-1,path-043,path,Tools/c-analyzer/c_analyzer/__main__.py,f('Tools/c-analyzer/c_analyzer/__main__.py'),Return True exactly when the case-sensitive file path does not contain '/tes'.,/tes,3210,3,False,1
+path-043-2,path-043,path,Lib/test/test_utf8source.py,f('Lib/test/test_utf8source.py'),Return True exactly when the case-sensitive file path does not contain '/tes'.,/tes,3210,3,False,0
+path-043-3,path-043,path,Modules/_decimal/tests/deccheck.py,f('Modules/_decimal/tests/deccheck.py'),Return True exactly when the case-sensitive file path does not contain '/tes'.,/tes,3210,3,False,0
+path-044-0,path-044,path,Lib/email/message.py,f('Lib/email/message.py'),Return True exactly when the case-sensitive file path ends with 'ext.py'.,ext.py,2103,1,False,0
+path-044-1,path-044,path,Lib/test/test_unittest/testmock/testmagicmethods.py,f('Lib/test/test_unittest/testmock/testmagicmethods.py'),Return True exactly when the case-sensitive file path ends with 'ext.py'.,ext.py,2103,1,False,0
+path-044-2,path-044,path,Lib/encodings/iso2022_jp_ext.py,f('Lib/encodings/iso2022_jp_ext.py'),Return True exactly when the case-sensitive file path ends with 'ext.py'.,ext.py,2103,1,False,1
+path-044-3,path-044,path,Lib/lib2to3/fixes/fix_ws_comma.py,f('Lib/lib2to3/fixes/fix_ws_comma.py'),Return True exactly when the case-sensitive file path ends with 'ext.py'.,ext.py,2103,1,False,0
+path-045-0,path-045,path,Lib/sndhdr.py,f('Lib/sndhdr.py'),Return True exactly when the case-sensitive file path contains '/snd'.,/snd,1023,2,False,1
+path-045-1,path-045,path,Doc/tools/check-warnings.py,f('Doc/tools/check-warnings.py'),Return True exactly when the case-sensitive file path contains '/snd'.,/snd,1023,2,False,0
+path-045-2,path-045,path,Lib/test/test_importlib/extension/__init__.py,f('Lib/test/test_importlib/extension/__init__.py'),Return True exactly when the case-sensitive file path contains '/snd'.,/snd,1023,2,False,0
+path-045-3,path-045,path,Lib/idlelib/help.py,f('Lib/idlelib/help.py'),Return True exactly when the case-sensitive file path contains '/snd'.,/snd,1023,2,False,0
+path-046-0,path-046,path,Lib/test/test_unparse.py,f('Lib/test/test_unparse.py'),Return True exactly when the case-sensitive file path starts with 'Lib/test'.,Lib/test,3021,0,False,1
+path-046-1,path-046,path,Lib/test/test_ctypes/test_callbacks.py,f('Lib/test/test_ctypes/test_callbacks.py'),Return True exactly when the case-sensitive file path starts with 'Lib/test'.,Lib/test,3021,0,False,1
+path-046-2,path-046,path,Doc/includes/email-simple.py,f('Doc/includes/email-simple.py'),Return True exactly when the case-sensitive file path starts with 'Lib/test'.,Lib/test,3021,0,False,0
+path-046-3,path-046,path,Tools/peg_generator/pegen/grammar_parser.py,f('Tools/peg_generator/pegen/grammar_parser.py'),Return True exactly when the case-sensitive file path starts with 'Lib/test'.,Lib/test,3021,0,False,0
+path-047-0,path-047,path,Lib/idlelib/runscript.py,f('Lib/idlelib/runscript.py'),Return True exactly when the case-sensitive file path contains '/tes'.,/tes,2103,2,False,0
+path-047-1,path-047,path,Lib/test/test_lib2to3/__init__.py,f('Lib/test/test_lib2to3/__init__.py'),Return True exactly when the case-sensitive file path contains '/tes'.,/tes,2103,2,False,1
+path-047-2,path-047,path,Lib/encodings/cp1255.py,f('Lib/encodings/cp1255.py'),Return True exactly when the case-sensitive file path contains '/tes'.,/tes,2103,2,False,0
+path-047-3,path-047,path,Lib/test/test_ctypes/test_prototypes.py,f('Lib/test/test_ctypes/test_prototypes.py'),Return True exactly when the case-sensitive file path contains '/tes'.,/tes,2103,2,False,1
+path-048-0,path-048,path,Lib/test/test_asyncio/test_futures2.py,f('Lib/test/test_asyncio/test_futures2.py'),Return True exactly when the case-sensitive file path ends with 'res2.py'.,res2.py,1023,1,False,1
+path-048-1,path-048,path,Tools/peg_generator/pegen/first_sets.py,f('Tools/peg_generator/pegen/first_sets.py'),Return True exactly when the case-sensitive file path ends with 'res2.py'.,res2.py,1023,1,False,0
+path-048-2,path-048,path,Lib/test/test_zoneinfo/__main__.py,f('Lib/test/test_zoneinfo/__main__.py'),Return True exactly when the case-sensitive file path ends with 'res2.py'.,res2.py,1023,1,False,0
+path-048-3,path-048,path,Lib/asyncio/base_subprocess.py,f('Lib/asyncio/base_subprocess.py'),Return True exactly when the case-sensitive file path ends with 'res2.py'.,res2.py,1023,1,False,0
+path-049-0,path-049,path,Lib/test/test_sqlite3/test_hooks.py,f('Lib/test/test_sqlite3/test_hooks.py'),Return True exactly when the case-sensitive file path contains 'ite3'.,ite3,0213,2,False,1
+path-049-1,path-049,path,Lib/encodings/mac_roman.py,f('Lib/encodings/mac_roman.py'),Return True exactly when the case-sensitive file path contains 'ite3'.,ite3,0213,2,False,0
+path-049-2,path-049,path,Lib/idlelib/idle_test/test_calltip_w.py,f('Lib/idlelib/idle_test/test_calltip_w.py'),Return True exactly when the case-sensitive file path contains 'ite3'.,ite3,0213,2,False,0
+path-049-3,path-049,path,Lib/test/test_pickle.py,f('Lib/test/test_pickle.py'),Return True exactly when the case-sensitive file path contains 'ite3'.,ite3,0213,2,False,0
+path-050-0,path-050,path,Lib/test/test_lib2to3/data/fixers/no_fixer_cls.py,f('Lib/test/test_lib2to3/data/fixers/no_fixer_cls.py'),Return True exactly when the case-sensitive file path does not contain 't_col'.,t_col,2310,3,False,1
+path-050-1,path-050,path,Lib/__hello__.py,f('Lib/__hello__.py'),Return True exactly when the case-sensitive file path does not contain 't_col'.,t_col,2310,3,False,1
+path-050-2,path-050,path,Lib/lib2to3/fixes/fix_has_key.py,f('Lib/lib2to3/fixes/fix_has_key.py'),Return True exactly when the case-sensitive file path does not contain 't_col'.,t_col,2310,3,False,1
+path-050-3,path-050,path,Lib/test/test_colorsys.py,f('Lib/test/test_colorsys.py'),Return True exactly when the case-sensitive file path does not contain 't_col'.,t_col,2310,3,False,0
+path-051-0,path-051,path,Lib/tomllib/__init__.py,f('Lib/tomllib/__init__.py'),Return True exactly when the case-sensitive file path ends with 'nts.py'.,nts.py,0213,1,False,0
+path-051-1,path-051,path,Lib/test/test_importlib/resources/test_contents.py,f('Lib/test/test_importlib/resources/test_contents.py'),Return True exactly when the case-sensitive file path ends with 'nts.py'.,nts.py,0213,1,False,1
+path-051-2,path-051,path,Lib/test/datetimetester.py,f('Lib/test/datetimetester.py'),Return True exactly when the case-sensitive file path ends with 'nts.py'.,nts.py,0213,1,False,0
+path-051-3,path-051,path,Lib/dbm/__init__.py,f('Lib/dbm/__init__.py'),Return True exactly when the case-sensitive file path ends with 'nts.py'.,nts.py,0213,1,False,0
+path-052-0,path-052,path,Tools/c-analyzer/c_parser/parser/_regexes.py,f('Tools/c-analyzer/c_parser/parser/_regexes.py'),Return True exactly when the case-sensitive file path contains 'ortli'.,ortli,0132,2,False,0
+path-052-1,path-052,path,Lib/test/test_timeit.py,f('Lib/test/test_timeit.py'),Return True exactly when the case-sensitive file path contains 'ortli'.,ortli,0132,2,False,0
+path-052-2,path-052,path,Lib/multiprocessing/shared_memory.py,f('Lib/multiprocessing/shared_memory.py'),Return True exactly when the case-sensitive file path contains 'ortli'.,ortli,0132,2,False,0
+path-052-3,path-052,path,Lib/test/test_importlib/source/test_file_loader.py,f('Lib/test/test_importlib/source/test_file_loader.py'),Return True exactly when the case-sensitive file path contains 'ortli'.,ortli,0132,2,False,1
+path-053-0,path-053,path,Lib/email/base64mime.py,f('Lib/email/base64mime.py'),Return True exactly when the case-sensitive file path ends with '.py'.,.py,3201,1,False,1
+path-053-1,path-053,path,Lib/multiprocessing/context.py,f('Lib/multiprocessing/context.py'),Return True exactly when the case-sensitive file path ends with '.py'.,.py,3201,1,False,1
+path-053-2,path-053,path,Lib/tomllib/_re.py,f('Lib/tomllib/_re.py'),Return True exactly when the case-sensitive file path ends with '.py'.,.py,3201,1,False,1
+path-053-3,path-053,path,Lib/msilib/schema.py,f('Lib/msilib/schema.py'),Return True exactly when the case-sensitive file path ends with '.py'.,.py,3201,1,False,1
+path-054-0,path-054,path,Lib/test/test_sunau.py,f('Lib/test/test_sunau.py'),Return True exactly when the case-sensitive file path does not contain 'est'.,est,1032,3,False,0
+path-054-1,path-054,path,Lib/test/test_ctypes/test_find.py,f('Lib/test/test_ctypes/test_find.py'),Return True exactly when the case-sensitive file path does not contain 'est'.,est,1032,3,False,0
+path-054-2,path-054,path,Lib/cProfile.py,f('Lib/cProfile.py'),Return True exactly when the case-sensitive file path does not contain 'est'.,est,1032,3,False,1
+path-054-3,path-054,path,Lib/test/support/os_helper.py,f('Lib/test/support/os_helper.py'),Return True exactly when the case-sensitive file path does not contain 'est'.,est,1032,3,False,0
+path-055-0,path-055,path,Lib/multiprocessing/popen_spawn_win32.py,f('Lib/multiprocessing/popen_spawn_win32.py'),Return True exactly when the case-sensitive file path contains 'spawn_w'.,spawn_w,0123,2,False,1
+path-055-1,path-055,path,Lib/logging/handlers.py,f('Lib/logging/handlers.py'),Return True exactly when the case-sensitive file path contains 'spawn_w'.,spawn_w,0123,2,False,0
+path-055-2,path-055,path,Lib/test/testcodec.py,f('Lib/test/testcodec.py'),Return True exactly when the case-sensitive file path contains 'spawn_w'.,spawn_w,0123,2,False,0
+path-055-3,path-055,path,Lib/multiprocessing/popen_forkserver.py,f('Lib/multiprocessing/popen_forkserver.py'),Return True exactly when the case-sensitive file path contains 'spawn_w'.,spawn_w,0123,2,False,0
+path-056-0,path-056,path,Lib/test/test_ctypes/test_values.py,f('Lib/test/test_ctypes/test_values.py'),Return True exactly when the case-sensitive file path starts with 'Lib/idl'.,Lib/idl,0132,0,False,0
+path-056-1,path-056,path,Lib/test/inspect_stringized_annotations.py,f('Lib/test/inspect_stringized_annotations.py'),Return True exactly when the case-sensitive file path starts with 'Lib/idl'.,Lib/idl,0132,0,False,0
+path-056-2,path-056,path,Lib/idlelib/config_key.py,f('Lib/idlelib/config_key.py'),Return True exactly when the case-sensitive file path starts with 'Lib/idl'.,Lib/idl,0132,0,False,1
+path-056-3,path-056,path,Lib/test/signalinterproctester.py,f('Lib/test/signalinterproctester.py'),Return True exactly when the case-sensitive file path starts with 'Lib/idl'.,Lib/idl,0132,0,False,0
+path-057-0,path-057,path,Lib/http/cookiejar.py,f('Lib/http/cookiejar.py'),Return True exactly when the case-sensitive file path starts with 'Lib/http'.,Lib/http,3012,0,False,1
+path-057-1,path-057,path,Lib/test/crashers/mutation_inside_cyclegc.py,f('Lib/test/crashers/mutation_inside_cyclegc.py'),Return True exactly when the case-sensitive file path starts with 'Lib/http'.,Lib/http,3012,0,False,0
+path-057-2,path-057,path,Lib/email/_policybase.py,f('Lib/email/_policybase.py'),Return True exactly when the case-sensitive file path starts with 'Lib/http'.,Lib/http,3012,0,False,0
+path-057-3,path-057,path,Lib/test/test_importlib/stubs.py,f('Lib/test/test_importlib/stubs.py'),Return True exactly when the case-sensitive file path starts with 'Lib/http'.,Lib/http,3012,0,False,0
+path-058-0,path-058,path,Tools/freeze/bkfile.py,f('Tools/freeze/bkfile.py'),Return True exactly when the case-sensitive file path starts with 'Lib/'.,Lib/,3102,0,False,0
+path-058-1,path-058,path,Lib/rlcompleter.py,f('Lib/rlcompleter.py'),Return True exactly when the case-sensitive file path starts with 'Lib/'.,Lib/,3102,0,False,1
+path-058-2,path-058,path,Tools/build/freeze_modules.py,f('Tools/build/freeze_modules.py'),Return True exactly when the case-sensitive file path starts with 'Lib/'.,Lib/,3102,0,False,0
+path-058-3,path-058,path,Lib/cgi.py,f('Lib/cgi.py'),Return True exactly when the case-sensitive file path starts with 'Lib/'.,Lib/,3102,0,False,1
+path-059-0,path-059,path,Lib/test/test_unittest/test_assertions.py,f('Lib/test/test_unittest/test_assertions.py'),Return True exactly when the case-sensitive file path contains 'adapters'.,adapters,2031,2,False,0
+path-059-1,path-059,path,Lib/test/test_poll.py,f('Lib/test/test_poll.py'),Return True exactly when the case-sensitive file path contains 'adapters'.,adapters,2031,2,False,0
+path-059-2,path-059,path,Lib/importlib/resources/_adapters.py,f('Lib/importlib/resources/_adapters.py'),Return True exactly when the case-sensitive file path contains 'adapters'.,adapters,2031,2,False,1
+path-059-3,path-059,path,Lib/inspect.py,f('Lib/inspect.py'),Return True exactly when the case-sensitive file path contains 'adapters'.,adapters,2031,2,False,0
+path-060-0,path-060,path,Lib/idlelib/idle_test/test_tooltip.py,f('Lib/idlelib/idle_test/test_tooltip.py'),Return True exactly when the case-sensitive file path does not contain 'tkinter'.,tkinter,2013,3,False,1
+path-060-1,path-060,path,Lib/tkinter/colorchooser.py,f('Lib/tkinter/colorchooser.py'),Return True exactly when the case-sensitive file path does not contain 'tkinter'.,tkinter,2013,3,False,0
+path-060-2,path-060,path,PC/layout/support/logging.py,f('PC/layout/support/logging.py'),Return True exactly when the case-sensitive file path does not contain 'tkinter'.,tkinter,2013,3,False,1
+path-060-3,path-060,path,Lib/encodings/tis_620.py,f('Lib/encodings/tis_620.py'),Return True exactly when the case-sensitive file path does not contain 'tkinter'.,tkinter,2013,3,False,1
+path-061-0,path-061,path,Lib/test/test_unpack_ex.py,f('Lib/test/test_unpack_ex.py'),Return True exactly when the case-sensitive file path starts with 'Lib/pick'.,Lib/pick,1230,0,False,0
+path-061-1,path-061,path,Lib/turtledemo/sorting_animate.py,f('Lib/turtledemo/sorting_animate.py'),Return True exactly when the case-sensitive file path starts with 'Lib/pick'.,Lib/pick,1230,0,False,0
+path-061-2,path-061,path,Tools/c-analyzer/distutils/bcppcompiler.py,f('Tools/c-analyzer/distutils/bcppcompiler.py'),Return True exactly when the case-sensitive file path starts with 'Lib/pick'.,Lib/pick,1230,0,False,0
+path-061-3,path-061,path,Lib/pickle.py,f('Lib/pickle.py'),Return True exactly when the case-sensitive file path starts with 'Lib/pick'.,Lib/pick,1230,0,False,1
+path-062-0,path-062,path,Mac/BuildScript/build-installer.py,f('Mac/BuildScript/build-installer.py'),Return True exactly when the case-sensitive file path does not contain 'insta'.,insta,3201,3,False,0
+path-062-1,path-062,path,Lib/test/audiotests.py,f('Lib/test/audiotests.py'),Return True exactly when the case-sensitive file path does not contain 'insta'.,insta,3201,3,False,1
+path-062-2,path-062,path,Lib/zoneinfo/__init__.py,f('Lib/zoneinfo/__init__.py'),Return True exactly when the case-sensitive file path does not contain 'insta'.,insta,3201,3,False,1
+path-062-3,path-062,path,Tools/i18n/msgfmt.py,f('Tools/i18n/msgfmt.py'),Return True exactly when the case-sensitive file path does not contain 'insta'.,insta,3201,3,False,1
+path-063-0,path-063,path,Lib/test/_test_eintr.py,f('Lib/test/_test_eintr.py'),Return True exactly when the case-sensitive file path ends with '_util.py'.,_util.py,3102,1,False,0
+path-063-1,path-063,path,Lib/idlelib/idle_test/test_util.py,f('Lib/idlelib/idle_test/test_util.py'),Return True exactly when the case-sensitive file path ends with '_util.py'.,_util.py,3102,1,False,1
+path-063-2,path-063,path,Tools/peg_generator/peg_extension/__init__.py,f('Tools/peg_generator/peg_extension/__init__.py'),Return True exactly when the case-sensitive file path ends with '_util.py'.,_util.py,3102,1,False,0
+path-063-3,path-063,path,Lib/encodings/cp1026.py,f('Lib/encodings/cp1026.py'),Return True exactly when the case-sensitive file path ends with '_util.py'.,_util.py,3102,1,False,0
+date-000-0,date-000,date,2007-10-08,f('2007-10-08'),Return True exactly when the ISO date is strictly before 2007-10-23.,2007-10-23,1032,0,True,1
+date-000-1,date-000,date,2007-10-30,f('2007-10-30'),Return True exactly when the ISO date is strictly before 2007-10-23.,2007-10-23,1032,0,True,0
+date-000-2,date-000,date,2007-11-07,f('2007-11-07'),Return True exactly when the ISO date is strictly before 2007-10-23.,2007-10-23,1032,0,True,0
+date-000-3,date-000,date,2007-10-29,f('2007-10-29'),Return True exactly when the ISO date is strictly before 2007-10-23.,2007-10-23,1032,0,True,0
+date-001-0,date-001,date,2017-08-20,f('2017-08-20'),Return True exactly when the ISO date is strictly after 2017-08-23.,2017-08-23,3120,1,True,0
+date-001-1,date-001,date,2017-08-10,f('2017-08-10'),Return True exactly when the ISO date is strictly after 2017-08-23.,2017-08-23,3120,1,True,0
+date-001-2,date-001,date,2017-08-24,f('2017-08-24'),Return True exactly when the ISO date is strictly after 2017-08-23.,2017-08-23,3120,1,True,1
+date-001-3,date-001,date,2017-08-23,f('2017-08-23'),Return True exactly when the ISO date is strictly after 2017-08-23.,2017-08-23,3120,1,True,0
+date-002-0,date-002,date,2021-12-02,f('2021-12-02'),Return True exactly when the ISO date is in the same year and month as 2021-12-05.,2021-12-05,0231,2,True,1
+date-002-1,date-002,date,2021-11-25,f('2021-11-25'),Return True exactly when the ISO date is in the same year and month as 2021-12-05.,2021-12-05,0231,2,True,0
+date-002-2,date-002,date,2021-11-22,f('2021-11-22'),Return True exactly when the ISO date is in the same year and month as 2021-12-05.,2021-12-05,0231,2,True,0
+date-002-3,date-002,date,2021-12-12,f('2021-12-12'),Return True exactly when the ISO date is in the same year and month as 2021-12-05.,2021-12-05,0231,2,True,1
+date-003-0,date-003,date,2021-11-28,f('2021-11-28'),Return True exactly when the ISO date is in the same year and month as 2021-12-09.,2021-12-09,2031,2,True,0
+date-003-1,date-003,date,2021-12-09,f('2021-12-09'),Return True exactly when the ISO date is in the same year and month as 2021-12-09.,2021-12-09,2031,2,True,1
+date-003-2,date-003,date,2021-12-25,f('2021-12-25'),Return True exactly when the ISO date is in the same year and month as 2021-12-09.,2021-12-09,2031,2,True,1
+date-003-3,date-003,date,2021-12-19,f('2021-12-19'),Return True exactly when the ISO date is in the same year and month as 2021-12-09.,2021-12-09,2031,2,True,1
+date-004-0,date-004,date,2009-03-03,f('2009-03-03'),Return True exactly when the ISO date is at most seven days away from 2009-02-23.,2009-02-23,2130,3,True,0
+date-004-1,date-004,date,2009-03-06,f('2009-03-06'),Return True exactly when the ISO date is at most seven days away from 2009-02-23.,2009-02-23,2130,3,True,0
+date-004-2,date-004,date,2009-02-08,f('2009-02-08'),Return True exactly when the ISO date is at most seven days away from 2009-02-23.,2009-02-23,2130,3,True,0
+date-004-3,date-004,date,2009-02-21,f('2009-02-21'),Return True exactly when the ISO date is at most seven days away from 2009-02-23.,2009-02-23,2130,3,True,1
+date-005-0,date-005,date,2008-06-28,f('2008-06-28'),Return True exactly when the ISO date is strictly after 2008-06-26.,2008-06-26,3201,1,True,1
+date-005-1,date-005,date,2008-07-11,f('2008-07-11'),Return True exactly when the ISO date is strictly after 2008-06-26.,2008-06-26,3201,1,True,1
+date-005-2,date-005,date,2008-06-21,f('2008-06-21'),Return True exactly when the ISO date is strictly after 2008-06-26.,2008-06-26,3201,1,True,0
+date-005-3,date-005,date,2008-06-30,f('2008-06-30'),Return True exactly when the ISO date is strictly after 2008-06-26.,2008-06-26,3201,1,True,1
+date-006-0,date-006,date,2020-03-21,f('2020-03-21'),Return True exactly when the ISO date is at most seven days away from 2020-03-27.,2020-03-27,2103,3,True,1
+date-006-1,date-006,date,2020-03-14,f('2020-03-14'),Return True exactly when the ISO date is at most seven days away from 2020-03-27.,2020-03-27,2103,3,True,0
+date-006-2,date-006,date,2020-03-25,f('2020-03-25'),Return True exactly when the ISO date is at most seven days away from 2020-03-27.,2020-03-27,2103,3,True,1
+date-006-3,date-006,date,2020-04-05,f('2020-04-05'),Return True exactly when the ISO date is at most seven days away from 2020-03-27.,2020-03-27,2103,3,True,0
+date-007-0,date-007,date,2005-11-14,f('2005-11-14'),Return True exactly when the ISO date is strictly before 2005-10-31.,2005-10-31,1320,0,True,0
+date-007-1,date-007,date,2005-10-16,f('2005-10-16'),Return True exactly when the ISO date is strictly before 2005-10-31.,2005-10-31,1320,0,True,1
+date-007-2,date-007,date,2005-10-18,f('2005-10-18'),Return True exactly when the ISO date is strictly before 2005-10-31.,2005-10-31,1320,0,True,1
+date-007-3,date-007,date,2005-11-03,f('2005-11-03'),Return True exactly when the ISO date is strictly before 2005-10-31.,2005-10-31,1320,0,True,0
+date-008-0,date-008,date,1999-08-01,f('1999-08-01'),Return True exactly when the ISO date is at most seven days away from 1999-08-08.,1999-08-08,2301,3,True,1
+date-008-1,date-008,date,1999-08-10,f('1999-08-10'),Return True exactly when the ISO date is at most seven days away from 1999-08-08.,1999-08-08,2301,3,True,1
+date-008-2,date-008,date,1999-07-31,f('1999-07-31'),Return True exactly when the ISO date is at most seven days away from 1999-08-08.,1999-08-08,2301,3,True,0
+date-008-3,date-008,date,1999-08-12,f('1999-08-12'),Return True exactly when the ISO date is at most seven days away from 1999-08-08.,1999-08-08,2301,3,True,1
+date-009-0,date-009,date,2015-03-09,f('2015-03-09'),Return True exactly when the ISO date is at most seven days away from 2015-03-04.,2015-03-04,3201,3,True,1
+date-009-1,date-009,date,2015-03-02,f('2015-03-02'),Return True exactly when the ISO date is at most seven days away from 2015-03-04.,2015-03-04,3201,3,True,1
+date-009-2,date-009,date,2015-03-04,f('2015-03-04'),Return True exactly when the ISO date is at most seven days away from 2015-03-04.,2015-03-04,3201,3,True,1
+date-009-3,date-009,date,2015-03-20,f('2015-03-20'),Return True exactly when the ISO date is at most seven days away from 2015-03-04.,2015-03-04,3201,3,True,0
+date-010-0,date-010,date,2013-08-22,f('2013-08-22'),Return True exactly when the ISO date is in the same year and month as 2013-08-18.,2013-08-18,1302,2,True,1
+date-010-1,date-010,date,2013-08-07,f('2013-08-07'),Return True exactly when the ISO date is in the same year and month as 2013-08-18.,2013-08-18,1302,2,True,1
+date-010-2,date-010,date,2013-08-13,f('2013-08-13'),Return True exactly when the ISO date is in the same year and month as 2013-08-18.,2013-08-18,1302,2,True,1
+date-010-3,date-010,date,2013-08-03,f('2013-08-03'),Return True exactly when the ISO date is in the same year and month as 2013-08-18.,2013-08-18,1302,2,True,1
+date-011-0,date-011,date,2006-10-23,f('2006-10-23'),Return True exactly when the ISO date is strictly after 2006-11-02.,2006-11-02,0312,1,True,0
+date-011-1,date-011,date,2006-10-22,f('2006-10-22'),Return True exactly when the ISO date is strictly after 2006-11-02.,2006-11-02,0312,1,True,0
+date-011-2,date-011,date,2006-10-17,f('2006-10-17'),Return True exactly when the ISO date is strictly after 2006-11-02.,2006-11-02,0312,1,True,0
+date-011-3,date-011,date,2006-11-17,f('2006-11-17'),Return True exactly when the ISO date is strictly after 2006-11-02.,2006-11-02,0312,1,True,1
+date-012-0,date-012,date,2012-06-08,f('2012-06-08'),Return True exactly when the ISO date is in the same year and month as 2012-05-30.,2012-05-30,0123,2,True,0
+date-012-1,date-012,date,2012-05-14,f('2012-05-14'),Return True exactly when the ISO date is in the same year and month as 2012-05-30.,2012-05-30,0123,2,True,1
+date-012-2,date-012,date,2012-05-27,f('2012-05-27'),Return True exactly when the ISO date is in the same year and month as 2012-05-30.,2012-05-30,0123,2,True,1
+date-012-3,date-012,date,2012-05-25,f('2012-05-25'),Return True exactly when the ISO date is in the same year and month as 2012-05-30.,2012-05-30,0123,2,True,1
+date-013-0,date-013,date,2025-08-27,f('2025-08-27'),Return True exactly when the ISO date is strictly before 2025-09-10.,2025-09-10,2103,0,True,1
+date-013-1,date-013,date,2025-09-23,f('2025-09-23'),Return True exactly when the ISO date is strictly before 2025-09-10.,2025-09-10,2103,0,True,0
+date-013-2,date-013,date,2025-09-07,f('2025-09-07'),Return True exactly when the ISO date is strictly before 2025-09-10.,2025-09-10,2103,0,True,1
+date-013-3,date-013,date,2025-08-28,f('2025-08-28'),Return True exactly when the ISO date is strictly before 2025-09-10.,2025-09-10,2103,0,True,1
+date-014-0,date-014,date,2008-11-01,f('2008-11-01'),Return True exactly when the ISO date is strictly after 2008-10-16.,2008-10-16,1032,1,True,1
+date-014-1,date-014,date,2008-10-30,f('2008-10-30'),Return True exactly when the ISO date is strictly after 2008-10-16.,2008-10-16,1032,1,True,1
+date-014-2,date-014,date,2008-10-09,f('2008-10-09'),Return True exactly when the ISO date is strictly after 2008-10-16.,2008-10-16,1032,1,True,0
+date-014-3,date-014,date,2008-10-28,f('2008-10-28'),Return True exactly when the ISO date is strictly after 2008-10-16.,2008-10-16,1032,1,True,1
+date-015-0,date-015,date,2022-06-13,f('2022-06-13'),Return True exactly when the ISO date is strictly before 2022-06-05.,2022-06-05,0213,0,True,0
+date-015-1,date-015,date,2022-06-08,f('2022-06-08'),Return True exactly when the ISO date is strictly before 2022-06-05.,2022-06-05,0213,0,True,0
+date-015-2,date-015,date,2022-06-06,f('2022-06-06'),Return True exactly when the ISO date is strictly before 2022-06-05.,2022-06-05,0213,0,True,0
+date-015-3,date-015,date,2022-06-04,f('2022-06-04'),Return True exactly when the ISO date is strictly before 2022-06-05.,2022-06-05,0213,0,True,1
+date-016-0,date-016,date,2013-03-26,f('2013-03-26'),Return True exactly when the ISO date is strictly after 2013-04-08.,2013-04-08,3102,1,False,0
+date-016-1,date-016,date,2013-04-15,f('2013-04-15'),Return True exactly when the ISO date is strictly after 2013-04-08.,2013-04-08,3102,1,False,1
+date-016-2,date-016,date,2013-03-29,f('2013-03-29'),Return True exactly when the ISO date is strictly after 2013-04-08.,2013-04-08,3102,1,False,0
+date-016-3,date-016,date,2013-04-24,f('2013-04-24'),Return True exactly when the ISO date is strictly after 2013-04-08.,2013-04-08,3102,1,False,1
+date-017-0,date-017,date,1999-05-29,f('1999-05-29'),Return True exactly when the ISO date is strictly after 1999-05-24.,1999-05-24,2301,1,False,1
+date-017-1,date-017,date,1999-05-25,f('1999-05-25'),Return True exactly when the ISO date is strictly after 1999-05-24.,1999-05-24,2301,1,False,1
+date-017-2,date-017,date,1999-05-31,f('1999-05-31'),Return True exactly when the ISO date is strictly after 1999-05-24.,1999-05-24,2301,1,False,1
+date-017-3,date-017,date,1999-05-11,f('1999-05-11'),Return True exactly when the ISO date is strictly after 1999-05-24.,1999-05-24,2301,1,False,0
+date-018-0,date-018,date,2011-03-25,f('2011-03-25'),Return True exactly when the ISO date is strictly before 2011-03-26.,2011-03-26,1203,0,False,1
+date-018-1,date-018,date,2011-03-15,f('2011-03-15'),Return True exactly when the ISO date is strictly before 2011-03-26.,2011-03-26,1203,0,False,1
+date-018-2,date-018,date,2011-04-06,f('2011-04-06'),Return True exactly when the ISO date is strictly before 2011-03-26.,2011-03-26,1203,0,False,0
+date-018-3,date-018,date,2011-04-02,f('2011-04-02'),Return True exactly when the ISO date is strictly before 2011-03-26.,2011-03-26,1203,0,False,0
+date-019-0,date-019,date,2015-12-11,f('2015-12-11'),Return True exactly when the ISO date is in the same year and month as 2015-12-15.,2015-12-15,0321,2,False,1
+date-019-1,date-019,date,2015-12-20,f('2015-12-20'),Return True exactly when the ISO date is in the same year and month as 2015-12-15.,2015-12-15,0321,2,False,1
+date-019-2,date-019,date,2015-12-12,f('2015-12-12'),Return True exactly when the ISO date is in the same year and month as 2015-12-15.,2015-12-15,0321,2,False,1
+date-019-3,date-019,date,2015-12-19,f('2015-12-19'),Return True exactly when the ISO date is in the same year and month as 2015-12-15.,2015-12-15,0321,2,False,1
+date-020-0,date-020,date,2006-04-23,f('2006-04-23'),Return True exactly when the ISO date is strictly before 2006-05-08.,2006-05-08,2013,0,False,1
+date-020-1,date-020,date,2006-04-25,f('2006-04-25'),Return True exactly when the ISO date is strictly before 2006-05-08.,2006-05-08,2013,0,False,1
+date-020-2,date-020,date,2006-05-17,f('2006-05-17'),Return True exactly when the ISO date is strictly before 2006-05-08.,2006-05-08,2013,0,False,0
+date-020-3,date-020,date,2006-05-21,f('2006-05-21'),Return True exactly when the ISO date is strictly before 2006-05-08.,2006-05-08,2013,0,False,0
+date-021-0,date-021,date,2003-03-24,f('2003-03-24'),Return True exactly when the ISO date is at most seven days away from 2003-03-29.,2003-03-29,0231,3,False,1
+date-021-1,date-021,date,2003-04-14,f('2003-04-14'),Return True exactly when the ISO date is at most seven days away from 2003-03-29.,2003-03-29,0231,3,False,0
+date-021-2,date-021,date,2003-03-13,f('2003-03-13'),Return True exactly when the ISO date is at most seven days away from 2003-03-29.,2003-03-29,0231,3,False,0
+date-021-3,date-021,date,2003-03-19,f('2003-03-19'),Return True exactly when the ISO date is at most seven days away from 2003-03-29.,2003-03-29,0231,3,False,0
+date-022-0,date-022,date,2003-06-17,f('2003-06-17'),Return True exactly when the ISO date is strictly before 2003-06-29.,2003-06-29,0132,0,False,1
+date-022-1,date-022,date,2003-07-07,f('2003-07-07'),Return True exactly when the ISO date is strictly before 2003-06-29.,2003-06-29,0132,0,False,0
+date-022-2,date-022,date,2003-07-10,f('2003-07-10'),Return True exactly when the ISO date is strictly before 2003-06-29.,2003-06-29,0132,0,False,0
+date-022-3,date-022,date,2003-07-09,f('2003-07-09'),Return True exactly when the ISO date is strictly before 2003-06-29.,2003-06-29,0132,0,False,0
+date-023-0,date-023,date,2004-11-01,f('2004-11-01'),Return True exactly when the ISO date is at most seven days away from 2004-10-24.,2004-10-24,3012,3,False,0
+date-023-1,date-023,date,2004-10-15,f('2004-10-15'),Return True exactly when the ISO date is at most seven days away from 2004-10-24.,2004-10-24,3012,3,False,0
+date-023-2,date-023,date,2004-11-02,f('2004-11-02'),Return True exactly when the ISO date is at most seven days away from 2004-10-24.,2004-10-24,3012,3,False,0
+date-023-3,date-023,date,2004-11-03,f('2004-11-03'),Return True exactly when the ISO date is at most seven days away from 2004-10-24.,2004-10-24,3012,3,False,0
+date-024-0,date-024,date,1999-07-20,f('1999-07-20'),Return True exactly when the ISO date is in the same year and month as 1999-07-30.,1999-07-30,2013,2,False,1
+date-024-1,date-024,date,1999-07-17,f('1999-07-17'),Return True exactly when the ISO date is in the same year and month as 1999-07-30.,1999-07-30,2013,2,False,1
+date-024-2,date-024,date,1999-07-18,f('1999-07-18'),Return True exactly when the ISO date is in the same year and month as 1999-07-30.,1999-07-30,2013,2,False,1
+date-024-3,date-024,date,1999-08-03,f('1999-08-03'),Return True exactly when the ISO date is in the same year and month as 1999-07-30.,1999-07-30,2013,2,False,0
+date-025-0,date-025,date,2021-02-01,f('2021-02-01'),Return True exactly when the ISO date is in the same year and month as 2021-02-10.,2021-02-10,0231,2,False,1
+date-025-1,date-025,date,2021-02-20,f('2021-02-20'),Return True exactly when the ISO date is in the same year and month as 2021-02-10.,2021-02-10,0231,2,False,1
+date-025-2,date-025,date,2021-02-18,f('2021-02-18'),Return True exactly when the ISO date is in the same year and month as 2021-02-10.,2021-02-10,0231,2,False,1
+date-025-3,date-025,date,2021-01-30,f('2021-01-30'),Return True exactly when the ISO date is in the same year and month as 2021-02-10.,2021-02-10,0231,2,False,0
+date-026-0,date-026,date,2023-03-11,f('2023-03-11'),Return True exactly when the ISO date is at most seven days away from 2023-03-01.,2023-03-01,1320,3,False,0
+date-026-1,date-026,date,2023-03-02,f('2023-03-02'),Return True exactly when the ISO date is at most seven days away from 2023-03-01.,2023-03-01,1320,3,False,1
+date-026-2,date-026,date,2023-02-28,f('2023-02-28'),Return True exactly when the ISO date is at most seven days away from 2023-03-01.,2023-03-01,1320,3,False,1
+date-026-3,date-026,date,2023-02-22,f('2023-02-22'),Return True exactly when the ISO date is at most seven days away from 2023-03-01.,2023-03-01,1320,3,False,1
+date-027-0,date-027,date,2025-07-20,f('2025-07-20'),Return True exactly when the ISO date is at most seven days away from 2025-07-17.,2025-07-17,0213,3,False,1
+date-027-1,date-027,date,2025-07-24,f('2025-07-24'),Return True exactly when the ISO date is at most seven days away from 2025-07-17.,2025-07-17,0213,3,False,1
+date-027-2,date-027,date,2025-07-14,f('2025-07-14'),Return True exactly when the ISO date is at most seven days away from 2025-07-17.,2025-07-17,0213,3,False,1
+date-027-3,date-027,date,2025-07-04,f('2025-07-04'),Return True exactly when the ISO date is at most seven days away from 2025-07-17.,2025-07-17,0213,3,False,0
+date-028-0,date-028,date,2021-07-19,f('2021-07-19'),Return True exactly when the ISO date is strictly before 2021-07-23.,2021-07-23,2310,0,False,1
+date-028-1,date-028,date,2021-08-02,f('2021-08-02'),Return True exactly when the ISO date is strictly before 2021-07-23.,2021-07-23,2310,0,False,0
+date-028-2,date-028,date,2021-08-07,f('2021-08-07'),Return True exactly when the ISO date is strictly before 2021-07-23.,2021-07-23,2310,0,False,0
+date-028-3,date-028,date,2021-07-12,f('2021-07-12'),Return True exactly when the ISO date is strictly before 2021-07-23.,2021-07-23,2310,0,False,1
+date-029-0,date-029,date,2010-09-25,f('2010-09-25'),Return True exactly when the ISO date is strictly after 2010-09-30.,2010-09-30,1203,1,False,0
+date-029-1,date-029,date,2010-09-23,f('2010-09-23'),Return True exactly when the ISO date is strictly after 2010-09-30.,2010-09-30,1203,1,False,0
+date-029-2,date-029,date,2010-09-26,f('2010-09-26'),Return True exactly when the ISO date is strictly after 2010-09-30.,2010-09-30,1203,1,False,0
+date-029-3,date-029,date,2010-10-04,f('2010-10-04'),Return True exactly when the ISO date is strictly after 2010-09-30.,2010-09-30,1203,1,False,1
+date-030-0,date-030,date,2025-09-08,f('2025-09-08'),Return True exactly when the ISO date is strictly after 2025-09-04.,2025-09-04,3210,1,False,1
+date-030-1,date-030,date,2025-08-26,f('2025-08-26'),Return True exactly when the ISO date is strictly after 2025-09-04.,2025-09-04,3210,1,False,0
+date-030-2,date-030,date,2025-09-16,f('2025-09-16'),Return True exactly when the ISO date is strictly after 2025-09-04.,2025-09-04,3210,1,False,1
+date-030-3,date-030,date,2025-09-20,f('2025-09-20'),Return True exactly when the ISO date is strictly after 2025-09-04.,2025-09-04,3210,1,False,1
+date-031-0,date-031,date,2005-08-15,f('2005-08-15'),Return True exactly when the ISO date is in the same year and month as 2005-08-31.,2005-08-31,3102,2,False,1
+date-031-1,date-031,date,2005-08-24,f('2005-08-24'),Return True exactly when the ISO date is in the same year and month as 2005-08-31.,2005-08-31,3102,2,False,1
+date-031-2,date-031,date,2005-09-01,f('2005-09-01'),Return True exactly when the ISO date is in the same year and month as 2005-08-31.,2005-08-31,3102,2,False,0
+date-031-3,date-031,date,2005-09-09,f('2005-09-09'),Return True exactly when the ISO date is in the same year and month as 2005-08-31.,2005-08-31,3102,2,False,0
+date-032-0,date-032,date,1999-09-22,f('1999-09-22'),Return True exactly when the ISO date is strictly after 1999-09-17.,1999-09-17,1230,1,False,1
+date-032-1,date-032,date,1999-09-06,f('1999-09-06'),Return True exactly when the ISO date is strictly after 1999-09-17.,1999-09-17,1230,1,False,0
+date-032-2,date-032,date,1999-09-13,f('1999-09-13'),Return True exactly when the ISO date is strictly after 1999-09-17.,1999-09-17,1230,1,False,0
+date-032-3,date-032,date,1999-09-17,f('1999-09-17'),Return True exactly when the ISO date is strictly after 1999-09-17.,1999-09-17,1230,1,False,0
+date-033-0,date-033,date,2015-11-16,f('2015-11-16'),Return True exactly when the ISO date is at most seven days away from 2015-11-08.,2015-11-08,3210,3,False,0
+date-033-1,date-033,date,2015-11-09,f('2015-11-09'),Return True exactly when the ISO date is at most seven days away from 2015-11-08.,2015-11-08,3210,3,False,1
+date-033-2,date-033,date,2015-11-23,f('2015-11-23'),Return True exactly when the ISO date is at most seven days away from 2015-11-08.,2015-11-08,3210,3,False,0
+date-033-3,date-033,date,2015-10-28,f('2015-10-28'),Return True exactly when the ISO date is at most seven days away from 2015-11-08.,2015-11-08,3210,3,False,0
+date-034-0,date-034,date,2021-11-15,f('2021-11-15'),Return True exactly when the ISO date is strictly after 2021-11-20.,2021-11-20,3210,1,False,0
+date-034-1,date-034,date,2021-11-06,f('2021-11-06'),Return True exactly when the ISO date is strictly after 2021-11-20.,2021-11-20,3210,1,False,0
+date-034-2,date-034,date,2021-11-27,f('2021-11-27'),Return True exactly when the ISO date is strictly after 2021-11-20.,2021-11-20,3210,1,False,1
+date-034-3,date-034,date,2021-11-05,f('2021-11-05'),Return True exactly when the ISO date is strictly after 2021-11-20.,2021-11-20,3210,1,False,0
+date-035-0,date-035,date,2011-07-21,f('2011-07-21'),Return True exactly when the ISO date is strictly before 2011-07-25.,2011-07-25,2130,0,False,1
+date-035-1,date-035,date,2011-07-30,f('2011-07-30'),Return True exactly when the ISO date is strictly before 2011-07-25.,2011-07-25,2130,0,False,0
+date-035-2,date-035,date,2011-07-16,f('2011-07-16'),Return True exactly when the ISO date is strictly before 2011-07-25.,2011-07-25,2130,0,False,1
+date-035-3,date-035,date,2011-07-17,f('2011-07-17'),Return True exactly when the ISO date is strictly before 2011-07-25.,2011-07-25,2130,0,False,1
+date-036-0,date-036,date,2003-07-08,f('2003-07-08'),Return True exactly when the ISO date is strictly after 2003-07-10.,2003-07-10,2130,1,False,0
+date-036-1,date-036,date,2003-07-12,f('2003-07-12'),Return True exactly when the ISO date is strictly after 2003-07-10.,2003-07-10,2130,1,False,1
+date-036-2,date-036,date,2003-07-14,f('2003-07-14'),Return True exactly when the ISO date is strictly after 2003-07-10.,2003-07-10,2130,1,False,1
+date-036-3,date-036,date,2003-07-03,f('2003-07-03'),Return True exactly when the ISO date is strictly after 2003-07-10.,2003-07-10,2130,1,False,0
+date-037-0,date-037,date,2018-06-23,f('2018-06-23'),Return True exactly when the ISO date is strictly before 2018-06-23.,2018-06-23,2103,0,False,0
+date-037-1,date-037,date,2018-06-14,f('2018-06-14'),Return True exactly when the ISO date is strictly before 2018-06-23.,2018-06-23,2103,0,False,1
+date-037-2,date-037,date,2018-06-25,f('2018-06-25'),Return True exactly when the ISO date is strictly before 2018-06-23.,2018-06-23,2103,0,False,0
+date-037-3,date-037,date,2018-06-21,f('2018-06-21'),Return True exactly when the ISO date is strictly before 2018-06-23.,2018-06-23,2103,0,False,1
+date-038-0,date-038,date,2007-08-13,f('2007-08-13'),Return True exactly when the ISO date is in the same year and month as 2007-08-17.,2007-08-17,1320,2,False,1
+date-038-1,date-038,date,2007-08-18,f('2007-08-18'),Return True exactly when the ISO date is in the same year and month as 2007-08-17.,2007-08-17,1320,2,False,1
+date-038-2,date-038,date,2007-08-05,f('2007-08-05'),Return True exactly when the ISO date is in the same year and month as 2007-08-17.,2007-08-17,1320,2,False,1
+date-038-3,date-038,date,2007-08-26,f('2007-08-26'),Return True exactly when the ISO date is in the same year and month as 2007-08-17.,2007-08-17,1320,2,False,1
+date-039-0,date-039,date,2006-05-11,f('2006-05-11'),Return True exactly when the ISO date is in the same year and month as 2006-05-02.,2006-05-02,3012,2,False,1
+date-039-1,date-039,date,2006-05-12,f('2006-05-12'),Return True exactly when the ISO date is in the same year and month as 2006-05-02.,2006-05-02,3012,2,False,1
+date-039-2,date-039,date,2006-05-05,f('2006-05-05'),Return True exactly when the ISO date is in the same year and month as 2006-05-02.,2006-05-02,3012,2,False,1
+date-039-3,date-039,date,2006-05-10,f('2006-05-10'),Return True exactly when the ISO date is in the same year and month as 2006-05-02.,2006-05-02,3012,2,False,1
+date-040-0,date-040,date,2002-06-24,f('2002-06-24'),Return True exactly when the ISO date is at most seven days away from 2002-06-18.,2002-06-18,2103,3,False,1
+date-040-1,date-040,date,2002-06-08,f('2002-06-08'),Return True exactly when the ISO date is at most seven days away from 2002-06-18.,2002-06-18,2103,3,False,0
+date-040-2,date-040,date,2002-06-30,f('2002-06-30'),Return True exactly when the ISO date is at most seven days away from 2002-06-18.,2002-06-18,2103,3,False,0
+date-040-3,date-040,date,2002-06-26,f('2002-06-26'),Return True exactly when the ISO date is at most seven days away from 2002-06-18.,2002-06-18,2103,3,False,0
+date-041-0,date-041,date,2017-03-20,f('2017-03-20'),Return True exactly when the ISO date is strictly after 2017-03-28.,2017-03-28,3021,1,False,0
+date-041-1,date-041,date,2017-04-04,f('2017-04-04'),Return True exactly when the ISO date is strictly after 2017-03-28.,2017-03-28,3021,1,False,1
+date-041-2,date-041,date,2017-04-12,f('2017-04-12'),Return True exactly when the ISO date is strictly after 2017-03-28.,2017-03-28,3021,1,False,1
+date-041-3,date-041,date,2017-03-13,f('2017-03-13'),Return True exactly when the ISO date is strictly after 2017-03-28.,2017-03-28,3021,1,False,0
+date-042-0,date-042,date,2015-08-17,f('2015-08-17'),Return True exactly when the ISO date is in the same year and month as 2015-08-14.,2015-08-14,2310,2,False,1
+date-042-1,date-042,date,2015-08-02,f('2015-08-02'),Return True exactly when the ISO date is in the same year and month as 2015-08-14.,2015-08-14,2310,2,False,1
+date-042-2,date-042,date,2015-08-13,f('2015-08-13'),Return True exactly when the ISO date is in the same year and month as 2015-08-14.,2015-08-14,2310,2,False,1
+date-042-3,date-042,date,2015-08-23,f('2015-08-23'),Return True exactly when the ISO date is in the same year and month as 2015-08-14.,2015-08-14,2310,2,False,1
+date-043-0,date-043,date,2012-09-08,f('2012-09-08'),Return True exactly when the ISO date is at most seven days away from 2012-09-17.,2012-09-17,1320,3,False,0
+date-043-1,date-043,date,2012-09-26,f('2012-09-26'),Return True exactly when the ISO date is at most seven days away from 2012-09-17.,2012-09-17,1320,3,False,0
+date-043-2,date-043,date,2012-09-09,f('2012-09-09'),Return True exactly when the ISO date is at most seven days away from 2012-09-17.,2012-09-17,1320,3,False,0
+date-043-3,date-043,date,2012-09-15,f('2012-09-15'),Return True exactly when the ISO date is at most seven days away from 2012-09-17.,2012-09-17,1320,3,False,1
+date-044-0,date-044,date,2013-06-12,f('2013-06-12'),Return True exactly when the ISO date is strictly before 2013-06-04.,2013-06-04,3021,0,False,0
+date-044-1,date-044,date,2013-06-19,f('2013-06-19'),Return True exactly when the ISO date is strictly before 2013-06-04.,2013-06-04,3021,0,False,0
+date-044-2,date-044,date,2013-05-24,f('2013-05-24'),Return True exactly when the ISO date is strictly before 2013-06-04.,2013-06-04,3021,0,False,1
+date-044-3,date-044,date,2013-05-28,f('2013-05-28'),Return True exactly when the ISO date is strictly before 2013-06-04.,2013-06-04,3021,0,False,1
+date-045-0,date-045,date,2014-01-04,f('2014-01-04'),Return True exactly when the ISO date is strictly before 2014-01-08.,2014-01-08,0213,0,False,1
+date-045-1,date-045,date,2013-12-24,f('2013-12-24'),Return True exactly when the ISO date is strictly before 2014-01-08.,2014-01-08,0213,0,False,1
+date-045-2,date-045,date,2014-01-12,f('2014-01-12'),Return True exactly when the ISO date is strictly before 2014-01-08.,2014-01-08,0213,0,False,0
+date-045-3,date-045,date,2014-01-13,f('2014-01-13'),Return True exactly when the ISO date is strictly before 2014-01-08.,2014-01-08,0213,0,False,0
+date-046-0,date-046,date,2009-06-27,f('2009-06-27'),Return True exactly when the ISO date is in the same year and month as 2009-06-18.,2009-06-18,1203,2,False,1
+date-046-1,date-046,date,2009-06-19,f('2009-06-19'),Return True exactly when the ISO date is in the same year and month as 2009-06-18.,2009-06-18,1203,2,False,1
+date-046-2,date-046,date,2009-06-21,f('2009-06-21'),Return True exactly when the ISO date is in the same year and month as 2009-06-18.,2009-06-18,1203,2,False,1
+date-046-3,date-046,date,2009-06-18,f('2009-06-18'),Return True exactly when the ISO date is in the same year and month as 2009-06-18.,2009-06-18,1203,2,False,1
+date-047-0,date-047,date,2010-03-31,f('2010-03-31'),Return True exactly when the ISO date is at most seven days away from 2010-03-29.,2010-03-29,0231,3,False,1
+date-047-1,date-047,date,2010-04-12,f('2010-04-12'),Return True exactly when the ISO date is at most seven days away from 2010-03-29.,2010-03-29,0231,3,False,0
+date-047-2,date-047,date,2010-04-07,f('2010-04-07'),Return True exactly when the ISO date is at most seven days away from 2010-03-29.,2010-03-29,0231,3,False,0
+date-047-3,date-047,date,2010-04-03,f('2010-04-03'),Return True exactly when the ISO date is at most seven days away from 2010-03-29.,2010-03-29,0231,3,False,1
+date-048-0,date-048,date,2014-03-12,f('2014-03-12'),Return True exactly when the ISO date is at most seven days away from 2014-03-20.,2014-03-20,0213,3,False,0
+date-048-1,date-048,date,2014-04-01,f('2014-04-01'),Return True exactly when the ISO date is at most seven days away from 2014-03-20.,2014-03-20,0213,3,False,0
+date-048-2,date-048,date,2014-04-02,f('2014-04-02'),Return True exactly when the ISO date is at most seven days away from 2014-03-20.,2014-03-20,0213,3,False,0
+date-048-3,date-048,date,2014-03-07,f('2014-03-07'),Return True exactly when the ISO date is at most seven days away from 2014-03-20.,2014-03-20,0213,3,False,0
+date-049-0,date-049,date,2025-01-28,f('2025-01-28'),Return True exactly when the ISO date is at most seven days away from 2025-01-30.,2025-01-30,3012,3,False,1
+date-049-1,date-049,date,2025-01-16,f('2025-01-16'),Return True exactly when the ISO date is at most seven days away from 2025-01-30.,2025-01-30,3012,3,False,0
+date-049-2,date-049,date,2025-01-29,f('2025-01-29'),Return True exactly when the ISO date is at most seven days away from 2025-01-30.,2025-01-30,3012,3,False,1
+date-049-3,date-049,date,2025-01-27,f('2025-01-27'),Return True exactly when the ISO date is at most seven days away from 2025-01-30.,2025-01-30,3012,3,False,1
+date-050-0,date-050,date,2020-06-20,f('2020-06-20'),Return True exactly when the ISO date is in the same year and month as 2020-06-20.,2020-06-20,0321,2,False,1
+date-050-1,date-050,date,2020-06-19,f('2020-06-19'),Return True exactly when the ISO date is in the same year and month as 2020-06-20.,2020-06-20,0321,2,False,1
+date-050-2,date-050,date,2020-06-25,f('2020-06-25'),Return True exactly when the ISO date is in the same year and month as 2020-06-20.,2020-06-20,0321,2,False,1
+date-050-3,date-050,date,2020-06-10,f('2020-06-10'),Return True exactly when the ISO date is in the same year and month as 2020-06-20.,2020-06-20,0321,2,False,1
+date-051-0,date-051,date,2016-10-14,f('2016-10-14'),Return True exactly when the ISO date is strictly after 2016-10-03.,2016-10-03,2013,1,False,1
+date-051-1,date-051,date,2016-10-05,f('2016-10-05'),Return True exactly when the ISO date is strictly after 2016-10-03.,2016-10-03,2013,1,False,1
+date-051-2,date-051,date,2016-09-25,f('2016-09-25'),Return True exactly when the ISO date is strictly after 2016-10-03.,2016-10-03,2013,1,False,0
+date-051-3,date-051,date,2016-09-21,f('2016-09-21'),Return True exactly when the ISO date is strictly after 2016-10-03.,2016-10-03,2013,1,False,0
+date-052-0,date-052,date,2024-12-20,f('2024-12-20'),Return True exactly when the ISO date is strictly before 2024-12-21.,2024-12-21,0231,0,False,1
+date-052-1,date-052,date,2024-12-12,f('2024-12-12'),Return True exactly when the ISO date is strictly before 2024-12-21.,2024-12-21,0231,0,False,1
+date-052-2,date-052,date,2024-12-19,f('2024-12-19'),Return True exactly when the ISO date is strictly before 2024-12-21.,2024-12-21,0231,0,False,1
+date-052-3,date-052,date,2024-12-09,f('2024-12-09'),Return True exactly when the ISO date is strictly before 2024-12-21.,2024-12-21,0231,0,False,1
+date-053-0,date-053,date,2014-09-21,f('2014-09-21'),Return True exactly when the ISO date is at most seven days away from 2014-09-07.,2014-09-07,0321,3,False,0
+date-053-1,date-053,date,2014-08-25,f('2014-08-25'),Return True exactly when the ISO date is at most seven days away from 2014-09-07.,2014-09-07,0321,3,False,0
+date-053-2,date-053,date,2014-09-18,f('2014-09-18'),Return True exactly when the ISO date is at most seven days away from 2014-09-07.,2014-09-07,0321,3,False,0
+date-053-3,date-053,date,2014-09-02,f('2014-09-02'),Return True exactly when the ISO date is at most seven days away from 2014-09-07.,2014-09-07,0321,3,False,1
+date-054-0,date-054,date,2015-05-22,f('2015-05-22'),Return True exactly when the ISO date is strictly before 2015-05-26.,2015-05-26,3201,0,False,1
+date-054-1,date-054,date,2015-05-12,f('2015-05-12'),Return True exactly when the ISO date is strictly before 2015-05-26.,2015-05-26,3201,0,False,1
+date-054-2,date-054,date,2015-06-05,f('2015-06-05'),Return True exactly when the ISO date is strictly before 2015-05-26.,2015-05-26,3201,0,False,0
+date-054-3,date-054,date,2015-06-07,f('2015-06-07'),Return True exactly when the ISO date is strictly before 2015-05-26.,2015-05-26,3201,0,False,0
+date-055-0,date-055,date,1999-06-23,f('1999-06-23'),Return True exactly when the ISO date is in the same year and month as 1999-06-10.,1999-06-10,3012,2,False,1
+date-055-1,date-055,date,1999-06-04,f('1999-06-04'),Return True exactly when the ISO date is in the same year and month as 1999-06-10.,1999-06-10,3012,2,False,1
+date-055-2,date-055,date,1999-06-11,f('1999-06-11'),Return True exactly when the ISO date is in the same year and month as 1999-06-10.,1999-06-10,3012,2,False,1
+date-055-3,date-055,date,1999-06-12,f('1999-06-12'),Return True exactly when the ISO date is in the same year and month as 1999-06-10.,1999-06-10,3012,2,False,1
+date-056-0,date-056,date,2013-10-02,f('2013-10-02'),Return True exactly when the ISO date is strictly before 2013-10-01.,2013-10-01,1320,0,False,0
+date-056-1,date-056,date,2013-10-13,f('2013-10-13'),Return True exactly when the ISO date is strictly before 2013-10-01.,2013-10-01,1320,0,False,0
+date-056-2,date-056,date,2013-10-05,f('2013-10-05'),Return True exactly when the ISO date is strictly before 2013-10-01.,2013-10-01,1320,0,False,0
+date-056-3,date-056,date,2013-10-06,f('2013-10-06'),Return True exactly when the ISO date is strictly before 2013-10-01.,2013-10-01,1320,0,False,0
+date-057-0,date-057,date,2023-09-24,f('2023-09-24'),Return True exactly when the ISO date is strictly before 2023-09-18.,2023-09-18,3012,0,False,0
+date-057-1,date-057,date,2023-09-21,f('2023-09-21'),Return True exactly when the ISO date is strictly before 2023-09-18.,2023-09-18,3012,0,False,0
+date-057-2,date-057,date,2023-09-05,f('2023-09-05'),Return True exactly when the ISO date is strictly before 2023-09-18.,2023-09-18,3012,0,False,1
+date-057-3,date-057,date,2023-09-12,f('2023-09-12'),Return True exactly when the ISO date is strictly before 2023-09-18.,2023-09-18,3012,0,False,1
+date-058-0,date-058,date,2021-10-23,f('2021-10-23'),Return True exactly when the ISO date is strictly after 2021-10-31.,2021-10-31,1023,1,False,0
+date-058-1,date-058,date,2021-10-17,f('2021-10-17'),Return True exactly when the ISO date is strictly after 2021-10-31.,2021-10-31,1023,1,False,0
+date-058-2,date-058,date,2021-10-30,f('2021-10-30'),Return True exactly when the ISO date is strictly after 2021-10-31.,2021-10-31,1023,1,False,0
+date-058-3,date-058,date,2021-11-10,f('2021-11-10'),Return True exactly when the ISO date is strictly after 2021-10-31.,2021-10-31,1023,1,False,1
+date-059-0,date-059,date,2006-05-04,f('2006-05-04'),Return True exactly when the ISO date is strictly after 2006-04-22.,2006-04-22,3201,1,False,1
+date-059-1,date-059,date,2006-04-19,f('2006-04-19'),Return True exactly when the ISO date is strictly after 2006-04-22.,2006-04-22,3201,1,False,0
+date-059-2,date-059,date,2006-04-26,f('2006-04-26'),Return True exactly when the ISO date is strictly after 2006-04-22.,2006-04-22,3201,1,False,1
+date-059-3,date-059,date,2006-04-15,f('2006-04-15'),Return True exactly when the ISO date is strictly after 2006-04-22.,2006-04-22,3201,1,False,0
+date-060-0,date-060,date,2024-02-15,f('2024-02-15'),Return True exactly when the ISO date is at most seven days away from 2024-02-22.,2024-02-22,2130,3,False,1
+date-060-1,date-060,date,2024-03-01,f('2024-03-01'),Return True exactly when the ISO date is at most seven days away from 2024-02-22.,2024-02-22,2130,3,False,0
+date-060-2,date-060,date,2024-03-06,f('2024-03-06'),Return True exactly when the ISO date is at most seven days away from 2024-02-22.,2024-02-22,2130,3,False,0
+date-060-3,date-060,date,2024-02-28,f('2024-02-28'),Return True exactly when the ISO date is at most seven days away from 2024-02-22.,2024-02-22,2130,3,False,1
+date-061-0,date-061,date,2007-10-11,f('2007-10-11'),Return True exactly when the ISO date is strictly after 2007-10-20.,2007-10-20,2103,1,False,0
+date-061-1,date-061,date,2007-10-23,f('2007-10-23'),Return True exactly when the ISO date is strictly after 2007-10-20.,2007-10-20,2103,1,False,1
+date-061-2,date-061,date,2007-10-16,f('2007-10-16'),Return True exactly when the ISO date is strictly after 2007-10-20.,2007-10-20,2103,1,False,0
+date-061-3,date-061,date,2007-10-19,f('2007-10-19'),Return True exactly when the ISO date is strictly after 2007-10-20.,2007-10-20,2103,1,False,0
+date-062-0,date-062,date,2015-03-21,f('2015-03-21'),Return True exactly when the ISO date is in the same year and month as 2015-03-24.,2015-03-24,2013,2,False,1
+date-062-1,date-062,date,2015-04-01,f('2015-04-01'),Return True exactly when the ISO date is in the same year and month as 2015-03-24.,2015-03-24,2013,2,False,0
+date-062-2,date-062,date,2015-04-09,f('2015-04-09'),Return True exactly when the ISO date is in the same year and month as 2015-03-24.,2015-03-24,2013,2,False,0
+date-062-3,date-062,date,2015-03-31,f('2015-03-31'),Return True exactly when the ISO date is in the same year and month as 2015-03-24.,2015-03-24,2013,2,False,1
+date-063-0,date-063,date,2025-02-21,f('2025-02-21'),Return True exactly when the ISO date is in the same year and month as 2025-03-03.,2025-03-03,0213,2,False,0
+date-063-1,date-063,date,2025-03-08,f('2025-03-08'),Return True exactly when the ISO date is in the same year and month as 2025-03-03.,2025-03-03,0213,2,False,1
+date-063-2,date-063,date,2025-02-23,f('2025-02-23'),Return True exactly when the ISO date is in the same year and month as 2025-03-03.,2025-03-03,0213,2,False,0
+date-063-3,date-063,date,2025-02-22,f('2025-02-22'),Return True exactly when the ISO date is in the same year and month as 2025-03-03.,2025-03-03,0213,2,False,0
