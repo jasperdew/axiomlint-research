@@ -14,7 +14,7 @@ from attribution.panel import MODELS, P, compact, digest, programs
 
 DERIVED = (
     "planning risks predictions pools summary ranking quality audit calibration "
-    "checks cost witnesses stress"
+    "checks cost witnesses stress sensitivity polarity_items polarity_summary"
 ).split()
 
 
@@ -96,6 +96,22 @@ def verify():
         assert q.loc[q.win, "full"].between(0, 1).all()
         h = witnesses[witnesses.model == model].reset_index(drop=True)
         assert np.array_equal(h[["i", "j", "world"]], q.loc[q.win, ["i", "j", "world"]])
+        # Audit each recorded stop by enumerating every compatible error map.
+        runs = checks[checks.model == model]
+        assert np.array_equal(runs[["i", "j"]], q.loc[q.win, ["i", "j"]])
+        for k, r in zip(np.flatnonzero(q.win), runs.itertuples(), strict=True):
+            revealed = sum(weights)[k] > 0
+            assert revealed.sum() == r.initial
+            possible = (MAPS[:, revealed] == bad[k, revealed]).all(1)
+            alloc = d[k, :4].sum() * (MAPS[:, :4].mean(1) - MAPS[:, 4:].mean(1))
+            decision = MAPS @ d[k] - 2 * alloc > 1e-9
+            path = [] if pd.isna(r.path) else [int(i) for i in str(r.path).split("-")]
+            assert len(path) == r.adaptive
+            for i in path:
+                assert not revealed[i] and len(np.unique(decision[possible])) == 2
+                revealed[i] = True
+                possible &= MAPS[:, i] == bad[k, i]
+            assert possible.any() and (decision[possible] == q.dominant.iloc[k]).all()
         mask = np.zeros(len(q), bool)
         mask[q.win] = h.strict
         use = sum(weights)[mask] > 0
@@ -109,6 +125,26 @@ def verify():
                 )
             alloc = d[mask, :4].sum(1) * (v[:, :4].mean(1) - v[:, 4:].mean(1))
             assert ((q.gain.to_numpy()[mask] - 2 * alloc) * sgn > 1e-9).all()
+    from attribution.polarity import panel
+
+    extension = read("polarity_items")
+    calls = panel()
+    assert [digest(compact([r[4], r[5]])) for r in calls] == extension.uid.tolist()
+    assert [r[-1] for r in calls] == extension.truth.tolist()
+    for mapping in ("normal", "inverse"):
+        raw = read(mapping)
+        assert raw.uid.equals(extension.uid)
+        for condition in ("first", "last"):
+            np.testing.assert_array_equal(
+                raw[condition], extension[mapping + "_" + condition]
+            )
+    delta = (
+        extension.normal_first
+        + extension.normal_last
+        - extension.inverse_first
+        - extension.inverse_last
+    ) / 2
+    np.testing.assert_allclose(delta, extension.contrast, atol=1e-12)
     print(
         f"Verified {len(frame)} cases, {len(obs)} pools, {len(checks)} audits, {repeats} repeat flips."
     )

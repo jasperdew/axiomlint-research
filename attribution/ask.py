@@ -4,10 +4,27 @@ import argparse
 import json
 
 import numpy as np
+import pandas as pd
 
 from attribution.certificate import answer, bounds, planner
-from attribution.forecast import EPS, coefficients, predict, train
+from attribution.forecast import EPS, coefficients, forecast, predict, train
 from attribution.panel import MODELS
+
+
+def preview(model, x):
+    """Output-only diagnostics. No item labels enter this call."""
+    pairs = pd.DataFrame(dict(i=[0], j=[1]))
+    x = x.reshape(2, 4)
+    risks = predict(train(model)[0], x)
+    f = forecast(x, risks, pairs).iloc[0]
+    return dict(
+        possible_gain=bool(f.possible),
+        changes_allocation=bool(f.reallocated),
+        ambiguous_if_gain=bool(f.ambiguous),
+        estimated_loss_probability=float(f.full_loss),
+        estimated_localization_given_gain=float(f.full) if f.possible else None,
+        scope="Research forecast only. Does not authorize skipping verification.",
+    )
 
 
 def advise(model, x, state):
@@ -35,6 +52,7 @@ def advise(model, x, state):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", choices=MODELS)
+    parser.add_argument("--preview", action="store_true", help=preview.__doc__)
     parser.add_argument(
         "state", help="eight characters in input order, 1 error, 0 correct, ? unknown"
     )
@@ -45,7 +63,11 @@ def main():
         help="four margins per function, indices start at zero",
     )
     a = parser.parse_args()
-    print(json.dumps(advise(a.model, np.array(a.margins), a.state), indent=2))
+    if a.preview and a.state != "????????":
+        parser.error("Use ???????? in preview mode")
+    x = np.array(a.margins)
+    out = preview(a.model, x) if a.preview else advise(a.model, x, a.state)
+    print(json.dumps(out, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

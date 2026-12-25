@@ -189,3 +189,15 @@ class Polarity(unittest.TestCase):
                 sorted(u["first"].rstrip(".").split(". ")),
                 sorted(u["last"].rstrip(".").split(". ")),
             )
+
+
+class Preview(unittest.TestCase):
+    def test_ambiguity_is_structural(self):
+        from attribution.ask import preview
+
+        no_change = preview("gemma", np.arange(1.0, 9.0))
+        self.assertFalse(no_change["possible_gain"])
+        self.assertIsNone(no_change["estimated_localization_given_gain"])
+        out = preview("llama", np.array([-2, -1, -4, -6, -6, -2, -2, 1.0]))
+        self.assertTrue(out["ambiguous_if_gain"])
+        self.assertTrue(0 < out["estimated_localization_given_gain"] < 1)
