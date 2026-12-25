@@ -1,0 +1,69 @@
+{
+  "key": "llama",
+  "threads": 9,
+  "phase": 2,
+  "direct": {
+    "seconds": 193.459,
+    "inputs": 1152,
+    "tokens": 61726,
+    "labels": [
+      "True",
+      "False"
+    ],
+    "ids": [
+      3082,
+      3641
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "binding": {
+    "seconds": 71.943,
+    "inputs": 288,
+    "tokens": 24148,
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "ids": [
+      362,
+      426,
+      356,
+      423
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "review": {
+    "seconds": 67.328,
+    "inputs": 288,
+    "tokens": 22062,
+    "labels": [
+      "True",
+      "False"
+    ],
+    "ids": [
+      3082,
+      3641
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "reverse": {
+    "seconds": 31.86,
+    "inputs": 288,
+    "tokens": 15435,
+    "labels": [
+      "True",
+      "False"
+    ],
+    "ids": [
+      3082,
+      3641
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  }
+}

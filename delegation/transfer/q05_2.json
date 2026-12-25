@@ -1,0 +1,69 @@
+{
+  "key": "q05",
+  "threads": 9,
+  "phase": 2,
+  "direct": {
+    "seconds": 42.242,
+    "inputs": 1152,
+    "tokens": 87091,
+    "labels": [
+      "True",
+      "False"
+    ],
+    "ids": [
+      3007,
+      3557
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "binding": {
+    "seconds": 14.203,
+    "inputs": 288,
+    "tokens": 30009,
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "ids": [
+      362,
+      425,
+      356,
+      422
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "review": {
+    "seconds": 14.345,
+    "inputs": 288,
+    "tokens": 28773,
+    "labels": [
+      "True",
+      "False"
+    ],
+    "ids": [
+      3007,
+      3557
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "reverse": {
+    "seconds": 11.041,
+    "inputs": 288,
+    "tokens": 21777,
+    "labels": [
+      "True",
+      "False"
+    ],
+    "ids": [
+      3007,
+      3557
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  }
+}
