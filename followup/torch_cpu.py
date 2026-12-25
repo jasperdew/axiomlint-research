@@ -92,6 +92,11 @@ class CPU:
         h = self.model.model(input_ids=ids, use_cache=False).last_hidden_state[
             torch.arange(len(seq)), torch.tensor(lengths) - 1
         ]
+        if getattr(self, "check_head", False):
+            # Two float32 dot products avoid rounding two large logits before subtraction.
+            head = self.model.lm_head.weight[torch.tensor(choices)].float()
+            direct = (head * h[:, None, :].float()).sum(-1)
+            self.direct = (direct[:, 0] - direct[:, 1]).tolist()
         z = self.model.lm_head(h)
         pair = z.gather(1, torch.tensor(choices)).float()
         score = pair[:, 0] - pair[:, 1]
