@@ -1,0 +1,19 @@
+\newpage
+\tagline{FOLLOW-UP \quad / \quad MAPPING AND ORDER}
+\heading{7\quad What did Gemma's constant answer hide?}
+A constant prediction does not imply a constant score. Gemma's original margins ranged from $+1.93$ to $+9.12$ on generated contracts. A useful test is whether those scores track the contract when the meaning of the two answers is reversed. We specified this \repo{commit/4165426}{separate follow-up} after noticing the unanimous predictions and before generating 192 new four-call contracts. We excluded all earlier calls and rule keys, retained the same grammar and used Gemma alone. This extension cannot rescue the original comparison.
+
+\textbf{Intervention.} For each of 768 new calls we stated the condition, followed by two instructions. In the ordinary mapping a satisfied condition requires True and a failed condition requires False. The inverted mapping exchanges True and False. In each mapping we placed the satisfaction instruction first or last. Changing order preserves semantics. Changing the mapping reverses the correct answer.
+
+\tbl{llrrr}{Mapping & Satisfaction clause & True outputs & Accuracy (\%) & Ranking \\ \midrule
+\rows{polarity}}
+\captext{\textbf{Table 9.} Counts out of 768. Accuracy uses the required mapping. Ranking is the probability that a larger True-minus-False margin identifies the call satisfying the original condition within a mixed contract. Inverted prompts should rank below .5 if they track the reversal.}
+
+Under the inverted mapping, switching only the order changed all 768 choices. Under the ordinary mapping it changed 352. Both inverted prompts had accuracy near chance. Joint correctness on the ordinary and inverted versions was 50.5\% with the satisfaction clause first and 24.7\% with it last. The first figure equals the prevalence of satisfied conditions because the model always chose True and False, respectively.
+
+\textbf{Can the margins recover the distinction?} We subtracted the average inverted margin from the average ordinary margin for each input. A contribution depending only on the input cancels. The primary within-contract ranking was .523 $[.462,.583]$ across 139 eligible contracts. We required at least 80 contracts, a point estimate of .55 and a lower limit above .50. Intervals use 20,000 draws of entire contracts. The criterion failed. The two order-specific rankings were .533 and .478. No call had four True predictions, leaving the prespecified invariant-True comparison undefined. Predicting satisfaction from a positive difference alone was correct on 50.9\% of calls.
+
+\heading{7.1\quad Interpretation}
+We can causally attribute the changed answers in these exact prompts to clause order. We cannot infer that the same mechanism caused the original one-sided answers, or that Gemma generally fails to encode semantics. The model, grammar, templates and scoring convention are fixed. In particular, short Boolean outputs can react to lexical position even when the underlying condition has not changed.
+
+Across the main and follow-up studies, all 128 repeated first-batch margins matched on the measurement host. This check addresses immediate numerical repeatability. It offers no protection against prompt dependence.

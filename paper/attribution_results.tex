@@ -1,0 +1,93 @@
+\newpage
+\tagline{RESULTS \quad / \quad GENERATED CONTRACTS}
+\heading{4\quad What could the scores explain?}
+The direction of the earlier Llama result reversed. On the new grammar signed review found fewer errors than local uncertainty. This deficit persisted with one review per function ($-5.5$ points, 95\% interval $[-9.6,-1.3]$). In this setting the error positions within functions explain most of the decline. Gemma predicted True on all 1,536 generated calls, so signed and local priorities coincided exactly. Its conditional forecast cannot be evaluated on this panel.
+
+\tbl{lrrr}{Author & Gain $D$ & Allocation $A$ & Within $W$ \\ \midrule
+\rows{gain}}
+\captext{\textbf{Table 2.} Paired precision differences in percentage points over all 1,344 pools per author, with block intervals. The Qwen arm is secondary throughout.}
+
+\tbl{lrrrrr}{Author & Gains & Given gain & Precisions & Union & Strict pair \\ \midrule
+\rows{identify}}
+\captext{\textbf{Table 3.} Counts of realized gains and how many still admit both explanations given success alone, the two precision values, or all labels checked by either policy. The final column additionally fixes the entire confusion matrix and excludes ties on both sides.}
+
+Of 154 Llama gains, 125 still needed evidence beyond the union. For 39, even preserving all inspected items and the exact numbers of false positives and negatives allowed strictly opposite explanations. The \art{witnesses.csv}{paired witnesses} provide the two binary completions. Their existence demonstrates ambiguity under partial information. It does not imply equal probability.
+
+\heading{4.1\quad Can a forecast do better than counting maps?}
+We forecast the probability of $W>A$ conditional on a gain before consulting labels. Our primary score was the mean squared probability error (Brier score) among ambiguous, realized gains. The joint criterion required a reduction of at least .010 with positive paired lower limits against both uniform and sign models in both primary authors. We required at least 100 eligible gains, 25 contributing blocks and 20 examples of each class per author.
+
+\tbl{lrrrrrrrr}{Author & $n$ & $W>A$ & Blocks & Full & Uniform & Sign & Magnitude & AUC \\ \midrule
+\rows{forecast}}
+\captext{\textbf{Table 4.} Conditional forecast results. Lower Brier scores are better. AUC is the full forecast's discrimination. Undefined cells reflect the lack of gains.}
+
+For Llama the Brier reduction versus sign alone was $.0103$ $[.0019,.0180]$. Against uniform mass it was $-.0079$ $[-.0342,.0182]$. The full model's mean probability of .480 closely matched the observed .480, yet uniform weighting ranked outcomes better. The magnitude model had the lowest point loss for Llama. Its advantage over the full model was uncertain. The prespecified joint prediction criterion failed.
+\newpage
+\tagline{RESULTS \quad / \quad CONTROLS}
+\heading{5\quad Does the author know which call failed?}
+Within functions containing errors and correct calls, we compared all error--correct pairs. A higher risk on the error scores one, a tie scores half. We averaged within each function and then across functions. For the same-answer control, we averaged over eligible predicted classes within each function. Hidden and peer evidence are their margins multiplied by $-b_i$ for the original author's sign. These are additional calls available only to the controls.
+
+\tbl{llrrrrrr}{Author & Pairs & Suites & Full & Raw & Sign & Hidden & Peer \\ \midrule
+\rows{ranking}}
+\captext{\textbf{Table 5.} Within-function discrimination. The same-answer comparison removes the possibility of winning solely by favoring a predicted class. Only eligible functions contribute.}
+
+\begin{center}\small\rows{plot}\end{center}
+\captext{\textbf{Figure 1.} Full predictor with 95\% block intervals. The dark line is chance. Eligibility can change between rows. Gemma supplied just one predicted class.}
+
+For Llama the paired full-minus-hidden difference was $-.005$ $[-.054,.042]$ and full-minus-peer was $-.038$ $[-.102,.027]$. For Gemma these were $.021$ $[-.037,.078]$ and $-.059$ $[-.125,.010]$. The superiority rule requiring both controls and chance to be beaten in both primary authors failed. Qwen retained above-chance discrimination on same-answer pairs, without an independent comparison to itself.
+
+\textbf{What does same-answer discrimination add?} Within a predicted class the sign indicator is constant, and $S$ and $L$ differ only by a class-specific shift. On these data the fitted risk and raw margin therefore gave the same ordering on same-answer pairs. Cross-class features can improve a pooled result without adding any ordering ability here.
+
+\newpage
+\tagline{PRACTICAL DECISIONS}
+\heading{5.1\quad Predicting when to switch}
+A deployment policy must decide before learning whether review improves. We used the fitted probabilities to compute $d^\top p$, choosing signed centering for a strictly positive value and local uncertainty otherwise. Direct risk ranks the same eight assertions by their estimated probability of error. Raw uncertainty, local uncertainty, signed centering and fixed quotas need no fitting. Each policy spends two reviews.
+\tbl{lrrrrrrrr}{Author & Gate & Signed & Local & Raw & Direct & Quota & Loss & Joint \\ \midrule
+\rows{audit}}
+\captext{\textbf{Table 6.} Precision (\%) when using signed only for a positive forecast gain, fixed policies, direct top-two risk and one signed review per function. Last columns are unconditional AUROCs of a signed loss and of a localization-dominant gain.}
+
+The gate missed the deployment rule. An exploratory restriction to pools where the policies actually selected differently reduced loss AUROC from .768 to .535 on Llama and from .816 to .584 on Qwen. Just flagging a changed queue scored .751 and .779 on all pools. An identical queue cannot lose. Detecting that fact can mask weak discrimination among real choices.
+
+The distinction matters in practice. For Llama, only 820 of 1,344 pools admitted any change in hits. Choosing by forecast expected gain performed 4.3 points worse than local review $[-7.1,-1.5]$ and 6.7 points worse than raw uncertainty $[-10.6,-2.8]$. The label-free change flag tests whether the two inclusion vectors differ. It does not predict which order will win.
+
+\heading{5.2\quad Which calls need independent verification?}
+We separately ranked all 1,536 generated calls at once. A perfect external checker verified the top 384. Here a uniform random check finds errors at their base rate. Residual risk is the error fraction among the 1,152 unchecked calls. The ranking of policies can change when a budget is shared across the full panel.
+
+\tbl{lrrrrrr}{ & \multicolumn{3}{c}{Errors found} & \multicolumn{2}{c}{Residual risk (\%)} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Author & Random & Raw & Full & Raw & Full & Total errors \\ \midrule
+Llama & 152.5 & 185 & 142 & 36.9 & 40.6 & 610 \\
+Gemma & 200.5 & 267 & 203 & 46.4 & 52.0 & 802 \\
+Qwen & 150.0 & 175 & 207 & 36.9 & 34.1 & 600 \\}
+\captext{\textbf{Panel-wide audit.} Expected hits under uniform selection and measured hits for the two rankings. Full uses the previously trained six-feature predictor. See \art{audit.csv}{all audit arms}.}
+
+\textbf{A second composition effect.} Why does raw uncertainty look strong on Gemma despite nearly chance-level discrimination within functions? In an exploratory calculation we kept the raw queue's reviews per function fixed, selecting uniformly inside each function. Expected hits were 257, compared with 267 observed and 200.5 under global random review. Thus 56.5 of the 66.5 additional hits (85\%) came from where the budget went. The remaining ten hits reflect selection within functions under this benchmark.
+
+On the schema panel raw uncertainty found 59, 55 and 51 errors in 98 reviews, compared with 56, 45 and 49 for full risk. Neither method justifies accepting all remaining expectations without checks.
+\newpage
+\tagline{EXACT VERIFICATION}
+\heading{6\quad When to ask for another label}
+After verifying every call with positive inclusion under either policy, $D$ is known. Let $K$ denote the known indices, $U$ the remaining indices, $v=d-2a$ and $B=\sum_{i\in K}v_i e_i$. The sharp interval for $W-A$ is
+\[
+  \left[B+\sum_{i\in U}\min(0,v_i),\quad B+\sum_{i\in U}\max(0,v_i)\right].
+\]
+Choosing each unknown bit independently to minimize or maximize its term attains the endpoints. Stop if the lower endpoint is positive or the upper endpoint is nonpositive. Otherwise there are two completions requiring different decisions. Any procedure guaranteed correct on both must acquire further evidence. For Table 1, checking calls 1, 2 and 8 leaves the interval $[-.25,1]$. If calls 3 and 4 are both correct, the lower bound rises to $.25$ and the audit can stop.
+
+\textbf{Order versus stopping.} At each unresolved state $z$, with predicted error probabilities $p_i$, the dynamic policy minimizes expected remaining checks under independence,
+\[
+ C(z)=1+\min_{i\in U}\big[(1-p_i)C(z,i{=}0)+p_i C(z,i{=}1)\big],
+\]
+with zero terminal cost. A wrong probability can waste a check. It cannot change a certificate. We compare exact expected cost over random orders, the recorded input order and an optimistic shortest certificate found using the true labels.
+
+\tbl{lrrrrrrr}{Author & Initial & First & Random & DP & Oracle & Total & Random minus DP \\ \midrule
+\rows{cost}}
+\captext{\textbf{Table 7.} Checks per realized gain. First, random, dynamic (DP) and hindsight oracle columns are additional checks after the union. Total includes the union and DP. The last column gives the paired difference with a block interval. Gemma had no gains.}
+
+Every certificate agreed with the fully labeled decision. The dynamic policy used 6.05 of eight labels on average for Llama and 5.72 for Qwen. Random order with the same stopping rule was close. We cannot claim a reliable advantage for the learned order. These are simulated costs to explain a gain after evaluating both policies, a separate task from choosing two items to inspect.
+
+\heading{6.1\quad Transfer to the official validation suite}
+\tbl{lrrrrrrrr}{Author & Gains & Strict & $D$ & $A$ & $W$ & All & Same & Checks \\ \midrule
+\rows{transfer}}
+\captext{\textbf{Table 8.} Across 471 pools per author. Strict counts use the final criterion in Table 3. Differences are percentage points. All and Same are within-function discrimination of full risk. Checks include the initial labels. Only ten blocks were available.}
+
+The external panel yielded 70, 25 and 88 ambiguous gains for Llama, Gemma and Qwen. Full conditional Brier scores were .230, .205 and .233. For Qwen almost the entire positive mean gain arose from allocation. The contrast with the generated panel cautions against treating observed dominance as a stable model property.
+\input{attribution_polarity}

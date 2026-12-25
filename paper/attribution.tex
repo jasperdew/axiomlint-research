@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref,fancyhdr,microtype}
+\definecolor{ink}{HTML}{183448}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{rust}{HTML}{AD421E}
+\definecolor{light}{HTML}{CAD6DA}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={How many labels explain a self-review gain?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{teal}\textsf{AXIOMLINT\enspace /\enspace SOFTWARE TESTING}}
+\rhead{\small\color{ink}\textsf{Research draft\quad 25 December 2026}}
+\rfoot{\small\color{ink}\thepage}
+\lfoot{\small\color{ink}Identifying the source of a review gain}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\tagline}[1]{{\small\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\captext}[1]{\par{\small\color{ink}#1}\par}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/jasperdew/axiomlint-research/#1}{#2}}
+\newcommand{\rows}[1]{\csname @@input\endcsname tables/att_#1.tex }
+\newcommand{\tbl}[2]{\begin{center}\small\renewcommand{\arraystretch}{1.1}\begin{tabular}{#1}\toprule #2 \bottomrule\end{tabular}\end{center}}
+\raggedbottom
+\newcommand{\art}[2]{\repo{blob/main/attribution/#1}{#2}}
+\begin{document}
+\tagline{EMPIRICAL SOFTWARE TESTING \quad / \quad RESEARCH REPORT}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}How many labels explain a self-review gain?\par}
+{\large Forecasting and certifying where AI test review improves\par}
+\vspace{4pt}
+\input{attribution_abstract}
+
+\heading{1\quad Two indistinguishable reviews}
+Suppose a model predicts the expected results of four calls to each of two functions. A reviewer can check two expectations. The model's True-minus-False scores are fixed. Higher absolute values indicate a stronger preference. Both policies review call 2. Local uncertainty ($L$) adds call 8. Signed centering ($S$) adds call 1. Errors are marked with a 1.
+
+\tbl{lrrrr@{\quad}rrrr}{ & \multicolumn{4}{c}{Function A} & \multicolumn{4}{c}{Function B} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Call & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \midrule
+Model score & $-2$ & $-1$ & $-4$ & $-6$ & $-6$ & $-2$ & $-2$ & $+1$ \\
+Reviewed by & $S$ & Both & & & & & & $L$ \\ \midrule
+Error map I & \textbf{1} & \textbf{0} & 0 & 0 & 1 & 1 & 0 & \textbf{0} \\
+Error map II & \textbf{1} & \textbf{0} & 1 & 1 & 0 & 0 & 0 & \textbf{0} \\}
+\captext{\textbf{Table 1.} Synthetic counterexample. Bold entries are known after checking the union of reviews. Both maps have three false negatives, four true negatives and one true positive. The experiment code tests the example directly.}
+
+Signed review catches one error and local review catches none in both worlds. Yet transferring a review from B to A hurts under random selection in world I, where A contains fewer mistakes. It helps in world II, where A contains all three. The expected contributions of allocation to the 50-point precision gain are $-12.5$ and $+37.5$ points. Within-function selection contributes $+62.5$ and $+12.5$ points respectively.
+
+The same outputs, the same inspected labels and even the same confusion matrix support opposite explanations. We ask how often this ambiguity occurs, whether a probabilistic forecast travels to new cases and how many independent labels resolve it.
+
+\vfill
+\captext{\textit{Scope.} We evaluate the selection of incorrect Boolean test expectations. We use retained output margins without a second critique prompt. A checked expectation is assumed to reveal its true label. \repo{tree/main/attribution}{Data, protocols, audit tool and software}.}
+\newpage
+\tagline{IDENTIFICATION}
+\heading{2\quad What a review gain measures}
+For a call with margin $s_i$, the answer is True if $s_i>0$. Write $b_i=+1$ for True and $-1$ otherwise. Bars average over the four calls to one function. The three priorities are
+\[
+ R_i=-|s_i|,\qquad L_i=\overline{|s|}-|s_i|,\qquad S_i=b_i(\bar s-s_i).
+\]
+We take the two highest priorities across both functions. Each policy divides its remaining capacity uniformly at a cutoff tie. Write $w^S_i,w^L_i$ for the resulting inclusion probabilities. Each vector sums to two. With $e_i=1$ for an incorrect expectation, the signed precision gain is $D=d^\top e$ where $d_i=(w^S_i-w^L_i)/2$.
+
+\textbf{What if only the counts mattered?} Independently relocate the errors uniformly within each function while preserving its error count. At position $i$ the expected error indicator is the function mean $\bar e_i$. Define
+\[
+ a_i=\bar d_i,\qquad A=\sum_i d_i\bar e_i=a^\top e,\qquad W=(d-a)^\top e.
+\]
+By linearity, $A$ is the exact expected gain under this relocation. The identity $D=A+W$ separates allocation from the excess associated with the actual error positions. No empirical exchangeability assumption is needed to compute this benchmark. Exchangeability would be a substantive assumption for using it as a probability law for real errors. The earlier \repo{blob/main/paper/crossover.pdf}{crossover study} exchanged policy ranks. Its decomposition answers a different question.
+
+\textbf{A binary target.} For strict gains $D>0$, call the gain localization-dominant if $W>A$. Equality counts against dominance. The comparison is relative to the chosen null. $W$ can be positive because of a simple input pattern, a bias in the predicted class or chance. We therefore also test within-function discrimination, a hidden-specification control and a peer. We use a numerical tolerance of $10^{-9}$ for strict outcome comparisons.
+
+\heading{2.1\quad A sharp limit on identification}
+Let $\mathcal E$ be the binary error maps consistent with the information available. Since
+\[
+ W-A=(d-2a)^\top e,
+\]
+the explanation is identified on the possible gains exactly when this expression is positive for all or for none of the gain maps in $\mathcal E$. If both kinds exist, a function of the observations must give the same answer in both worlds and fail in at least one. Table 1 proves existence even after conditioning on all reviewed labels and total confusion counts. If the two policies allocate the same number of reviews to each function, $a=0$ and every strict gain is localization-dominant by definition.
+
+We enumerate $2^8=256$ maps per pool, first conditioning only on a gain, then on both observed precisions. A stronger sensitivity test fixes each inspected answer and the full confusion matrix and requires strictly opposite signs. The bounds apply to arbitrary binary labels compatible with those constraints. Further knowledge of program semantics can rule out maps.
+
+\newpage
+\tagline{PROSPECTIVE TEST}
+\heading{3\quad Separating forecasts from explanations}
+The \repo{commit/7cc1554}{protocol} preceded the new panels. The \repo{commit/37ae4ed}{analysis code} and \repo{commit/2f8e469}{audit extension} were fixed during model measurement before inspecting new outputs. The stronger \repo{commit/6aedf1c}{confusion-matrix test} was added in the same interval. These time-ordered Git records are internal. The \repo{commit/dcadcff}{forecast digest} precedes the \repo{commit/e737f92}{label join}. No focal labels were used to fit or tune a predictor.
+
+\textbf{Data.} For development we used all 768 calls in the previous controlled study. For validation we sampled 384 distinct specifications on integer triples from a grammar with eight atomic comparisons and five logical connectives. Four distinct inputs per contract gave 1,536 calls. Two calculations of every label agreed. Specifications may be logically equivalent or constant. We kept them all. The 48 disjoint blocks of eight functions each produce 28 pairs, giving 1,344 overlapping pools per model.
+
+A separate transfer panel came from the \href{https://github.com/json-schema-org/JSON-Schema-Test-Suite/tree/5010d028b8ad1ae1cce4ee85e495730cd38f374a/validation}{official JSON Schema validation suite}. Of 464 applicable draft 2020-12 groups, 163 failed schema restrictions and 203 lacked four distinct eligible inputs. The 98 remaining schemas supplied 392 calls across 32 files. Released labels agreed with a second validator. A directory assumption initially yielded no groups. We \repo{commit/deba5a7}{repaired the dialect reader} before external scoring and preserved the original generated inputs byte for byte. Keeping files intact gave ten blocks. External estimates are descriptive.
+
+\textbf{Measurement.} The primary authors are Llama 3.2 3B Instruct and Gemma 3 1B IT. Qwen2.5-Coder 1.5B Instruct is the common peer and secondary author. We used the previous CPU adapters with pinned weights, unpacked 4-bit MLX for the primary models and native Qwen weights, bfloat16 hidden states and two float32 output dot products. Each call had a fresh context. A second pass replaced the specification with \emph{Returns a Boolean.} while keeping the call. Identical prompts were cached per pass. The first batch was repeated for each condition. This control retains surface clues and model priors.
+
+\textbf{Forecast.} We fitted a standardized logistic regression per author with $L_2$ regularization and $C=1$. Predictors are $R,L,S$, predicted sign, absolute mean sign and suite score SD. We clipped fitted error risks to $[.001,.999]$. Multiplying Bernoulli probabilities gives a working mass for each map. Dividing the mass of localization-dominant gains by that of all gains gives a conditional forecast. Shared mistakes can violate independence. We compared uniform mass, sign and absolute mean sign alone, and a magnitude model using $R,L$ and SD.
+
+\textbf{Uncertainty.} We resampled whole blocks 20,000 times and recomputed ratios of sums, dropping draws without eligible observations. Intervals are two-sided 95\% percentiles conditional on the fitted predictor and design. Secondary intervals are unadjusted. The effective sample depends on the contributing blocks.
+
+\textbf{Feasibility.} On earlier tasks, 143 of 672 pools qualified for Llama and 35 for Gemma. Doubling the number of blocks could still leave Gemma short of the target of 100. We kept the fixed design. This risk was visible before testing. The external sample size rule required at least 15 blocks for inferential use.
+\input{attribution_results}
+\input{attribution_end}
+\end{document}

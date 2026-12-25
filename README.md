@@ -2,6 +2,14 @@
 
 Which AI-generated test expectations deserve a human review first?
 
+## Can model outputs explain a review gain? · 25 December 2026
+
+[Research paper](paper/attribution.pdf) · [LaTeX](paper/attribution.tex) · [Reproduction and audit tool](attribution/README.md) · [Frozen main protocol](attribution/PROTOCOL.md) · [Gemma follow-up](attribution/POLARITY_PLAN.md)
+
+**An apparent gain can remain ambiguous after checking both queues.** On 384 new contracts Llama's signed rule lost 5.9 percentage points on average relative to local uncertainty. In 125 of its 154 winning pools the reviewed items still did not identify whether allocation or within-function selection dominated. The learned predictor failed its joint criterion. An exact audit resolved the explanation in 6.05 checks out of eight on average for Llama, counting the initial reviews.
+
+Gemma answered True on all 1,536 generated calls. The main conditional comparison was unavailable for this model. In a separate locked follow-up, exchanging the order of two instructions changed all 768 choices under one mapping. The margin contrast did not meet its semantic discrimination criterion. Results from 98 public JSON schemas are descriptive. No unreviewed expectation is certified safe.
+
 ## Why do the models differ? · 25 December 2026
 
 [New paper, Same answers, different reviews](paper/crossover.pdf) · [LaTeX](paper/crossover.tex) · [Protocol](crossover/PROTOCOL.md) · [Reproduction and data](crossover/README.md)
