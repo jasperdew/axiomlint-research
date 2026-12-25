@@ -169,6 +169,17 @@ def main(split, projects):
                 seen.add(key)
                 row["fingerprint"] = key
                 accepted.append(row)
+            if split != "dev":
+                # Preserve complete functions up to a soft project cap.
+                tasks = {}
+                for r in accepted:
+                    tasks.setdefault(r["task"], []).append(r)
+                accepted = []
+                for key in sorted(tasks, key=lambda t: digest(t.encode())):
+                    if len(accepted) >= 16:
+                        counts["capped"] += len(tasks[key])
+                    else:
+                        accepted.extend(tasks[key])
             n = len(accepted)
             files.append(
                 dict(
@@ -183,6 +194,7 @@ def main(split, projects):
                             "duplicates",
                         ]
                     },
+                    **({"capped": counts["capped"]} if split != "dev" else {}),
                     tasks=len({r["task"] for r in accepted}),
                     retained=n,
                 )
