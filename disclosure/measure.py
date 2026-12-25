@@ -29,7 +29,7 @@ def run(key):
     ]
     order = sorted(range(len(records)), key=lambda i: len(records[i]["tokens"]))
     start = time.monotonic()
-    size = 24
+    size = 96
     for b in range(0, len(order), size):
         rows = [records[i] for i in order[b : b + size]]
         lengths = [len(r["tokens"]) for r in rows]
@@ -63,7 +63,8 @@ def run(key):
                 text=engine.t.decode(v[:end], skip_special_tokens=False),
                 ids=" ".join(map(str, v[:end])),
             )
-        if b % (4 * size) == 0:
+        write(P.parent / ".venv" / f"{key}_disclosure_{b}.csv", rows)
+        if b % size == 0:
             print(b, len(records), round(time.monotonic() - start, 1), flush=True)
     write(P / (key + ".csv"), records)
     (P / (key + ".json")).write_text(
