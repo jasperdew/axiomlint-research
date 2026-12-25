@@ -92,3 +92,50 @@ class Disclosure(unittest.TestCase):
         self.assertTrue(decide(rows)["recommend_prompt"])
         rows[-1]["mean"] = -0.051
         self.assertFalse(decide(rows)["recommend_prompt"])
+
+    def test_distance_matches_exhaustive_threshold_shift(self):
+        from disclosure.pairs import distance
+
+        for r in generate():
+            g = truth(r)
+            if g == "unknown":
+                continue
+            actual = min(
+                abs(dt) for dt in range(-6, 7) if truth(dict(r, t=r["t"] + dt)) != g
+            )
+            self.assertEqual(distance(r), actual)
+
+    def test_paired_warning(self):
+        from disclosure.evaluate import boot_weights
+        from disclosure.pairs import compare, summarize
+
+        a = dict(
+            uid="a",
+            opening="yes",
+            gold="no",
+            label="mixed",
+            arm="plain",
+            score=1,
+            t=3,
+            a=2,
+            lo=2,
+            hi=4,
+            atmost=True,
+        )
+        b = dict(a, uid="b", gold="yes", label="yes", score=-2, t=6)
+        pair = compare([b, a])
+        self.assertEqual(
+            (pair["warning"], pair["contrast"], pair["distance"]), (1, 1, 0.5)
+        )
+        self.assertEqual(compare([dict(a, opening=""), b])["status"], "missing")
+        self.assertEqual(compare([dict(a, opening="no"), b])["status"], "both_right")
+        self.assertEqual(compare([a, dict(b, opening="no")])["status"], "both_wrong")
+        self.assertEqual(compare([a, dict(b, label="mixed")])["warning"], 0.5)
+        self.assertEqual(
+            compare([dict(a, label="yes"), dict(b, label="mixed")])["warning"], 0
+        )
+        w = boot_weights()
+        one = summarize([dict(pair, scenario=0)] + [dict(status="missing")] * 127, w)
+        self.assertEqual((one["eligible"], one["warning_lo"]), (1, ""))
+        allpairs = summarize([dict(pair, scenario=i // 2) for i in range(128)], w)
+        self.assertEqual((allpairs["vs_distance_lo"], allpairs["warning_hi"]), (0.5, 1))
