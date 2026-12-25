@@ -2,6 +2,7 @@
 
 import csv
 from pathlib import Path
+
 from followup.robustness import load
 
 P = Path("paper/tables")
@@ -84,11 +85,11 @@ def main():
                             for k in ("raw", "local", "signed")
                         ],
                         paired(
-                            dict(
-                                mean=float(r["gain_pp"]) / 100,
-                                lo=float(r["lo_pp"]) / 100,
-                                hi=float(r["hi_pp"]) / 100,
-                            )
+                            {
+                                "mean": float(r["gain_pp"]) / 100,
+                                "lo": float(r["lo_pp"]) / 100,
+                                "hi": float(r["hi_pp"]) / 100,
+                            }
                         ),
                     ]
                 )
@@ -219,7 +220,9 @@ def main():
                     and r["rule"] == "conflict"
                     and r["metric"] == metric
                 )
-                values.append(paired(dict(mean=r["delta"], lo=r["lo"], hi=r["hi"])))
+                values.append(
+                    paired({"mean": r["delta"], "lo": r["lo"], "hi": r["hi"]})
+                )
             contrasts.append(row(values))
     save("alarms", lines)
     save("contrasts", contrasts)
@@ -229,20 +232,19 @@ def main():
         r"\put(0,164){\small Package}\put(89,164){\small $k$}\put(119,164){\small $-100$}\put(250,164){\small 0}\put(365,164){\small $+100$ pp}",
     ]
     for x in [125, 189, 253, 317, 381]:
-        lines.append(
-            r"\put(%d,8){\color{%s}\line(0,1){151}}"
-            % (x, "ink" if x == 253 else "light")
-        )
-    for i, project in enumerate(sorted(set(p for _, p in d))):
+        color = "ink" if x == 253 else "light"
+        lines.append(rf"\put({x},8){{\color{{{color}}}\line(0,1){{151}}}}")
+    for i, project in enumerate(sorted({p for _, p in d})):
         y = 150 - i * 13.6
         lines.append(
-            r"\put(0,%.2f){\makebox(0,0)[l]{\small %s}}\put(92,%.2f){\makebox(0,0){\small %s}}"
-            % (y, project, y, d["llama", project]["k"])
+            r"\put(0,{:.2f}){{\makebox(0,0)[l]{{\small {}}}}}\put(92,{:.2f}){{\makebox(0,0){{\small {}}}}}".format(
+                y, project, y, d["llama", project]["k"]
+            )
         )
         for m, dy, color in [("llama", 2.4, "teal"), ("gemma", -2.4, "rust")]:
             x = 253 + 128 * float(d[m, project]["delta"])
             lines.append(
-                r"\put(%.2f,%.2f){\color{%s}\circle*{4.5}}" % (x, y + dy, color)
+                rf"\put({x:.2f},{y + dy:.2f}){{\color{{{color}}}\circle*{{4.5}}}}"
             )
     save("projects", lines + [r"\end{picture}"])
 

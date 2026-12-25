@@ -2,9 +2,10 @@
 
 import sys
 import time
-from followup.predicates import panel
+
 from followup.collect import HERE, write
-from followup.score import Engine, prompt, boundary
+from followup.predicates import panel
+from followup.score import Engine, boundary, prompt
 
 
 def run(key, engine=None):

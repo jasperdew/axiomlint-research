@@ -2,7 +2,8 @@
 
 import numpy as np
 import pandas as pd
-from followup.analysis import P, MODELS, data, fit
+
+from followup.analysis import MODELS, P, data, fit
 from followup.challenge import suites
 from followup.predicates import panel
 
@@ -53,17 +54,17 @@ def analyze(model, d=None):
             v = s[1:][np.isfinite(s[1:])]
             lo, hi = np.quantile(v, [0.025, 0.975]) if len(v) else (np.nan, np.nan)
             rows.append(
-                dict(
-                    model=model,
-                    panel=name,
-                    metric=method,
-                    events=q.missed.sum(),
-                    n=len(q),
-                    estimate=s[0],
-                    lo=lo,
-                    hi=hi,
-                    draws=len(v),
-                )
+                {
+                    "model": model,
+                    "panel": name,
+                    "metric": method,
+                    "events": q.missed.sum(),
+                    "n": len(q),
+                    "estimate": s[0],
+                    "lo": lo,
+                    "hi": hi,
+                    "draws": len(v),
+                }
             )
     pair = []
     for (family, variant), x in d.groupby(["project", "variant"]):
@@ -76,15 +77,15 @@ def analyze(model, d=None):
         residual = (g.random * 4 - g.top).sum()
         assert residual >= max(0, same - 2) - 1e-10
         pair.append(
-            dict(
-                model=model,
-                project=family,
-                variant=variant,
-                unchanged=same,
-                alarm=int(same >= 3),
-                residual=residual,
-                miss=int(residual > 1e-8),
-            )
+            {
+                "model": model,
+                "project": family,
+                "variant": variant,
+                "unchanged": same,
+                "alarm": int(same >= 3),
+                "residual": residual,
+                "miss": int(residual > 1e-8),
+            }
         )
     return t, rows, pair
 
@@ -93,8 +94,8 @@ if __name__ == "__main__":
     tasks, rows, pairs = zip(*(analyze(m) for m in MODELS))
     for label, table in [
         ("tasks", pd.concat(tasks)),
-        ("metrics", pd.DataFrame(sum(rows, []))),
-        ("pairs", pd.DataFrame(sum(pairs, []))),
+        ("metrics", pd.DataFrame([row for chunk in rows for row in chunk])),
+        ("pairs", pd.DataFrame([row for chunk in pairs for row in chunk])),
     ]:
         table.to_csv(P / f"fixed_{label}.csv", index=False, float_format="%.10g")
         if label == "metrics":

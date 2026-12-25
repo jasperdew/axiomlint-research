@@ -2,20 +2,22 @@
 
 import csv
 import json
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
+
 import torch
-from tokenizers import Tokenizer
 from safetensors.torch import load_file
+from tokenizers import Tokenizer
 from transformers import (
+    Gemma3ForCausalLM,
+    Gemma3TextConfig,
     LlamaConfig,
     LlamaForCausalLM,
-    Gemma3TextConfig,
-    Gemma3ForCausalLM,
 )
+
 from followup.collect import CACHE, HERE, write
-from followup.score import prompt, boundary
+from followup.score import boundary, prompt
 from followup.transfer_score import run
 
 
@@ -107,7 +109,7 @@ class CPU:
 def bridge(key, engine, split):
     with (CACHE / (split + ".csv")).open() as stream:
         d = list(csv.DictReader(stream))
-    out = [dict(fingerprint=r["fingerprint"]) for r in d]
+    out = [{"fingerprint": r["fingerprint"]} for r in d]
     for mode in ["base", "opposite"]:
         texts = [
             prompt(

@@ -1,7 +1,8 @@
 """Recompute the original event, fit and comparator under two post hoc perturbations."""
 
 import pandas as pd
-from followup.transfer import analyze, P, MODELS
+
+from followup.transfer import MODELS, P, analyze
 
 
 def compare(model):
@@ -14,19 +15,19 @@ def compare(model):
         s = a.base if col == "base" else b[col]
         _, rows, _ = analyze(model, a.assign(base=s))
         m = {r["metric"]: r for r in rows if r["panel"] == "all"}
-        yield dict(
-            model=model,
-            readout=col,
-            n=len(s),
-            ties=(s == 0).sum(),
-            changed=((s > 0) != (a.base > 0)).sum(),
-            max_abs=(s - a.base).abs().max(),
-            events=m["logistic"]["events"],
-            logistic=m["logistic"]["estimate"],
-            weakest=m["weakest"]["estimate"],
-            lo=m["difference"]["lo"],
-            hi=m["difference"]["hi"],
-        )
+        yield {
+            "model": model,
+            "readout": col,
+            "n": len(s),
+            "ties": (s == 0).sum(),
+            "changed": ((s > 0) != (a.base > 0)).sum(),
+            "max_abs": (s - a.base).abs().max(),
+            "events": m["logistic"]["events"],
+            "logistic": m["logistic"]["estimate"],
+            "weakest": m["weakest"]["estimate"],
+            "lo": m["difference"]["lo"],
+            "hi": m["difference"]["hi"],
+        }
 
 
 if __name__ == "__main__":

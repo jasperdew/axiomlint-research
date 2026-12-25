@@ -2,7 +2,8 @@
 
 import numpy as np
 import pandas as pd
-from followup.analysis import P, MODELS, weights
+
+from followup.analysis import MODELS, P, weights
 from followup.predicates import panel
 
 
@@ -36,16 +37,16 @@ def evaluate(scores, labels):
     conflicts = (answers[0] == answers[1]).sum()
     assert residual + 1e-8 >= bound >= max(0, conflicts - 2) - 1e-8
     for name, w in rules(scores).items():
-        yield dict(
-            rule=name,
-            hit=w @ (count > 0),
-            found=w @ count,
-            original=w @ err[0],
-            left=count.sum() - w @ count,
-            conflicts=conflicts,
-            lower=bound,
-            residual=residual,
-        )
+        yield {
+            "rule": name,
+            "hit": w @ (count > 0),
+            "found": w @ count,
+            "original": w @ err[0],
+            "left": count.sum() - w @ count,
+            "conflicts": conflicts,
+            "lower": bound,
+            "residual": residual,
+        }
 
 
 def bridge(model, split):
@@ -67,16 +68,16 @@ def agreement(model, split):
     a = old.base.to_numpy()
     b = x.base.to_numpy()
     np.testing.assert_array_equal(old.base_tokens, x.base_tokens)
-    return dict(
-        model=model,
-        split=split,
-        n=len(x),
-        changed=((a > 0) != (b > 0)).sum(),
-        mae=abs(a - b).mean(),
-        correlation=np.corrcoef(a, b)[0, 1],
-        original_ties=(b == 0).sum(),
-        opposite_ties=(x.opposite == 0).sum(),
-    )
+    return {
+        "model": model,
+        "split": split,
+        "n": len(x),
+        "changed": ((a > 0) != (b > 0)).sum(),
+        "mae": abs(a - b).mean(),
+        "correlation": np.corrcoef(a, b)[0, 1],
+        "original_ties": (b == 0).sum(),
+        "opposite_ties": (x.opposite == 0).sum(),
+    }
 
 
 def pairs(model, source):
@@ -123,19 +124,19 @@ def study(model, source, comparator=None):
         ("sharp", units.lower > 1e-8),
     ]:
         rows.append(
-            dict(
-                model=model,
-                source=source,
-                rule=rule,
-                n=len(units),
-                events=event.sum(),
-                flags=flag.sum(),
-                false=(flag & ~event).sum(),
-                missed=(~flag & event).sum(),
-                precision=event[flag].mean(),
-                coverage=flag.mean(),
-                recall=flag[event].mean(),
-            )
+            {
+                "model": model,
+                "source": source,
+                "rule": rule,
+                "n": len(units),
+                "events": event.sum(),
+                "flags": flag.sum(),
+                "false": (flag & ~event).sum(),
+                "missed": (~flag & event).sum(),
+                "precision": event[flag].mean(),
+                "coverage": flag.mean(),
+                "recall": flag[event].mean(),
+            }
         )
     cols = ["hit", "found", "original", "left"]
     groups = a.groupby(["rule", "family"])[cols].mean()
@@ -154,19 +155,19 @@ def study(model, source, comparator=None):
         lo, hi = np.quantile(draws @ delta, [0.025, 0.975], axis=0)
         for i, col in enumerate(cols):
             summary.append(
-                dict(
-                    model=model,
-                    source=source,
-                    rule=rule,
-                    metric=col,
-                    n=len(units),
-                    families=n,
-                    comparator=comparator,
-                    mean=np.average(x[col], weights=sizes),
-                    delta=np.average(delta[:, i], weights=sizes),
-                    lo=lo[i],
-                    hi=hi[i],
-                )
+                {
+                    "model": model,
+                    "source": source,
+                    "rule": rule,
+                    "metric": col,
+                    "n": len(units),
+                    "families": n,
+                    "comparator": comparator,
+                    "mean": np.average(x[col], weights=sizes),
+                    "delta": np.average(delta[:, i], weights=sizes),
+                    "lo": lo[i],
+                    "hi": hi[i],
+                }
             )
     return records, rows, summary
 
@@ -180,7 +181,7 @@ if __name__ == "__main__":
     panels += [(m, s) for m in ["model", "smol"] for s in ["mbpp", "he"]]
     result = list(zip(*(study(m, s) for m, s in panels)))
     for key, tables in zip(["checks", "alarms", "yield"], result):
-        d = pd.DataFrame(sum(tables, []))
+        d = pd.DataFrame([row for chunk in tables for row in chunk])
         d.to_csv(P / f"pair_{key}.csv", index=False, float_format="%.10g")
         if key == "alarms":
             print(d.round(3).to_string(index=False))

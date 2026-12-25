@@ -1,12 +1,14 @@
 """Cross-backend audit. Never overwrite the original pilot."""
 
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
-from followup.analysis import P, weights, features
+
+from followup.analysis import P, features, weights
 
 COLUMNS = {
     "mbpp": ["tf", "ft", "plain"],
@@ -27,17 +29,17 @@ def compare(path, new, model, group, backend, cols):
     assert np.isfinite(b[cols]).all().all()
     for col in cols:
         diff = (a[col] - b[col]).abs()
-        yield dict(
-            backend=backend,
-            model=model,
-            group=group,
-            score=col,
-            n=len(a),
-            changed=((a[col] > 0) != (b[col] > 0)).sum(),
-            mae=diff.mean(),
-            maximum=diff.max(),
-            correlation=a[col].corr(b[col]),
-        )
+        yield {
+            "backend": backend,
+            "model": model,
+            "group": group,
+            "score": col,
+            "n": len(a),
+            "changed": ((a[col] > 0) != (b[col] > 0)).sum(),
+            "mae": diff.mean(),
+            "maximum": diff.max(),
+            "correlation": a[col].corr(b[col]),
+        }
 
 
 def main():
@@ -113,14 +115,14 @@ def main():
                 continue
             d = (a[col] - b[col]).abs()
             drift.append(
-                dict(
-                    table=src.stem,
-                    column=col,
-                    n=len(a),
-                    changed=(d > 1e-8).sum(),
-                    missing_changes=(a[col].isna() != b[col].isna()).sum(),
-                    maximum=d.max(),
-                )
+                {
+                    "table": src.stem,
+                    "column": col,
+                    "n": len(a),
+                    "changed": (d > 1e-8).sum(),
+                    "missing_changes": (a[col].isna() != b[col].isna()).sum(),
+                    "maximum": d.max(),
+                }
             )
     pd.DataFrame(drift).to_csv(P / "drift.csv", index=False, float_format="%.10g")
 

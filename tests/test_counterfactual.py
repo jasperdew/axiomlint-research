@@ -1,10 +1,12 @@
-from itertools import product
 import unittest
+from itertools import product
+
 import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
+
+from followup.pair_check import evaluate, lower_bound, rules
 from followup.predicates import panel
-from followup.pair_check import lower_bound, rules, evaluate
 from followup.transfer import concordance
 
 
@@ -42,7 +44,11 @@ class Counterfactual(unittest.TestCase):
 
     def test_cluster_auc_matches_explicit_repetition(self):
         t = pd.DataFrame(
-            dict(project=[0, 0, 1, 2, 2], missed=[0, 1, 0, 1, 1], score=[0, 1, 1, 0, 2])
+            {
+                "project": [0, 0, 1, 2, 2],
+                "missed": [0, 1, 0, 1, 1],
+                "score": [0, 1, 1, 0, 2],
+            }
         )
         w = np.zeros((2, 24))
         w[0, :3] = [1, 2, 3]
@@ -55,15 +61,15 @@ class Counterfactual(unittest.TestCase):
 
 class AlertTool(unittest.TestCase):
     def test_exact_cli_matches_all_controlled_pairs(self):
-        from followup.analysis import P, MODELS
         from followup.alert import alerts
+        from followup.analysis import MODELS, P
 
         for model in MODELS:
             d = pd.read_csv(P / f"fixed_{model}.csv")
             for _, a in d.groupby(["project", "variant"]):
                 scores = a.base.to_numpy().reshape(2, 4)
                 rows = [
-                    dict(id=str(j), task="x", score=u, opposite=v)
+                    {"id": str(j), "task": "x", "score": u, "opposite": v}
                     for j, (u, v) in enumerate(scores.T)
                 ]
                 result = next(alerts(rows))
@@ -77,7 +83,7 @@ class AlertTool(unittest.TestCase):
     def test_unflagged_is_not_safe(self):
         from followup.alert import alerts
 
-        row = dict(id="1", task="x", score=2, opposite=-1)
+        row = {"id": "1", "task": "x", "score": 2, "opposite": -1}
         self.assertEqual(next(alerts([row]))["status"], "inconclusive")
         with self.assertRaises(ValueError):
             next(alerts([row, row]))

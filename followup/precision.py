@@ -2,9 +2,9 @@
 
 import sys
 import time
-from followup.torch_cpu import CPU, prompt, HERE, write
-from followup.predicates import panel
 
+from followup.predicates import panel
+from followup.torch_cpu import CPU, HERE, prompt, write
 
 if __name__ == "__main__":
     start = time.monotonic()

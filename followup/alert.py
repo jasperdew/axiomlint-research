@@ -2,9 +2,10 @@
 
 import argparse
 import csv
+import sys
 from collections import defaultdict
 from fractions import Fraction
-import sys
+
 from followup.queue_cli import plan
 
 
@@ -16,8 +17,8 @@ def alerts(rows):
         raise ValueError("No pairs supplied")
     for task, group in tasks.items():
 
-        def review(key):
-            entries = [dict(id=r["id"], task=task, score=r[key]) for r in group]
+        def review(key, task=task, group=group):
+            entries = [{"id": r["id"], "task": task, "score": r[key]} for r in group]
             return {r["id"]: r for r in plan(entries, 1, seed=0)[0]}
 
         a, b = review("score"), review("opposite")
@@ -26,15 +27,15 @@ def alerts(rows):
             (1 - max(a[i]["signed_weight"], b[i]["signed_weight"]) for i in conflicts),
             Fraction(0),
         )
-        yield dict(
-            task=task,
-            inputs=len(group),
-            conflicts=len(conflicts),
-            lower_expected_errors=str(floor),
-            status="residual guaranteed in expectation"
+        yield {
+            "task": task,
+            "inputs": len(group),
+            "conflicts": len(conflicts),
+            "lower_expected_errors": str(floor),
+            "status": "residual guaranteed in expectation"
             if floor > 0
             else "inconclusive",
-        )
+        }
 
 
 if __name__ == "__main__":
