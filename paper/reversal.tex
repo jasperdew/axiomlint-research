@@ -1,0 +1,44 @@
+\newpage
+\tagline{CONTROLLED FALSIFICATION}
+\heading{6.2\quad Can we predict a miss when every suite has four calls?}
+The size effect in Section 5.2 motivated a \repo{commit/c5ee18f}{new frozen test}. We wrote 24 integer predicate templates, drew three parameterizations per template and evaluated four distinct inputs each. For every contract we also exchanged True and False in the specification, preserving the calls. Executable predicates supply the reference answers. We retained all label mixes. The 144 suites per author share 24 template families. They test reasoning about short contracts, with no claim of random sampling from real software.
+
+One signed review is available per suite. The event is positive expected error count left over, averaging over tied choices. We trained the six-feature logistic predictor on development suites alone. The simpler rule ranks suites by the smallest absolute margin of any call, with smaller values indicating higher risk. Size alone now gives AUROC 0.5.
+
+\tbl{lrrrr}{Author & Events & Logistic & Min. margin & Difference \\ \midrule
+\rows{fixed}}
+\captext{\textbf{Table 7.} AUROC and paired 95\% percentile intervals from 20,000 draws of entire families. All draws contained both classes. Differences subtract the margin baseline.}
+
+We required Llama AUROC of at least 0.60, a lower bound above 0.50, Gemma above 0.50 and improvement over minimum margin for both. The last condition failed for both authors. The difference intervals include zero. Margin alone was informative for Llama on these predicates. Its performance does not establish a safe threshold for skipping verification.
+
+\textbf{Numerical sensitivity.} Linux MLX was too slow, so we used the planned CPU fallback, unpacking the same affine 4-bit weights for PyTorch bfloat16. Repeating the panel with five threads instead of nine changed 6 Llama and 8 Gemma decisions. Computing the final two dot products in float32 on this repeat removed all ties. Neither check reversed the comparison.
+
+\heading{6.3\quad What a logical conflict guarantees}
+Suppose two specifications require opposite Boolean answers for each input. A conflict occurs when the two predictions are identical. Then exactly one is wrong. If they differ, zero or two are wrong. Three conflicts guarantee at least one error after two individual reviews. We can obtain a sharper result by considering where the queues look.
+
+Let $C$ contain the conflicting inputs and let $p_i,q_i$ be the marginal probabilities of reviewing the two entries for input $i$. Suppose a review corrects only the entry inspected. For the remaining count $E$,
+\[
+  \mathbb E[E] \ \ge\ \sum_{i\in C} \min(1-p_i,1-q_i) \ \ge\ \max(0, |C|-2).
+\]
+Each conflict contributes the nonselection probability of its erroneous side. The first bound is attained by placing the error on the more frequently reviewed side and making every nonconflicting pair correct, allowing arbitrary labels subject only to complementarity. The second follows since the two budgets sum to two. The bound requires no independence between queues. A positive bound on an expectation need not imply an error under every random tie break.
+
+\newpage
+\tagline{LOGICAL CONFLICTS AND INDEPENDENT CHECKS}
+\heading{6.4\quad Can the warning identify the original error?}
+We specified the \repo{commit/8d00137}{one-check comparison} and \repo{commit/cdad5ec}{sharper bound} during collection, before inspecting controlled model outcomes. We also applied them retrospectively to the package examples, using the Python expression \texttt{(not f(...))} for the second score. This requires a stable Boolean in the same state. Syntax and direction change together. One pair of suites per non-singleton function enters the package analysis. As in Section 6.2, we use 20,000 paired bootstrap draws.
+
+\tbl{llrrrrr}{Panel & Author & Pairs & Events & Three & Sharp & Missed \\ \midrule
+\rows{alarms}}
+\captext{\textbf{Table 8.} An event means positive expected residual count across both suites after two separate signed reviews. Three and Sharp count alarms from the two bounds. Missed counts events outside the sharp alarm. Zero false alarms follow by construction.}
+
+The models repeated the same prediction across opposite contracts on 100 of 288 Llama and 108 of 288 Gemma inputs. The sharper bound flagged more pairs for both models. Always escalating would flag all 72 controlled pairs, including 25 without an event for Llama and only three for Gemma. In the latter case the high base rate limits the practical value of a positive warning. Silence provides no assurance.
+
+\textbf{A different intervention.} Now one trusted evaluation of an input resolves both labels by logic. Conflict-first samples uniformly among conflicts. With none, it takes the smallest absolute margin across both prompts. This weakly dominates the same two-prompt margin policy for finding \emph{any} error in the pair. With a conflict it secures a hit, otherwise the choices coincide. Neither total yield nor finding an error on the original side enjoys that guarantee.
+
+\tbl{llrr}{Panel & Author & Any error, pp & Original error, pp \\ \midrule
+\rows{contrasts}}
+\captext{\textbf{Table 9.} Conflict-first minus the prespecified comparator in percentage points. Controlled pairs use minimum margin over both prompts at equal cost. Packages use original margin alone, so conflict-first pays one extra model score per input. Intervals resample families or packages, weighting each suite pair equally.}
+
+On controlled pairs, expected errors exposed per check changed by $+0.032$ $[-0.063,0.125]$ for Llama and $-0.035$ $[-0.167,0.097]$ for Gemma. A hit can concern only the auxiliary prompt. Counting it as a newly discovered defect in the original suite would overstate practical value.
+
+\textbf{External scope.} On the 34 functions from 15 packages, neither original-side interval excluded zero. Compared with original Metal outputs on the full 381 development and validation examples, the CPU pass changed three Llama and two Gemma decisions. In the archived MBPP syntax experiment, conflict-first also lost original hits against the two-prompt comparator ($-6.9$ and $-12.1$ points for Qwen and Smol). These analyses use previously inspected examples.

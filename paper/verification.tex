@@ -29,10 +29,10 @@
 \vspace{4pt}
 \textbf{Abstract.}
 A model can give the same answer to every test of a function while assigning the answers different scores. Does the direction of those scores help identify wrong expectations beyond local uncertainty?
-We decompose a signed review score into local uncertainty and a penalty for evidence supporting the opposite prediction. We then compare their review queues under a fixed budget. After development on 239 examples, we screened 101 held-out packages and obtained 129 eligible examples in 11 packages. With equal package weights, signed centering improved review precision by 15.2 percentage points for Llama 3.2 3B and reduced it by 9.1 for Gemma 3 1B. One package with an environment-dependent example had substantial leverage. The prespecified replication criterion failed. A learned model for escalating residual risk also failed to reliably beat raw uncertainty. We distinguish useful prioritization from evidence that the unreviewed expectations are safe.
+We decompose a signed review score into local uncertainty and a penalty for evidence supporting the opposite prediction. We then compare their review queues under a fixed budget. After development on 239 examples, we screened 101 held-out packages and obtained 129 eligible examples in 11 packages. With equal package weights, signed centering improved review precision by 15.2 percentage points for Llama 3.2 3B and reduced it by 9.1 for Gemma 3 1B. One package with an environment-dependent example had substantial leverage. The prespecified replication criterion failed. A learned model for escalating residual risk also failed to reliably beat raw uncertainty. In 144 fixed-size suites per model, minimum margin ranked residual risk better by point estimate than the learned model. We derive a sharp lower bound for errors left across opposite contracts. Prioritizing contradictions raised the probability of finding at least one error in the pair, with no reliable gain on the original side.
 
 \heading{1\quad The review decision}
-Consider a developer who asks a model for the expected result of each call in a regression suite. The developer can verify only one quarter against the requirement. A wrong expectation can conceal a fault or reject correct behavior. It is the proposed expectation, rather than a line in the implementation, that this study seeks to locate.
+Consider a developer who asks a model for the expected result of each call in a regression suite. The developer can verify only one quarter against the requirement. A wrong expectation can conceal a fault or reject correct behavior. Our target is the incorrect expectation. We do not localize implementation faults.
 
 Three questions require different evidence. Can the author rank its errors? Can it anticipate when its ranking will fail? How many errors can remain after a second check? We study all three using fixed calls, then test the first on complete model-generated assertions. We use published examples as independent labels in the limited sense that their authors supplied them before our measurements. They may have entered model training.
 
@@ -140,6 +140,7 @@ A partial cross-check against locally installed libraries covered 38 of the 142 
 
 \textbf{Deployment.} A no-call queue assumes retained logits. A new prompt or peer costs an additional forward pass per scored example. Matching calls leaves model size, tokens and latency unmatched. A planned four-period reviewer experiment balances task packs and method order, with independent adjudication and confirmed errors per person-hour. No participants were recruited. Time savings, false-alert costs for humans and production bug detection remain unmeasured.
 
+\input{reversal}
 \newpage
 \tagline{RELATED WORK AND REPRODUCIBILITY}
 \heading{7\quad Where this comparison fits}
@@ -149,14 +150,18 @@ A partial cross-check against locally installed libraries covered 38 of the 142 
 
 \source{2604.03922}{ACES} uses held-out test votes to rank programs. \source{2602.10522}{ConVerTest} combines repeated generation and execution. December 2026 work includes \source{2612.05192}{Wen et al.} on execution-based curation and \source{2612.37932}{Taherkhani et al.} on selection during reinforcement learning. Each uses evidence beyond a single retained pair of logits. The \repo{blob/main/followup/LITERATURE.md}{source matrix} details tasks, labels and comparison units. The search was targeted and includes preprints.
 
+\href{https://aclanthology.org/2022.coling-1.324/}{BECEL} studies negational consistency, and \source{2612.11105}{Krenc} demonstrates consistent mistakes under equivalent formulations. Our narrower question is how many errors must survive specified review choices, and which side a trusted check helps.
+
+\textbf{Comparator sensitivity.} In a post hoc comparison with equal model calls on the packages, conflict-first gained 7.8 points $[-8.9,23.3]$ and 7.7 $[-4.8,18.6]$ on original errors against two-prompt margin. This reverses the point estimates against the cheaper baseline in Table 9. On the controlled pairs, using the cheaper baseline instead gave $+8.9$ $[0.1,17.7]$ and $-7.9$ $[-17.4,0.9]$. The isolated positive interval does not establish transfer across authors.
+
 \heading{7.1\quad Measurement record}
-We used 4-bit MLX Llama 3.2 3B Instruct and Gemma 3 1B IT on an Apple M1 Pro. Model size determined primary status. Every assertion had a fresh context. We checked the continuation against tokenization of the entire prefix and answer, used float16 outputs with float32 subtraction, and obtained 2,286 scores across three prompts, two splits and two models. All 96 within-batch repeats matched. Different batch shapes produced small numerical shifts. No base score tied at zero. The public manifests pin model revisions, original source archives and derived rows without redistributing package code.
+For the initial package study we used 4-bit MLX Llama 3.2 3B Instruct and Gemma 3 1B IT on an Apple M1 Pro. Model size determined primary status. Every assertion had a fresh context. We checked the continuation against tokenization of the entire prefix and answer, used float16 outputs with float32 subtraction, and obtained 2,286 scores across three prompts, two splits and two models. All 96 initial Metal repeats matched. On the separate CPU panel the first eight repeat scores differed by up to 0.5 for Gemma and zero for Llama. Metal had no base ties. The controlled CPU panel had 17 Llama and six Gemma ties, all assigned False. The public manifests pin model revisions, original source archives and derived rows without redistributing package code.
 
 \textbf{Pilot audit.} Reanalysis of 11,116 archived decisions reproduced the stored tables. \rows{replay}
 
 \textbf{Java boundary check.} On 359 archived Defects4J pairs across 17 projects, the pilot gave the fixed candidate the higher review score in 54.3\% and 47.1\% of comparisons. Both models rejected both lines in every pair. Choosing the longer candidate attained 64.9\%. This limited-context result cannot characterize full repair workflows such as \source{2404.15236}{naturalness-based patch ranking}.
 
 \heading{8\quad Conclusion}
-Signed centering changed allocation in predictable ways, but its benefit failed to replicate. The simplest robust practice supported here is to report how much a queue can change, measure the errors left behind and reserve a separate independent check for claims about residual risk.
+Signed centering changed allocation predictably. Its benefit failed to replicate. A contradiction can certify residual error across paired contracts while leaving the original mistake unidentified. For claims about unchecked expectations, reserve independent checks and report what they can exclude.
 \input{references}
 \end{document}

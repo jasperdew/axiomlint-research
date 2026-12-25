@@ -8,10 +8,13 @@ Which AI-generated test expectations deserve a human review first?
 
 **Signed centering did not meet the replication criterion.** At a quarter-budget within 11 held-out Python packages, mean precision relative to local uncertainty changed by +15.2 percentage points on Llama 3.2 3B and −9.1 on Gemma 3 1B. A single review in one package changed both estimates substantially. An error predictor trained on development data did not reliably beat raw margin when routing remaining assertions for independent checks. Full peer replacement sometimes introduced more errors than it removed.
 
+**Detecting a contradiction does not identify which answer is wrong.** On [144 controlled suites per model](followup/TRANSFER.md), the minimum absolute margin ranked residual risk better by point estimate than a trained six-feature predictor. We derive a [sharp lower bound](followup/PAIR_CHECK.md) on errors remaining across opposite contracts. Checking contradictions first improved the chance of finding an error somewhere in a pair. It gave no reliable gain on the original expectation. The from-weight replay of all 11,116 pilot decisions changed 42 signs and preserved the four main queue comparisons.
+
 Try the label-free queue and independent random audit with a synthetic score file. No model or network is needed.
 
 ```bash
 python3 -m followup.queue_cli followup/example.csv -k 2 --audit 2 --seed 108
+python3 -m followup.alert followup/opposites.csv
 ```
 
 The [reviewer study](followup/review/README.md) is a design with synthetic assignments only. No person-hour benefit or production safety is claimed.

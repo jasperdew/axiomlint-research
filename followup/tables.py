@@ -152,6 +152,77 @@ def main():
             for r in load("generation")
         ],
     )
+    replay = [r for r in load("audit") if r["backend"] == "cloud_cpu"]
+    n = sum(int(r["n"]) for r in replay)
+    changed = sum(int(r["changed"]) for r in replay)
+    save(
+        "replay",
+        [
+            f"From-weight CPU replay changed {changed} of {n:,} decisions. All four raw, local and signed queue comparisons retained their hit counts."
+        ],
+    )
+    metrics = {
+        (r["model"], r["metric"]): r
+        for r in load("fixed_metrics")
+        if r["panel"] == "all"
+    }
+
+    def estimate(r):
+        return (
+            f"{float(r['estimate']):.3f} [{float(r['lo']):.3f}, {float(r['hi']):.3f}]"
+        )
+
+    save(
+        "fixed",
+        [
+            row(
+                [
+                    m.title(),
+                    metrics[m, "logistic"]["events"],
+                    *[
+                        estimate(metrics[m, k])
+                        for k in ("logistic", "weakest", "difference")
+                    ],
+                ]
+            )
+            for m in MODELS
+        ],
+    )
+    alarms = {(r["model"], r["source"], r["rule"]): r for r in load("pair_alarms")}
+    lines = []
+    contrasts = []
+    for panel, label in [("fixed", "Controlled"), ("validation", "Packages")]:
+        for m in MODELS:
+            full, coarse, sharp = [
+                alarms[m, panel, k] for k in ("always", "three", "sharp")
+            ]
+            lines.append(
+                row(
+                    [
+                        label,
+                        m.title(),
+                        full["n"],
+                        full["events"],
+                        coarse["flags"],
+                        sharp["flags"],
+                        sharp["missed"],
+                    ]
+                )
+            )
+            values = [label, m.title()]
+            for metric in ("hit", "original"):
+                r = next(
+                    r
+                    for r in load("pair_yield")
+                    if r["source"] == panel
+                    and r["model"] == m
+                    and r["rule"] == "conflict"
+                    and r["metric"] == metric
+                )
+                values.append(paired(dict(mean=r["delta"], lo=r["lo"], hi=r["hi"])))
+            contrasts.append(row(values))
+    save("alarms", lines)
+    save("contrasts", contrasts)
     d = {(r["model"], r["project"]): r for r in load("validation_projects")}
     lines = [
         r"\setlength{\unitlength}{1pt}\begin{picture}(417,177)",

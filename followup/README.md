@@ -10,6 +10,14 @@ The strongest no-call solution was not consistent across authors. A simple round
 
 A second question asks whether *additional* checks resolve remaining errors. On the 101 unreviewed examples per model, learned escalation to 28 trusted lookups found 10 of 32 remaining Llama errors and 17 of 58 Gemma errors. Simply continuing the signed queue found 13 and 16. Raw margin found 9 and 19. Blindly replacing all remaining Llama answers by Gemma introduced 24 mistakes and removed three. Cross-model agreement is not a trusted reference.
 
+## Controlled test and reversals
+
+The [fixed-size protocol](TRANSFER.md) asks whether a review will leave positive expected error count when every suite has four inputs. This differs from ranking the individual errors. On 144 suites per author, minimum absolute margin achieved AUROC 0.855 versus logistic 0.793 for Llama and 0.611 versus 0.507 for Gemma. Neither paired difference excluded zero. Size alone gives 0.5. All 20,000 family resamples retained both classes. The original replication rule for the package comparison and the fixed-panel incremental-value rule both failed.
+
+The [secondary test](PAIR_CHECK.md) uses exact opposite contracts. Llama and Gemma gave identical answers on 100/288 and 108/288 input pairs. After two individual reviews, 25/72 and 3/72 suite pairs respectively had zero expected error mass. Three conflicts guarantee a miss, but looking at which entries actually receive review improves coverage from 16 to 36 pairs and from 18 to 42 pairs. Zero false alarms are a logical consequence of the task. Reversals deliberately create another opportunity for a mistake.
+
+For a **different** intervention, one trusted check fixes both labels of an input. Checking conflicts first increases the probability of finding at least one error by 13.7 and 10.4 points against the two-prompt margin baseline. Original-side differences were +0.3 and −3.0 points. On [previously seen package examples](BRIDGE.md), original-side differences were −8.4 and −11.4 points versus the cheaper original-only margin. All four prespecified original-side intervals include zero. Switching the package comparator to the two-prompt margin gives +7.8 and +7.7 points with intervals spanning zero. Switching the controlled comparator to original-only margin gives +8.9 and −7.9 points. The positive Llama interval narrowly excludes zero. These comparator switches are post hoc and preserved in pair_sensitivity.csv. Do not count auxiliary errors as original bugs.
+
 ## Use without labels
 
 From repository root, pass a single package CSV with unique id, task and score (True minus False logit). Each row represents a proposed answer given by score > 0. No inference or external dependency is required.
@@ -17,9 +25,10 @@ From repository root, pass a single package CSV with unique id, task and score (
 ```bash
 python3 -m followup.queue_cli followup/example.csv -k 2 --method signed --audit 2 --seed 108
 python3 -m followup.safety 16 5 0
+python3 -m followup.alert followup/opposites.csv
 ```
 
-The example is synthetic. The first command shows review, audit and unchecked sets, tie probabilities and the maximum possible signed/local precision difference. The second computes the 95% upper count of remaining errors for a **separate example** with a pool of 16, five random checks and zero observed errors. The result is six among eleven. Freeze the pool, audit size and desired tolerance in advance. Use new independent randomness, without inspecting labels or selecting a favorable seed. Adjudicate a uniform sample without replacement using a trusted reference. Do not feed selective reviews into this bound, repeat it until it passes or claim simultaneous coverage. Neither CLI establishes program correctness.
+The example is synthetic. The first command shows review, audit and unchecked sets, tie probabilities and the maximum possible signed/local precision difference. The second computes the 95% upper count of remaining errors for a **separate example** with a pool of 16, five random checks and zero observed errors. The result is six among eleven. Freeze the pool, audit size and desired tolerance in advance. Use new independent randomness, without inspecting labels or selecting a favorable seed. Adjudicate a uniform sample without replacement using a trusted reference. Do not feed selective reviews into this bound, repeat it until it passes or claim simultaneous coverage. The last command takes paired logits for the same input under exactly opposite Boolean contracts, grouped by task. It computes a sharp lower bound on expected errors across both suites after one signed review per side. In the example the first pair has at least 1.5 errors in expectation. A zero lower bound is inconclusive. The command cannot establish that the specifications are exact complements. None of the tools establishes program correctness.
 
 ## Reproduce the frozen measurements offline
 
@@ -43,6 +52,9 @@ python -m followup.robustness
 python -m followup.challenge
 python -m followup.review.design
 python -m followup.audit
+python -m followup.transfer
+python -m followup.pair_check
+python -m followup.precision_audit
 python -m followup.tables
 python -m followup.verify
 tectonic paper/verification.tex
@@ -53,6 +65,8 @@ The final command uses Tectonic 0.17.0 and requires cached TeX resources or a fi
 ## Optional new measurements
 
 For a new pilot measurement, install the CPU stack from [METHODS](../METHODS.md) and run `bash followup/pilot_cpu.sh` from the root of a disposable Linux checkout. Compare the ten CSVs in the printed directory against followup/replayed, or copy them there in that checkout to rerun the audit. Original research/ inputs remain untouched. The completed CPU replay changed 42 of 11,116 binary decisions. All raw, local and signed hit counts in the four main pilot queues were preserved. The ten files used multiple hosts, so exact numerical identity is not assumed. The separate Metal pilot backend (python -m followup.replay in the MLX environment) writes to .venv/replay. It was stopped after Qwen and the first Smol order condition to release local resources. Its partial records are in metal_partial/, and cpu_tf.csv is the corresponding local Qwen CPU subset. The CPU subset is only the first order condition.
+
+For the controlled and reversal experiments on a provisioned Linux CPU worker, use the same pinned CPU environment and run `bash followup/transfer.sh`. This replaces measurement files in the disposable checkout and downloads pinned source archives and weights. The primary Linux runs used PyTorch 2.8.0+cpu on an Intel Xeon Platinum 8481C, Ubuntu 24.04, Python 3.12, nine threads per author, batches of eight with right padding and no stochastic decoding. The 4-bit MLX checkpoints use affine blocks of 64. We unpack least-significant nibble first into bfloat16 using float32 arithmetic. Llama uses a tied head. Gemma supplies its own output weights. All other parameters load strictly. The CPU tokenizer checks each continuation at the actual boundary. See runs/ for IDs, repeat differences, times and counts. Concurrent jobs affected timing. CPU results can vary with thread counts, kernels and precision. Git history retains the abandoned Linux MLX invocation. No provider-specific scheduling is needed.
 
 To reconstruct the package tasks and rescore the two new models, use the following on an appropriately provisioned Apple silicon host. This phase is resource intensive. The repository has no provider credentials and calls no billable inference API.
 
@@ -83,6 +97,11 @@ Only static AST extraction is performed on pinned project distributions. Paths, 
 - **generated** JSON preserves raw completions. CSV records four requested slots per contract. No ambiguous valid inputs under the specified integer domain. No human adjudication. The aggregate generation.csv raw field ranks low support for the written answer, uncertain ignores the answer sign. The generated-test local and signed diagnostics use their observed group means even for a single valid slot. No new generations were substituted for malformed output.
 - **power** simulates an additive 0.05 effect over centered empirical noise, using whole projects or a second stage of 500 resampled suites per project. It uses a normal lower bound as a planning surrogate with 5,000 panels per size. The both column omits the replication requirement. Few development clusters, sparse budgets and discrete gains make these approximations fragile.
 - **audit / audit_queues / drift** compare regenerated scores, queue hits and original per-table numerical changes. Values in the original working paper refer to the unchanged archive. Post hoc comparisons in robustness.csv include exhaustive two-sided sign flips under a symmetric paired null.
+
+- **fixed** files record each controlled prompt input, exact predicate label, base margin and length, task events, paired outcomes and AUROCs, including by wording. The flips column of fixed_tasks is a placeholder zero because this panel uses only the base instruction. A reversal changes the target and is never treated as equivalent wording.
+- **bridge** files retain the repeated base scores and Python-negated prompts keyed by example fingerprint. The CPU and Metal comparison checks identical original prompt lengths. Scores equal to zero predict False. No scores were dropped.
+- **pair_checks / pair_alarms / pair_yield** contain the two distinct interventions. One row per rule and suite pair, alarm coverage, and paired bootstrap differences. The comparator field distinguishes original from two-prompt margin. The retrospective pilot uses syntax scores, resampling functions. The package analysis weights functions equally while resampling the 15 contributing packages. The controlled analysis resamples all three variants of a family together. Random seed 10881, 20,000 draws.
+- **precision** files use a second forward pass with five threads and compare bfloat16 and float32 output dot products on those same new hidden states. Differences from the original include rerun effects. Seventeen original Llama and six Gemma fixed-panel scores tied. The repeat changed six and eight signs. The higher precision head eliminated ties and left the primary decision unchanged.
 
 ## Before any submission
 
