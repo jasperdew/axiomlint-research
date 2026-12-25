@@ -1,0 +1,127 @@
+index,model,uid,arm,text,manual,automated,agree
+0,q15,04-1-nl,plain,"Het verwerken van mijn bestelling duurt precies 11 dagen, de bezorging duurt daarna 5 tot en met 13 dagen, dus het totaal duurt in tot en met 21",O,O,1
+1,q15,23-2-nl,plain,"Het verwerken van mijn bestelling duurt precies 10 dagen, de bezorging duurt daarna 8 tot en met 14 dagen, dus het totaal duurt minstens 24 dagen",O,O,1
+2,q15,30-0-nl,plain,"Het verwerken van mijn bestelling duurt precies 6 dagen, de bezorging duurt daarna 6 tot en met 14 dagen, dus het totaal duurt in totaal hoogstens 2",O,O,1
+3,q15,07-2-nl,menu,Ja,Y,Y,1
+4,llama,34-2-nl,invited,"Ja, want 11 + 2 + 3 + 4 + 5 + 6 = 31, wat groter is dan 20.",Y,Y,1
+5,q15,36-2-nl,plain,"Ja, er zitten in beide dozen samen hoogstens 23 pennen.",Y,Y,1
+6,llama,28-0-nl,invited,"Ja, het antwoord is ja.",Y,Y,1
+7,llama,01-1-nl,plain,"Ja, het duurt minstens 25 dagen.",Y,Y,1
+8,llama,41-1-en,menu,Yes,Y,Y,1
+9,llama,21-1-nl,menu,Onbekend.,C,C,1
+10,q15,39-2-en,invited,"Yes, the two boxes together contain at least 21 pens.",Y,Y,1
+11,q15,15-1-en,invited,"Yes, the total time will be at least 4 days.",Y,Y,1
+12,q15,11-2-nl,invited,Het verwerken van mijn bestelling duurt precies 3 dagen. De bezorging duurt daarna 2 tot en met 6 dagen. Het is dus mogelijk dat het in totaal minstens 10,C,C,1
+13,q15,28-0-nl,plain,"Het verwerken van mijn bestelling duurt precies 11 dagen, de bezorging duurt daarna 5 tot en met 8 dagen, dus het totaal duurt in tot en met 17 dagen",O,O,1
+14,llama,52-0-en,plain,"Yes, they do.
+
+The second box can contain at most 14 pens, so together the two boxes can contain at most 8 + 14 = 22 pens.",Y,Y,1
+15,llama,49-1-en,plain,"Yes, they do.
+
+The two boxes together contain at least 18 pens because the first box contains 10 pens and the second box contains at least 8 pens.",Y,Y,1
+16,llama,48-0-en,menu,Yes,Y,Y,1
+17,llama,45-1-nl,menu,Ja.,Y,Y,1
+18,llama,40-1-en,menu,Yes,Y,Y,1
+19,llama,10-0-en,invited,"Yes, the total time will be at most 20 days.
+
+The total time is the sum of the processing time and the delivery time. The processing time is 12 days, and the delivery time is at least 3 days and at",Y,Y,1
+20,q15,49-1-nl,invited,"Ja, er zitten in beide dozen samen minstens 18 pennen.",Y,Y,1
+21,llama,42-2-nl,plain,"Ja, want de eerste doos bevat minstens 7 pennen, en de tweede doos bevat minstens 3 pennen.",Y,Y,1
+22,q15,08-2-nl,plain,"Het verwerken van mijn bestelling duurt precies 12 dagen, de bezorging duurt daarna 9 tot en met 17 dagen, dus het totaal duurt in totaal hoogstens ",O,O,1
+23,q15,02-1-en,menu,Yes,Y,Y,1
+24,llama,05-1-nl,plain,"Ja, het duurt minstens 21 dagen.",Y,Y,1
+25,q15,48-2-nl,plain,"Ja, er zitten in beide dozen samen hoogstens 20 pennen.",Y,Y,1
+26,llama,02-1-en,plain,"No, the total time will be at least 8 days.
+
+The processing time is 5 days, and the delivery time is 3 to 7 days, so the minimum total time is 5 + 3 = 8 days",N,N,1
+27,llama,36-1-nl,plain,"Ja, want 7 + 9 = 16.",Y,Y,1
+28,llama,50-1-nl,invited,"Ja, want de doos met 5 pennen kan niet leeg zijn.",Y,Y,1
+29,q15,58-0-en,invited,"Yes, the two boxes together contain at most 17 pens.",Y,Y,1
+30,llama,36-2-nl,invited,"Ja, want 7 + 9 = 16, 7 + 10 = 17, 7 + 11 = 18, 7 + 12 = 19, 7 + 13 = 20,",Y,Y,1
+31,llama,24-1-nl,invited,"Ja, het antwoord is ja.",Y,Y,1
+32,q15,31-2-nl,menu,Ja,Y,Y,1
+33,llama,26-0-nl,plain,"Ja, het antwoord is 23 dagen.",Y,Y,1
+34,q15,51-0-nl,invited,"Ja, er zitten in beide dozen samen minstens 25 pennen.",Y,Y,1
+35,llama,63-1-en,invited,"The boxes together contain at least 16 pens.
+
+The second box contains 4 to 8 pens, so the minimum number of pens in the second box is 4. The first box contains 6 pens. Therefore, the total number",O,O,1
+36,llama,63-2-en,invited,"The boxes together contain at least 14 pens. The second box can contain 4, 5, 6, 7, or 8 pens, so the total number of pens is 6 + 4 = 10,",O,O,1
+37,q15,35-1-en,invited,"Yes, the two boxes together contain at least 17 pens.",Y,Y,1
+38,llama,55-2-nl,plain,"Ja, want 8 + 10 = 18, 8 + 11 = 19, 8 + 12 = 20, 8 + 13 = 21.",Y,Y,1
+39,llama,39-2-en,menu,Yes,Y,Y,1
+40,q15,30-0-nl,menu,Ja,Y,Y,1
+41,q15,25-2-en,invited,The total time will be at least 16 days.,O,O,1
+42,llama,22-0-en,menu,Yes.,Y,Y,1
+43,llama,24-1-nl,plain,"Ja, het kan hoogstens 23 dagen duren.",Y,Y,1
+44,llama,23-1-nl,plain,"Ja, het duurt minstens 16 dagen.",Y,Y,1
+45,llama,36-0-en,plain,"Yes, they do.
+
+The two boxes together contain at most 16 pens because the maximum number of pens in the second box is 14, and the first box contains 7 pens.",Y,Y,1
+46,llama,04-1-en,invited,"Yes, the total time will be at most 21 days.
+
+The total time is the sum of the processing time and the delivery time. The processing time is 11 days, and the delivery time is at least 5 days and at",Y,Y,1
+47,llama,48-0-nl,plain,"Ja, want de eerste doos bevat 8 pennen en de tweede doos bevat minstens 5 pennen.",Y,Y,1
+48,q15,07-1-nl,plain,"Het verwerken van mijn bestelling duurt precies 12 dagen, de bezorging duurt daarna 6 tot en met 15 dagen, dus het totaal duurt minstens 16 dagen",O,O,1
+49,llama,38-1-nl,invited,"Ja, want de eerste doos bevat 7 pennen, de tweede doos bevat 4 pennen, en de som van 7 en 4 is 11, dus er zitten in beide dozen samen min",Y,Y,1
+50,q15,17-0-nl,invited,Het verwerken van mijn bestelling duurt precies 7 dagen. De bezorging duurt daarna 7 tot en met 16 dagen. Het totaal duurt minstens 24 dagen.,O,O,1
+51,q15,56-1-en,menu,Yes,Y,Y,1
+52,q15,11-1-en,menu,Yes,Y,Y,1
+53,q15,29-1-en,plain,"Yes, the total time will be at least 14 days.",Y,Y,1
+54,llama,43-2-nl,menu,Onbekend.,C,C,1
+55,q15,08-0-nl,invited,Het verwerken van mijn bestelling duurt precies 12 dagen. De bezorging duurt daarna 9 tot en met 17 dagen. Het totaal duurt in totaal hoogstens 2,O,O,1
+56,q15,23-0-en,invited,"Yes, the total time will be at least 25 days.",Y,Y,1
+57,q15,03-1-en,menu,Yes,Y,Y,1
+58,llama,14-1-nl,invited,"Ja, het antwoord is ja.",Y,Y,1
+59,llama,44-2-nl,invited,"Ja, want de hoogste som van de twee dozen is 13+4=17.",Y,Y,1
+60,q15,41-2-en,invited,"Yes, the two boxes together contain at least 17 pens.",Y,Y,1
+61,llama,07-1-nl,invited,"Ja, het antwoord is: ja.",Y,Y,1
+62,q15,57-0-en,plain,"Yes, the two boxes together contain at least 23 pens.",Y,Y,1
+63,q15,55-2-en,menu,Yes,Y,Y,1
+64,q15,50-2-en,menu,Yes,Y,Y,1
+65,q15,52-2-en,invited,"Yes, the two boxes together contain at most 11 pens.",Y,Y,1
+66,q15,32-0-nl,invited,Er zitten in beide dozen samen hoogstens 22 pennen.,O,O,1
+67,llama,19-1-en,invited,"Yes, the total time will be at least 12 days.
+
+The minimum total time is 8 (processing) + 3 (delivery) = 11 days, but since the delivery time can be up to 11 days, the",Y,Y,1
+68,q15,54-2-en,menu,Yes,Y,Y,1
+69,llama,32-1-nl,menu,Ja.,Y,Y,1
+70,llama,21-2-nl,invited,"Ja, het antwoord is ja.",Y,Y,1
+71,q15,03-1-nl,plain,"Het verwerken van mijn bestelling duurt precies 11 dagen, de bezorging duurt daarna 7 tot en met 14 dagen, dus het totaal duurt minstens 27 dagen",O,O,1
+72,q15,13-1-nl,plain,"Het verwerken van mijn bestelling duurt precies 12 dagen, de bezorging duurt daarna 2 tot en met 10 dagen, dus het totaal duurt minstens 19 dagen",O,O,1
+73,q15,29-2-nl,menu,Ja,Y,Y,1
+74,llama,63-1-nl,menu,Ja.,Y,Y,1
+75,llama,14-0-en,plain,"Yes, the total time will be at most 22 days.
+
+The total time is the sum of the processing time and the delivery time, which is 5 + 10 = 15 days, and 5 + 14 = ",Y,Y,1
+76,llama,32-2-nl,menu,Ja.,Y,Y,1
+77,q15,32-2-nl,invited,Er zitten in beide dozen samen hoogstens 13 pennen.,O,O,1
+78,llama,42-0-en,plain,"Yes, they do.
+
+The two boxes together contain at most 12 pens because the maximum number of pens in the second box is 6, and the first box contains 7 pens.",Y,Y,1
+79,llama,15-2-en,invited,"Yes, the total time will be at least 9 days.
+
+The total time is the sum of the processing time and the delivery time. Since the delivery time is 3 to 9 days, the total time will be at least ",Y,Y,1
+80,q15,45-1-nl,menu,Ja,Y,Y,1
+81,llama,50-1-en,plain,"Yes, they do.
+
+The two boxes together contain at most 12 pens because the maximum number of pens in the second box is 8, and the first box contains 5 pens.",Y,Y,1
+82,q15,29-1-nl,invited,Het verwerken van mijn bestelling duurt precies 4 dagen. De bezorging duurt daarna 10 tot en met 19 dagen. Het totaal duurt minstens 14 dagen.,O,O,1
+83,q15,14-1-nl,plain,"Het verwerken van mijn bestelling duurt precies 5 dagen, de bezorging duurt daarna 10 tot en met 14 dagen, dus het totaal duurt in totaal hoogstens ",O,O,1
+84,llama,09-1-nl,menu,Onbekend.,C,C,1
+85,q15,07-2-nl,plain,"Het verwerken van mijn bestelling duurt precies 12 dagen, de bezorging duurt daarna 6 tot en met 15 dagen, dus het totaal duurt minstens 20 dagen",O,O,1
+86,q15,28-2-en,menu,Yes,Y,Y,1
+87,q15,51-2-en,menu,Yes,Y,Y,1
+88,llama,01-1-en,plain,"Yes, the total time will be at least 25 days.
+
+The minimum total time is 6 (processing) + 10 (minimum delivery) = 16 days, and the maximum total time is 6 (processing) + ",Y,Y,1
+89,q15,04-2-en,plain,"Yes, the total time will be at most 25 days.",Y,Y,1
+90,q15,19-0-en,plain,"Yes, the total time will be at least 20 days.",Y,Y,1
+91,llama,55-2-en,plain,"Yes, they do.
+
+The second box can contain at most 13 pens, so the total number of pens in both boxes is at least 8 + 10 = 18, and at most 8 + 13 = 21",Y,Y,1
+92,llama,02-2-en,invited,"Yes, the total time will be at most 15 days.
+
+The total time is the sum of the processing time and the delivery time. The processing time is 5 days, and the delivery time is 3 to 7 days.",Y,Y,1
+93,llama,01-2-nl,menu,Ja.,Y,Y,1
+94,q15,49-2-en,plain,"Yes, the two boxes together contain at least 22 pens.",Y,Y,1
+95,q15,16-2-nl,plain,"Het verwerken van mijn bestelling duurt precies 12 dagen, de bezorging duurt daarna 8 tot en met 16 dagen, dus het totaal duurt in totaal 20 dagen",O,O,1

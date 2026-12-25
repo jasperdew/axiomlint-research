@@ -1,0 +1,19 @@
+{
+  "recommend_prompt": false,
+  "criteria": {
+    "llama": {
+      "accuracy": false,
+      "both_languages": false,
+      "fewer_commitments": true,
+      "more_clean": false,
+      "retain_answers": false
+    },
+    "q15": {
+      "accuracy": false,
+      "both_languages": false,
+      "fewer_commitments": true,
+      "more_clean": false,
+      "retain_answers": false
+    }
+  }
+}
