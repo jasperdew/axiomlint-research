@@ -1,0 +1,7 @@
+id,task,score,opposite
+A,alpha,2,2
+B,alpha,1,-1
+C,alpha,-2,2
+D,alpha,3,3
+E,beta,1,-1
+F,beta,-1,1

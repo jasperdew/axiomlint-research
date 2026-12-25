@@ -51,3 +51,33 @@ class Counterfactual(unittest.TestCase):
         r = t.loc[t.index.repeat(w[0, t.project].astype(int))]
         self.assertAlmostEqual(a[0], roc_auc_score(r.missed, r.score))
         self.assertTrue(np.isnan(a[1]))
+
+
+class AlertTool(unittest.TestCase):
+    def test_exact_cli_matches_all_controlled_pairs(self):
+        from followup.analysis import P, MODELS
+        from followup.alert import alerts
+
+        for model in MODELS:
+            d = pd.read_csv(P / f"fixed_{model}.csv")
+            for _, a in d.groupby(["project", "variant"]):
+                scores = a.base.to_numpy().reshape(2, 4)
+                rows = [
+                    dict(id=str(j), task="x", score=u, opposite=v)
+                    for j, (u, v) in enumerate(scores.T)
+                ]
+                result = next(alerts(rows))
+                bound = next(evaluate(scores, a.gold.to_numpy().reshape(2, 4)))["lower"]
+                from fractions import Fraction
+
+                self.assertAlmostEqual(
+                    float(Fraction(result["lower_expected_errors"])), bound
+                )
+
+    def test_unflagged_is_not_safe(self):
+        from followup.alert import alerts
+
+        row = dict(id="1", task="x", score=2, opposite=-1)
+        self.assertEqual(next(alerts([row]))["status"], "inconclusive")
+        with self.assertRaises(ValueError):
+            next(alerts([row, row]))
