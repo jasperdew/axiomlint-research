@@ -1,0 +1,38 @@
+{
+  "model": "llama",
+  "threads": 9,
+  "direct": {
+    "seconds": 135.826,
+    "inputs": 768,
+    "tokens": 44416,
+    "labels": [
+      "True",
+      "False"
+    ],
+    "ids": [
+      3082,
+      3641
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "binding": {
+    "seconds": 38.405,
+    "inputs": 192,
+    "tokens": 20896,
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "ids": [
+      362,
+      426,
+      356,
+      423
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  }
+}

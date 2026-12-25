@@ -1,0 +1,38 @@
+{
+  "model": "q15",
+  "threads": 9,
+  "direct": {
+    "seconds": 93.469,
+    "inputs": 768,
+    "tokens": 65152,
+    "labels": [
+      "True",
+      "False"
+    ],
+    "ids": [
+      3007,
+      3557
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "binding": {
+    "seconds": 50.082,
+    "inputs": 192,
+    "tokens": 28384,
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "ids": [
+      362,
+      425,
+      356,
+      422
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  }
+}
