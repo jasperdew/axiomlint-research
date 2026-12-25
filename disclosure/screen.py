@@ -20,7 +20,7 @@ def screen():
         n = sum(ask)
         tp = sum(e and a for e, a in zip(err, ask))
 
-        def hits(k):
+        def hits(k, err=err, group=group):
             return sum(e * float(r["weight_" + k]) for e, r in zip(err, group))
 
         out.append(
