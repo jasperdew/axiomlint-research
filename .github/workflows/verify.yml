@@ -1,0 +1,52 @@
+name: Verify archived and follow-up analyses
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Recompute reported endpoints and validate data
+        run: |
+          set -eu
+          python -m unittest discover -s tests
+          python demo.py
+          python reproduce.py
+          python research/local_uncertainty.py --check
+          python -m followup.analysis dev
+          python -m followup.power
+          python -m followup.analysis validation
+          python -m followup.diagnostics
+          python -m followup.robustness
+          python -m followup.safety --study
+          python -m followup.review.design
+          python -m followup.tables
+          python -m followup.verify
+      - name: Audit regenerated scores when available
+        run: |
+          if [ -f followup/replayed/smol_controls.csv ]; then
+            python -m followup.audit
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: numerical-audit
+          path: |
+            followup/audit*.csv
+            followup/drift.csv
+            followup/validation_summary.csv
+            followup/prediction.csv
+            followup/routing.csv
+          retention-days: 1

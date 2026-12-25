@@ -1,0 +1,180 @@
+"""Generate compact TeX tables and a package-level dot plot without a plotting dependency."""
+
+import csv
+from pathlib import Path
+from followup.robustness import load
+
+P = Path("paper/tables")
+P.mkdir(exist_ok=True)
+MODELS = ["llama", "gemma"]
+
+
+def save(name, lines):
+    (P / (name + ".tex")).write_text("\n".join(lines) + "\n")
+
+
+def row(values):
+    return " & ".join(str(v) for v in values) + r" \\"
+
+
+def pct(x):
+    return f"{100 * float(x):.1f}"
+
+
+def paired(r):
+    return f"{100 * float(r['mean']):+.1f} [{100 * float(r['lo']):+.1f}, {100 * float(r['hi']):+.1f}]"
+
+
+def main():
+    summary = {(r["model"], r["measure"]): r for r in load("validation_summary")}
+    methods = {
+        "random": "Uniform random",
+        "raw": "Raw uncertainty",
+        "local": "Local uncertainty",
+        "signed": "Signed centering",
+        "spread": "Round robin",
+        "shrink": "Half signed, half raw",
+        "switch": "Center only on consensus",
+        "same_sign": "Local within each predicted class",
+        "blind": "Input only, centered",
+        "flip": "Changed answer after rewording",
+        "reword": "Reworded support",
+        "disagree": "Peer disagrees",
+        "peer": "Peer, centered",
+        "peer_raw": "Peer, uncentered",
+    }
+    save(
+        "policies",
+        [
+            row(
+                [
+                    label,
+                    *[pct(summary[m, k]["mean"]) for m in MODELS],
+                    "0" if i < 8 else r"$n$",
+                ]
+            )
+            for i, (k, label) in enumerate(methods.items())
+        ],
+    )
+    save(
+        "primary",
+        [
+            row(
+                [
+                    m.title(),
+                    *[pct(summary[m, k]["mean"]) for k in ("local", "signed")],
+                    paired(summary[m, "delta"]),
+                    pct(summary[m, "bound"]["mean"]),
+                ]
+            )
+            for m in MODELS
+        ],
+    )
+    lines = []
+    with open("research/local_uncertainty.csv") as f:
+        for r in csv.DictReader(f):
+            lines.append(
+                row(
+                    [
+                        "Qwen" if r["model"] == "model" else "Smol",
+                        "MBPP" if r["corpus"] == "mbpp" else "HumanEval",
+                        r["budget"],
+                        *[
+                            int(float(r[k + "_hits"]))
+                            for k in ("raw", "local", "signed")
+                        ],
+                        paired(
+                            dict(
+                                mean=float(r["gain_pp"]) / 100,
+                                lo=float(r["lo_pp"]) / 100,
+                                hi=float(r["hi_pp"]) / 100,
+                            )
+                        ),
+                    ]
+                )
+            )
+    save("pilot", lines)
+    lines = []
+    for r in load("routing"):
+        lines.append(
+            row(
+                [
+                    r["model"].title(),
+                    r["rule"].title(),
+                    r["calls"],
+                    *[
+                        f"{float(r[k]):.1f}"
+                        for k in [
+                            "lookup_hits",
+                            "unnecessary",
+                            "missed",
+                            "peer_net",
+                            "peer_harm",
+                        ]
+                    ],
+                ]
+            )
+        )
+    save("routes", lines)
+    pred = {(r["model"], r["predictor"]): r for r in load("prediction")}
+    lines = []
+    for k, label in [
+        ("static", "Logistic"),
+        ("plus_wording", "Logistic plus rewording"),
+        ("dispersion", "Score dispersion"),
+        ("instability", "Leave-one-out change"),
+        ("consensus", "Sign consensus"),
+        ("flips", "Rewording flip rate"),
+    ]:
+        values = [label]
+        for m in MODELS:
+            r = pred[m, k]
+            values.append(
+                f"{float(r['mean']):.3f} [{float(r['lo']):.3f}, {float(r['hi']):.3f}]"
+            )
+        lines.append(row(values))
+    save("predict", lines)
+    save(
+        "generation",
+        [
+            row(
+                [
+                    r["model"].title(),
+                    r["slots"],
+                    r["malformed"],
+                    r["out_of_domain"],
+                    r["valid"],
+                    r["errors"],
+                    r["k"],
+                    *[f"{float(r[k]):g}" for k in ("raw", "local", "signed")],
+                ]
+            )
+            for r in load("generation")
+        ],
+    )
+    d = {(r["model"], r["project"]): r for r in load("validation_projects")}
+    lines = [
+        r"\setlength{\unitlength}{1pt}\begin{picture}(417,177)",
+        r"\put(0,164){\small Package}\put(89,164){\small $k$}\put(119,164){\small $-100$}\put(250,164){\small 0}\put(365,164){\small $+100$ pp}",
+    ]
+    for x in [125, 189, 253, 317, 381]:
+        lines.append(
+            r"\put(%d,8){\color{%s}\line(0,1){151}}"
+            % (x, "ink" if x == 253 else "light")
+        )
+    for i, project in enumerate(sorted(set(p for _, p in d))):
+        y = 150 - i * 13.6
+        lines.append(
+            r"\put(0,%.2f){\makebox(0,0)[l]{\small %s}}\put(92,%.2f){\makebox(0,0){\small %s}}"
+            % (y, project, y, d["llama", project]["k"])
+        )
+        for m, dy, color in [("llama", 2.4, "teal"), ("gemma", -2.4, "rust")]:
+            x = 253 + 128 * float(d[m, project]["delta"])
+            lines.append(
+                r"\put(%.2f,%.2f){\color{%s}\circle*{4.5}}" % (x, y + dy, color)
+            )
+    save("projects", lines + [r"\end{picture}"])
+
+
+if __name__ == "__main__":
+    main()

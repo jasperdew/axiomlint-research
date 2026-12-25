@@ -75,6 +75,12 @@ def main():
                     )
                 )
     assert sum(r["n"] for r in rows) == 11116
+    for src in sorted((P / "metal_partial").glob("*.csv")):
+        m, group = src.stem.split("_")
+        cols = ["tf"] if m == "smol" else COLUMNS[group]
+        rows.extend(
+            compare(Path("research") / src.name, src, m, group, "mlx_partial", cols)
+        )
     rows.extend(
         compare(
             "research/model_mbpp.csv", P / "cpu_tf.csv", "model", "mbpp", "cpu", ["tf"]
