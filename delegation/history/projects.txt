@@ -1,0 +1,6 @@
+tqdm six pyyaml python-dateutil pytz filelock clickhouse-connect werkzeug
+anyio httpcore requests-toolbelt pyparsing python-dotenv psutil notebook jupyterlab
+marshmallow pydantic-core orjson jsonschema dateparser polars pyarrow dask
+xarray openpyxl beautifulsoup4 lxml scrapy twisted tornado uvicorn
+gunicorn flask-cors sqlalchemy-utils pytest-cov pytest-asyncio isort flake8 sphinx-autobuild
+markdown markdown-it-py pygments plotnine fastparquet scikit-learn scikit-image statsmodels
