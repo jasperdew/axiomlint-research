@@ -38,7 +38,13 @@ def main(regenerate):
                 f"crossover/test_{key}.csv",
             ]
         for key in ("llama", "q15"):
-            inputs.extend([f"delegation/{key}.csv", f"delegation/{key}_binding.csv"])
+            inputs.extend(
+                [
+                    f"delegation/{key}.json",
+                    f"delegation/{key}.csv",
+                    f"delegation/{key}_binding.csv",
+                ]
+            )
         if regenerate:
             (target / ".venv").mkdir()
             for f in ("normalization.txt", "cpython.tgz"):

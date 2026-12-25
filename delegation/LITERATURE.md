@@ -29,6 +29,15 @@ A second search for selective Python invocation, tool-integrated reasoning, over
 * [Kim et al., Adaptive-TIR, 11 December 2026](https://arxiv.org/abs/2612.18312) use a trained hidden-state probe and a short draft for ambiguous questions. They study Python and retrieval, with harmful turns and tool use as outcomes. This makes generic uncertainty-based Python routing particularly hard to claim as new. Their choice is between reasoning modes per query. Our constrained design fixes one call within every four-input contract and records whether the author chose the intended operation.
 * [Rathnasuriya and Yang, 2026](https://arxiv.org/abs/2610.11300) study confident failures in code generation and limits of likelihood-based selection. We measure the correctness of a binary expectation after a second computation. A gain in this setting cannot be used to certify complete generated programs.
 
+## Which outcome can we trust in software testing?
+
+A separate search on test assertions, execution feedback and test oracle reliability gave four relevant 2026 preprints.
+
+* [Mughal and Bilal](https://arxiv.org/abs/2607.05031) review the source of authority of a test oracle. A model's interpretation and the program running that interpretation are separate points of failure. Here the task specification supplies the authority. A correct runtime cannot establish that the binding is faithful.
+* [Liang et al.](https://arxiv.org/abs/2608.19626) audit apparent gains from execution feedback when one reference program supplies the labels. We check the intended executor against separately computed answers. These still share the same formal problem definition. Neither an unambiguous human intent nor a valid requirement follows from that agreement.
+* [Ma and Eisty](https://arxiv.org/abs/2607.10277) compare requirement-based and implementation-based targets for real Java bugs. Our controlled Boolean outcomes say less about generalization to real defect detection. A real repository name in a string does not turn a path exercise into a defect benchmark.
+* [Kaufman et al.](https://arxiv.org/abs/2607.08885) measure how programmers assess generated assertions. We have no observations of human judgment or review time. Savings in human effort require their own evaluation.
+
 ## Narrow contribution worth testing
 
 The broad idea that uncertainty can trigger external computation is well established. The testable question here is whether targeting still adds value after holding the number of calls per function fixed and requiring the author to select an executable comparison. We keep inputs and statistics fixed, swap the source of the comparison operator and subtract random routing under each pathway. This reaches a precise conclusion for these contracts even if tools are unreliable. It cannot show that this protocol is historically unique. A small successful pilot would justify transfer work. It could not by itself establish general model self-knowledge or a new training method.
