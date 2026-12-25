@@ -1,0 +1,23 @@
+{
+  "model": "llama",
+  "split": "validation",
+  "rows": 142,
+  "tokens": 21726,
+  "choices": [
+    [
+      3082,
+      3641
+    ]
+  ],
+  "dtype": "mlx.core.float16",
+  "max_repeat_diff": 0.0,
+  "repeats": 24,
+  "ties": {
+    "base": 0,
+    "blind": 3,
+    "reword": 2
+  },
+  "peak_bytes": 2541749228,
+  "seconds": 167.58,
+  "hardware": "Apple M1 Pro"
+}
