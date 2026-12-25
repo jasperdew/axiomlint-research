@@ -7,10 +7,10 @@ from followup.collect import HERE, write
 from followup.score import Engine, prompt, boundary
 
 
-def run(key):
+def run(key, engine=None):
     start = time.monotonic()
     rows = list(panel())
-    e = Engine(key)
+    e = Engine(key) if engine is None else engine
     texts = [prompt(key, r["spec"], r["call"], "base") for r in rows]
     print("context tokens", boundary(e.encode, texts[0])[1], flush=True)
     order = sorted(range(len(rows)), key=lambda i: len(texts[i]))
