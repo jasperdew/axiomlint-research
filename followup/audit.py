@@ -1,5 +1,6 @@
 """Cross-backend audit. Never overwrite the original pilot."""
 
+from pathlib import Path
 import shutil
 import subprocess
 import sys

@@ -23,7 +23,7 @@ The example is synthetic. The first command shows review, audit and unchecked se
 
 ## Reproduce the frozen measurements offline
 
-Use CPython 3.12.16 and the root numerical dependencies. No downloads after installation. The manual GitHub Actions workflow **Verify archived and follow-up analyses** runs the core analysis in a fresh checkout. Its one-day artifacts are temporary, the measured CSVs in Git are persistent.
+Use CPython 3.12.16 and the root numerical dependencies. No downloads after installation. The checked-in files support a provider-independent replay.
 
 ```bash
 python3.12 -m venv .venv
@@ -52,7 +52,7 @@ The final command uses Tectonic 0.17.0 and requires cached TeX resources or a fi
 
 ## Optional new measurements
 
-The CPU replay of the original ten files uses the manual **Recompute pilot scores** workflow on standard Ubuntu runners. It runs the original scripts in a clean results directory, pins weight digests and archives numeric outputs only. Collect the ten CSVs into followup/replayed before running the audit. Original research/ inputs remain untouched. Use the root METHODS.md for a non-Actions CPU run. The separate Metal pilot backend (python -m followup.replay in the MLX environment) writes to .venv/replay. It was stopped after Qwen and the first Smol order condition to release local resources. Its partial records are in metal_partial/, and cpu_tf.csv is the corresponding local Qwen CPU subset. The CPU subset is only the first order condition.
+For a new pilot measurement, install the CPU stack from [METHODS](../METHODS.md) and run `bash followup/pilot_cpu.sh` from the root of a disposable Linux checkout. Compare the ten CSVs in the printed directory against followup/replayed, or copy them there in that checkout to rerun the audit. Original research/ inputs remain untouched. The completed CPU replay changed 42 of 11,116 binary decisions. All raw, local and signed hit counts in the four main pilot queues were preserved. The ten files used multiple hosts, so exact numerical identity is not assumed. The separate Metal pilot backend (python -m followup.replay in the MLX environment) writes to .venv/replay. It was stopped after Qwen and the first Smol order condition to release local resources. Its partial records are in metal_partial/, and cpu_tf.csv is the corresponding local Qwen CPU subset. The CPU subset is only the first order condition.
 
 To reconstruct the package tasks and rescore the two new models, use the following on an appropriately provisioned Apple silicon host. This phase is resource intensive. The repository has no provider credentials and calls no billable inference API.
 
