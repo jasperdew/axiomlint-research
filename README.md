@@ -2,6 +2,14 @@
 
 Which AI-generated test expectations deserve a human review first?
 
+## When should an answer say it depends? · 25 December 2026
+
+[English manuscript](paper/disclosure.pdf) · [LaTeX](paper/disclosure.tex) · [Dutch offline demo](disclosure/demo.html) · [Evidence and decision](disclosure/DECISION.md) · [Reproduction](disclosure/README.md) · [Literature](disclosure/LITERATURE.md)
+
+**An invitation to disclose missing evidence changed the wording, but produced no clean warnings on unresolved questions.** Across 2,304 short replies to matched English and Dutch questions, both small models frequently said yes. Under the plain instruction, none of 220 incorrect yes/no openings on determined questions carried detected caution. A post-outcome check found that the stricter threshold alone located every error in the 218 eligible pairs. The design and affirmative bias explain that apparent success. The test does not measure intention or reader trust.
+
+The demo illustrates a narrower intervention. When two feasible values lead to opposite decisions, a program shows both and asks for the missing fact. It requires a known rule and structured inputs. The prompt recommendation failed its predeclared criterion.
+
 ## When does a Python check help? · 25 December 2026
 
 [English manuscript](paper/delegation.pdf) · [LaTeX](paper/delegation.tex) · [Decisions and limitations](delegation/DECISION.md) · [Protocols, code and data](delegation/README.md) · [Literature](delegation/LITERATURE.md)

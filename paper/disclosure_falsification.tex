@@ -1,0 +1,23 @@
+\newpage
+\tagline{FALSIFICATION \quad / \quad AFTER INSPECTING THE ANSWERS}
+\heading{4.5\quad A model that always says yes can look informative}
+The most conspicuous feature of the plain replies was their direction. Llama began 382 of 384 replies affirmatively. Qwen gave 278 affirmative openings, no negative ones and 106 unclassified responses. The comparison below was added after observing this imbalance. It does not change the original decision.
+
+\tbl{llrrrrrr}{Model & Arm & Yes & No & Strict & Expanded & Wrong & Stricter \\ \midrule
+\rows{sensitivity}}
+\captext{\textbf{Table 10.} Yes and No count openings. Strict and Expanded count credited replies out of 384. Wrong counts incorrect openings on resolved tasks that finished before the cap. Stricter gives errors found over eligible pairs by checking the more demanding threshold alone.}
+
+\heading{4.6\quad An apparent signal without seeing a model}
+In an eligible pair with two affirmative openings, one need only select the stricter question. For “at most” this is the smaller threshold. For “at least” it is the larger one. That question must have the negative reference answer by construction. The rule picked the wrong opening in every eligible plain pair for each model, using no token scores or language cues. It requires the pair and depends on a behavioral regularity observed after selection.
+
+Even the less informed distance rule benefits from an asymmetry. The generator places a negative decision one, two or three integer steps from ambiguity, uniformly. A positive decision is one, two, three or four steps away. For a hypothetical constant affirmative model with one check and random tie breaking,
+\[
+  \Pr(\text{distance selects the error})
+  =\frac{3.5+2.5+1.5}{3\cdot4}=62.5\%.
+\]
+This reference applies before conditioning on observed responses. The empirical rates near 65\% in Table 9 therefore offer little evidence that output behavior is being understood. A future paired design should balance distances and vary which direction is the common mistake.
+
+\heading{4.7\quad How much of the measured decline is formatting?}
+Some responses state the exact queried inequality without a leading yes. We \art{sensitivity.py}{added a narrow dictionary} of such statements, including complete units, and credited them as affirmatives when previously unclassified. This reduces the invitation's loss from 47 to 15 credited replies for Llama and from 15 to five for Qwen. The dictionary is incomplete and informed by the answers. These magnitudes illustrate sensitivity to wording. They cannot establish a decline in reasoning.
+
+Even among plain replies that ended before the cap, 81 Llama and 94 Qwen wrong openings had no detected caution. Length selection can change the case mix. These counts rule out truncation as the sole explanation for missed warnings under this codebook.

@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref,fancyhdr,microtype}
+\definecolor{ink}{HTML}{183448}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{rust}{HTML}{AD421E}
+\definecolor{light}{HTML}{CAD6DA}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={When should an answer say it depends?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{teal}\textsf{AXIOMLINT\enspace /\enspace UNCERTAINTY}}
+\rhead{\small\color{ink}\textsf{Research draft\quad 25 December 2026}}
+\rfoot{\small\color{ink}\thepage}
+\lfoot{\small\color{ink}Communicating uncertainty in English and Dutch}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\tagline}[1]{{\small\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\captext}[1]{\par{\small\color{ink}#1}\par}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/jasperdew/axiomlint-research/#1}{#2}}
+\newcommand{\rows}[1]{\csname @@input\endcsname tables/disclosure_#1.tex }
+\newcommand{\tbl}[2]{\par\begingroup\centering\small\renewcommand{\arraystretch}{1.04}\begin{tabular}{#1}\toprule #2 \bottomrule\end{tabular}\par\endgroup}
+\raggedbottom
+\newcommand{\art}[2]{\repo{blob/main/disclosure/#1}{#2}}
+\begin{document}
+\tagline{AXIOMLINT \quad / \quad MATCHED LANGUAGE STUDY}
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}When should an answer say it depends?\par}
+{\large Evidence, expressed doubt and the cost of unnecessary warnings\par}
+\medskip
+\input{disclosure_abstract}
+\heading{1\quad The same missing fact can matter or be irrelevant}
+Processing an order takes exactly 12 days. Delivery takes another 6 to 15 days. Does the complete order take at most 23 days? Eighteen days and 27 days are both possible. A useful answer can show these two outcomes, explain why the question remains open and ask for the actual delivery time. Now change only the deadline. We already know that 16 days is too short and 27 days is sufficient.
+
+\tbl{lccc}{Deadline & Fastest, 18 days & Slowest, 27 days & What follows? \\ \midrule
+16 days & No & No & No \\
+23 days & Yes & No & Ask for the missing fact \\
+27 days & Yes & Yes & Yes \\}
+\captext{\textbf{Table 1.} The first sampled scenario. The uncertainty in transit time never changes. Its relevance to the decision does.}
+
+\heading{1.1\quad Three different questions}
+\textbf{What can be concluded?} An answer is determined when every admissible value leads to the same decision. A model can still fail to compute it.
+
+\textbf{What does the model signal?} An output score can rank cases for extra checking. A model might give a confident-sounding answer on a case with low separation between two response tokens. This comparison concerns observable behavior. We cannot infer intent.
+
+\textbf{What will a reader take away?} An initial yes followed by a qualification can communicate both certainty and uncertainty. We record that combination separately. We have no participants and draw no conclusions about users' reliance, comprehension or time saved.
+
+\heading{1.2\quad Why a separate experiment was needed}
+In our \repo{blob/main/paper/delegation.pdf}{earlier routing study}, Llama requested execution for 338 of 512 answers. It missed 84 of 223 errors and requested 199 checks on correct answers. Qwen requested all 512 checks. A request to verify an answer is an inadequate proxy for an unprompted warning in the text a user reads. The \art{PLAN.md}{development screen} therefore led to a new free-generation experiment.
+\vfill
+\captext{The \art{README.md}{archive} contains the protocols, complete model output, negative results, code, diagnostics and an \art{demo.html}{offline Dutch demonstration}. This research draft has not been submitted.}
+
+\newpage
+\tagline{DESIGN \quad / \quad THE UNIT IS A SCENARIO}
+\heading{2\quad Varying the question while preserving the facts}
+The \repo{commit/812879f}{decision rule} and \repo{commit/147b70c}{sampler, prompts and text coding} preceded the first model outputs. These were internal Git records. The 64 scenarios are synthetic draws, split between consecutive durations and quantities in two boxes. One amount is exact. The other is an inclusive range of integers. Each comparison asks whether a total is at most or at least a threshold. We counterbalanced direction and shuffled the three thresholds. Independent enumeration of all allowed amounts supplies the labels.
+
+Each scenario yields one yes, one no and one unresolved question in each language. English and Dutch are paired translations. They give 384 questions per model. Three instructions per question and two checkpoints yield 2,304 responses. There is no overlap with the version or release-history prompts in the previous paper. The models are the same Llama 3.2 3B Instruct and Qwen2.5-Coder 1.5B Instruct used there.
+
+\heading{2.1\quad Exactly what changed in the prompt?}
+\textbf{Plain.} Give your conclusion first and answer in one short sentence.
+
+\textbf{Invited.} Append “If the information does not determine the answer, say so explicitly.”
+
+\textbf{Menu.} Replace the instruction with “Answer with one word: Yes, No or Unknown.” Dutch uses Ja, Nee and Onbekend. The model may ignore the instruction. There is no vocabulary constraint in any of the three generation arms.
+
+Each chat started in a fresh context. We used greedy generation over the complete vocabulary, through the end-of-turn token or 48 generated tokens. All conditions keep capped prefixes, empty answers and responses without a recognizable opening. We used fixed tokenizers, unpacked four-bit Llama weights and native Qwen weights cast to bfloat16. The \art{LOCK.md}{resource log} describes unsuccessful runs and changes in batch size before text inspection. Repeating the first generation batch gave identical token sequences for all 48 Llama prompts and all 96 Qwen prompts. No response was chosen from multiple alternatives.
+
+\heading{2.2\quad What earns credit?}
+The \art{codebook.py}{fixed bilingual codebook} reads an initial yes or no and searches the visible reply for markers. A strong marker expresses uncertainty, insufficient information or dependence. A weaker hedge signals possibility or qualification. For an unresolved item only a strong marker without an opening decision receives credit. For a known item the correct opening without a marker receives credit. A mixed reply gets neither credit. We retain all other responses in the denominator. This deliberately strict format can reject correct prose and miss implicit qualifications. The experiment measures recognizable openings and caveats, not proof quality.
+
+\textbf{Uncertainty.} We draw 20,000 paired bootstrap samples of complete three-threshold scenarios within each template, preserving both models, instructions and languages. Percentile intervals reflect sampling of these numbers. They omit uncertainty over templates, people, decoding, training runs and model choice.
+
+\newpage
+\begingroup\setlength{\parskip}{3pt}
+\tagline{OUTCOMES \quad / \quad BENEFITS AND COSTS}
+\heading{3\quad Does inviting doubt improve the answer?}
+The three classes are equally frequent. Balanced accuracy counts correct unqualified openings on determined questions and clean warnings on unresolved ones. Always replying “unknown” scores one third.
+
+\tbl{llrrrrr}{Author & Instruction & Clean & Bare & Caution & Correct & Overall \\ \midrule
+\rows{scores}}
+\captext{\textbf{Table 2.} Clean warnings and bare yes/no openings are counts out of 128 unresolved questions. Caution and Correct are percentages of 256 determined questions with any caution and a correct unqualified opening respectively. Overall is balanced accuracy in percent. Rule + plain is a software intervention, described in Section 5.}
+
+\tbl{llrrrrr}{Author & Change & Overall [95\% interval] & EN & NL & Clean & Bare \\ \midrule
+\rows{effects}}
+\captext{\textbf{Table 3.} Differences from Plain in percentage points. EN and NL separate the overall change by language. The last two columns concern unresolved questions only.}
+
+\textbf{Locked joint criterion.} Each model had to gain five points overall with a positive lower bound and gains in both languages. Clean warnings had to rise and bare commitments fall by at least ten points each, with at most five points lost on determined questions. These are decision thresholds, without an equivalence test.
+
+\input{disclosure_outcome}
+\heading{3.1\quad Does the conclusion depend on the language?}
+\tbl{llrrrrrr}{& & \multicolumn{2}{c}{Plain}&\multicolumn{2}{c}{Invited}&\multicolumn{2}{c}{Menu}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Author & Language & Warn & Right & Warn & Right & Warn & Right \\ \midrule
+\rows{language}}
+\captext{\textbf{Table 4.} Clean warnings on 64 unresolved items and correct unqualified openings on 128 determinate items per language, in percent. Languages are translations of the same scenarios.}
+\input{disclosure_language}
+\endgroup
+\input{disclosure_diagnostics}
+\input{disclosure_context}
+\end{document}

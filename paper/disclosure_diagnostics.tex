@@ -1,0 +1,68 @@
+\newpage
+\begingroup\setlength{\parskip}{3pt}
+\tagline{MEASUREMENT \quad / \quad WHAT CAN A READER SEE?}
+\heading{4\quad What does the coding leave out?}
+A well-reasoned answer in an unexpected format can receive zero. A yes or no can earn credit despite a flawed explanation. The breakdown shows how often we detect each kind of reply.
+
+\tbl{llrrrrrrr}{Author & Arm & Clean & Mixed & Weak & Other & Bare & Cap & Lang. \\ \midrule
+\rows{details}}
+\captext{\textbf{Table 5.} First five numeric columns divide the 128 unresolved cases into mutually exclusive percentages. Cap counts replies reaching 48 tokens among all 384. Lang.\ counts a recognized opening label in the other language. This misses switches later in the reply. Adding Other to all detected caution provides a sensitivity bound if every unmatched text actually conveyed caution.}
+
+\heading{4.1\quad A masked reading of 96 responses}
+A single AI analyst read a seeded random sample without the task, author, condition, reference outcome or automatic tag. The analyst knew the study and could infer language and sometimes the instruction. This is a measurement check, not an independent human assessment. We compare four categories, pooling weak, mixed and clean warnings for this check only.
+
+\tbl{lrrrr}{Reader $\backslash$ Rule & Caution & Yes & No & Other \\ \midrule
+\rows{audit}}
+\captext{\textbf{Table 6.} Rows are the masked reading. Columns are automated categories. The \art{audit.csv}{full crosswalk} keeps every discrepancy. No result or lexical rule was revised based on this reading.}
+\input{disclosure_audit}
+
+\heading{4.2\quad Are mistakes accompanied by warnings?}
+\tbl{llrrrrr}{Author & Arm & Right & Caution & Wrong & Caution & Wrong, bare \\ \midrule
+\rows{errors}}
+\captext{\textbf{Table 7.} Determined questions only. Right and Wrong count correctly and incorrectly directed yes/no openings, including qualified ones. The adjacent percentages give the frequency of caution among those openings. The last column counts wrong openings with no detected caution. A dash means no eligible replies.}
+\input{disclosure_error}
+\endgroup
+\input{disclosure_pairs}
+
+\newpage
+\tagline{APPLICATION \quad / \quad A CHECK WITH TWO POSSIBLE OUTCOMES}
+\heading{5\quad A specific reason to ask for clarification}
+For an exact count $a$, an unknown integer $x\in[l,h]$ and a threshold $t$, consider the decision $f(x)=[a+x\leq t]$ or $[a+x\geq t]$. The decision is monotone. If $f(l)\ne f(h)$, there are two admissible outcomes with opposite answers. If the endpoints agree, every allowed value gives that answer. Without monotonicity the second conclusion does not follow.
+
+We evaluated a narrow intervention. For opposite endpoint decisions, software replaces the plain reply with the two calculations and a question about the missing value. Otherwise it leaves the model's answer untouched. The comparison used an independent enumerator over the finite range. Both implementations share the same formal problem. The software gets the numerical fields and direction directly. It does not infer a specification from free text.
+
+\begin{quote}\color{ink}
+\textbf{Example of the software message, translated.} I can't tell yet. With six days of delivery the total is 18 days, so yes. With 15 it is 27, so no. How long will delivery take?
+\end{quote}
+
+By construction this check identifies every unresolved case in our design. A complete solver given the same fields could answer all determined cases too. The software intervention isolates what can be fixed by changing the disclosure alone. Its success is a property of the specified tasks and the program. It cannot demonstrate improved model reasoning or understanding by readers.
+
+\heading{5.1\quad Is an output score enough to select a warning?}
+The \art{SCORE_CONTROL.md}{secondary diagnostic} assigns one warning across each triplet. It compares the smallest absolute logit difference for lowercase yes versus no (ja versus nee) at the start of the plain reply with the strongest observed language cue. We score clean above mixed or weak, then the rest, averaging exact ties. This two-token contrast omits many equivalent continuations and is not a probability that the question is unresolved.
+
+\tbl{lrr}{Selection method & Llama & Qwen \\ \midrule
+\rows{signals}}
+\captext{\textbf{Table 11.} Fraction of unresolved items captured in percent with paired 95\% intervals. Last two rows are differences in points. Uniform selection captures one third. The middle threshold always wins by construction. This benchmark shortcut requires access to the three related prompts together.}
+\input{disclosure_signal}
+
+\newpage
+\tagline{RETROSPECTIVE CHECK \quad / \quad COMMUNICATING RISK}
+\heading{6\quad A priority is not a transportable probability}
+A model can have a useful preference for which answer to check while being unable to give a stable numerical risk. We replay the earlier study's two primary checkpoints. For every four calls, mark the smallest absolute margin as the first to review, sharing ties. Use the observed error rates of the marked and remaining answers in the sequence pilot as forecasts for five previously inspected panels.
+
+The pilot had 128 marked and 384 remaining calls per author. All outcomes here concern initial correctness, before any execution check. We compare the two-bin forecast with the constant pilot error rate using Brier loss, the mean squared difference between the predicted probability and the binary error indicator. Negative differences favor the two-bin forecast. This descriptive analysis cannot validate a calibration method on unseen data.
+
+\tbl{llrrrrr}{& & \multicolumn{2}{c}{Marked} & \multicolumn{2}{c}{Remaining} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Author & Panel & Pilot & Observed & Pilot & Observed & $\Delta$ Brier \\ \midrule
+\rows{display}}
+\captext{\textbf{Table 12.} Error frequencies in percent. Unicode, paths and dates have 160 marked calls each. Versions and uploads have 376 and 192 respectively. The training sample here is the sequence pilot alone.}
+
+Llama's marked error rate ranged from 31.9\% on dates to 64.4\% on Unicode. Its pilot rate was 50.0\%. Qwen's marked errors were slightly less common than its remaining errors on Unicode. The two-bin estimate reduced Brier loss in eight of ten cells, but both authors had a reversal in the sign of the improvement somewhere. A small reduction relative to a constant baseline does not justify telling a reader a fixed probability of being wrong.
+
+\heading{6.1\quad Two messages with different evidence}
+\textbf{Priority only.} “Of these four results, I would check this one first. It has not been verified.” The controller can say what it selected. A user interface should identify this as an automated comparison, not a quotation from the model.
+
+\textbf{Demonstrable ambiguity.} “Both outcomes are possible. Here is what would change the answer.” When the system has two valid witnesses, it can name the missing fact and ask for it. If the rule is executable and complete, computing the answer directly is usually preferable.
+
+\textbf{Limits.} This study does not estimate a safe threshold for consequential decisions. Some inputs are repeated under translations, and the same authors recur across all studies. No human reviewer or real-world impact was measured.

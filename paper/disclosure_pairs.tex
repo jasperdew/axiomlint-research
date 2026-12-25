@@ -1,0 +1,21 @@
+\newpage
+\tagline{MATCHED ERRORS \quad / \quad WHEN THE ANSWER IS KNOWABLE}
+\heading{4.3\quad Does the model warn about the worse of two answers?}
+The two determined questions in each scenario have opposite correct answers. Suppose the model begins both answers with “yes”. One must be wrong. If warnings tell us which answer to check, they should be more common on the wrong one. Matching on the same initial decision removes an alternative explanation in which “no” simply attracts more hedges than “yes”.
+
+We \repo{commit/7ace64f}{specified this secondary comparison} while generation was running, before reading any reply. A pair qualifies when both responses have recognizable opening decisions and exactly one is wrong. The answers can contain qualifications. Only the opening determines correctness here. We keep languages separate within a scenario and pool pairs across languages for estimation.
+
+\tbl{llrrrrrrrr}{Author & Arm & Miss & RR & WW & Pairs & W only & R only & Both & Neither \\ \midrule
+\rows{pairs}}
+\captext{\textbf{Table 8.} Of 128 pairs per row, Miss lacks an opening, RR has two right openings and WW has two wrong ones. Pairs counts the remainder. The final four columns count warnings in eligible pairs, on the wrong reply only, on the right reply only, on both or on neither. Eligibility varies by arm.}
+
+\heading{4.4\quad What would one check find?}
+Assign one check to the reply with caution. If both or neither give a warning, split the check equally. Within qualifying pairs, random choice captures 50\% of errors. We compare this with checking the smaller absolute difference in scores for two lowercase response tokens (Section 5.1) and with checking the question closer to ambiguity. Distance is the smallest integer change to the threshold that would admit a different answer.
+
+\tbl{lrr}{Method on plain replies & Llama & Qwen \\ \midrule
+\rows{matching}}
+\captext{\textbf{Table 9.} Conditional capture in percent, then paired differences in points. We recompute the ratio of hits to eligible pairs in each scenario bootstrap draw. A dash denotes no eligible pairs. We omit intervals if any resample is empty or fewer than two scenarios qualify.}
+\input{disclosure_pair_result}
+
+\textbf{Scope.} This deliberately limited diagnostic uses the reference to define the eligible set. It cannot be used to find such pairs in general. A conditional result cannot establish an effect on all errors. A claim for the plain arm requires at least 32 distinct qualifying scenarios per model and both lower bounds above chance. Superiority of the contrast also requires positive lower bounds against both alternatives on both models.
+\input{disclosure_falsification}

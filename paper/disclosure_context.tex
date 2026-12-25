@@ -1,0 +1,18 @@
+\newpage
+\tagline{CONTEXT \quad / \quad SCOPE AND DECISION}
+\heading{7\quad What is already known?}
+\textbf{Verbal uncertainty.} \href{https://aclanthology.org/2024.emnlp-main.443/}{Yona, Aharoni and Geva (2024)} compare assertion strength with uncertainty in generated answers. \href{https://aclanthology.org/2025.emnlp-main.1505/}{Liu et al. (2025)} examine the same alignment and introduce MetaFaith. \href{https://aclanthology.org/2024.acl-long.198/}{Zhou et al. (2024)} study reluctance to express uncertainty and downstream reliance. Their findings motivate our question. We do not measure trust or claim that a model intends to mislead.
+
+\textbf{Confidence and action.} \href{https://aclanthology.org/2023.emnlp-main.330/}{Tian et al. (2023)} study calibrated confidence elicitation. \source{2605.27752}{Kim and Kang (2026)} show that the scoring context matters. \href{https://aclanthology.org/2026.emnlp-main.759/}{Wang et al. (2026)} investigate how verbal confidence relates to abstention. Our outcome concerns the visible response, and we measure a restricted score separately. We do not ask for a confidence percentage.
+
+\textbf{Missing facts.} \source{2506.09038}{AbstentionBench (2025)} covers many different kinds of unanswerable questions. \href{https://aclanthology.org/2025.acl-short.84/}{Ouyang (2025)} tests unanswerable mathematics by removing conditions. \source{2610.08413}{Kamiński et al. (2026)} investigate transfer across sources of underspecification. Our contribution is narrower. We keep the uncertain fact visible in all three questions. Only a change in the requested threshold makes that uncertainty consequential.
+
+\heading{7.1\quad What survives the checks?}
+\input{disclosure_decision}
+\heading{7.2\quad What the study cannot settle}
+The questions are short, balanced and synthetic. We test two small instruction models, one of them code-specialized. Model size, quantization, chat template and training history differ together. The prompt asks for a conclusion first, so Plain is a short-answer baseline, not a survey of ordinary conversation. Our codebook does not assign correctness to entire explanations. Truncated text can omit a later qualification. Language pairs share numerical context. The same analyst constructed the study and reviewed the masked excerpts.
+
+A separate reader experiment would be needed to distinguish useful warnings from persuasive wording. A suitable outcome is whether a reader obtains the missing fact before acting while still answering resolved cases correctly. A higher frequency of “I don't know” alone cannot establish that result.
+
+\vfill
+\captext{\textbf{Record.} See the \art{LITERATURE.md}{targeted evidence map}, \art{README.md}{reproduction guide} and \art{DECISION.md}{complete decision}. The internal sequence of commits is not an external registration. Codex assisted with design, code, the masked reading and drafting. Independent replication and human authorship review remain open.}
