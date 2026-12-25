@@ -1,0 +1,17 @@
+{
+  "key": "q15",
+  "split": "test",
+  "rows": 1040,
+  "seconds": 112.82,
+  "threads": 9,
+  "tokens": 80051,
+  "choices": [
+    [
+      3007,
+      3557
+    ]
+  ],
+  "ties": 0,
+  "repeat": 0.0,
+  "repeat_flips": 0
+}

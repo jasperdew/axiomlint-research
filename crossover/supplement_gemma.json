@@ -1,0 +1,17 @@
+{
+  "key": "gemma",
+  "split": "supplement",
+  "rows": 20,
+  "seconds": 24.5,
+  "threads": 2,
+  "tokens": 2330,
+  "choices": [
+    [
+      6288,
+      8450
+    ]
+  ],
+  "ties": 0,
+  "repeat": 0.0,
+  "repeat_flips": 0
+}

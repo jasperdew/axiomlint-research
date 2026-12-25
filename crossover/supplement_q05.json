@@ -1,0 +1,17 @@
+{
+  "key": "q05",
+  "split": "supplement",
+  "rows": 20,
+  "seconds": 10.36,
+  "threads": 2,
+  "tokens": 2682,
+  "choices": [
+    [
+      3007,
+      3557
+    ]
+  ],
+  "ties": 0,
+  "repeat": 0.0,
+  "repeat_flips": 0
+}
