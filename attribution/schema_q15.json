@@ -1,0 +1,26 @@
+{
+  "full": {
+    "rows": 392,
+    "unique": 392,
+    "seconds": 57.33,
+    "repeat_max": 0.0,
+    "repeat_flips": 0,
+    "choices": [
+      3007,
+      3557
+    ],
+    "threads": 9
+  },
+  "hidden": {
+    "rows": 392,
+    "unique": 177,
+    "seconds": 16.69,
+    "repeat_max": 0.0,
+    "repeat_flips": 0,
+    "choices": [
+      3007,
+      3557
+    ],
+    "threads": 9
+  }
+}
