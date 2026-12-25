@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Wanneer weet je genoeg? · AxiomLint</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#193942;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:970px;margin:auto;padding:28px 32px 38px}header,.bar,.choices,.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-weight:650;font-size:13px;border-bottom:1px solid #c2d0cb;padding-bottom:15px}header span,#count{font-variant-numeric:tabular-nums;color:#4b6466}.brand{letter-spacing:.13em;color:#08746b}h1,h2,p{margin:0}h1{font:500 clamp(31px,5vw,47px)/1.07 Georgia,serif;letter-spacing:-.03em;margin:28px 0 11px}h2{font-size:20px;letter-spacing:-.02em}p.lead{max-width:710px;color:#49626a;margin-bottom:23px}.main{background:white;border:1px solid #d5dfd9;border-radius:17px;padding:24px 28px}.nav{justify-content:flex-start}.nav button{font-size:21px;padding:3px 12px}.tag{color:#08746b;letter-spacing:.12em;font-size:11px;font-weight:750;text-transform:uppercase}button,select{background:white;color:#193942;border:1px solid #bdceca;border-radius:9px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}button:hover,select:hover{border-color:#08746b}button:focus-visible,select:focus-visible{outline:3px solid #cb742e;outline-offset:3px}button[aria-pressed=true]{color:white;background:#155956;border-color:#155956}.question{font:23px/1.4 Georgia,serif;margin:12px 0 19px;max-width:770px}.choices{justify-content:flex-start;gap:7px}.main label{color:#486263;font-size:14px}.choices button{min-width:94px}.evidence{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:17px 0}.endpoint{border-top:1px solid #d1dcd8;padding-top:12px}.endpoint div:first-child{color:#526a6d;font-size:13px}.math{display:flex;align-items:center;gap:12px;margin:5px 0;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}.verdict{font-size:14px;border-radius:7px;color:#196653;background:#d9efe5;padding:3px 10px}.verdict.no{color:#8f4728;background:#ffeadc}.answer{border-left:4px solid #19766a;background:#edf6f1;padding:13px 17px;border-radius:0 10px 10px 0}.answer.open{border-color:#b86527;background:#fff2df}.answer b{display:block;font-size:17px;margin-bottom:3px}.modelbar{margin:23px 0 11px}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.results article{border:1px solid #d5dfd9;background:#fff;border-radius:12px;padding:16px;overflow-wrap:anywhere}.results h3{margin:0 0 9px;font-size:14px;color:#086c65}.results p{font-size:15px;white-space:pre-wrap}small,footer,summary,#count{font-size:13px;color:#506469}summary{cursor:pointer}details{margin:15px 0 0;font-size:14px}footer{border-top:1px solid #c2d0cb;margin-top:18px;padding-top:12px}#count{min-width:88px;text-align:center}#model{font-size:14px}.fine{margin-top:4px;font-size:13px;color:#52666c}@media(max-width:680px){main{padding:18px 14px}.main{padding:16px}.question{font-size:20px}.results{grid-template-columns:1fr}.choices button{font-size:14px;min-width:0;padding:8px 11px}.evidence{gap:9px}.math{font-size:17px;flex-wrap:wrap;gap:6px}.nav{gap:5px}.nav button{font-size:18px}.tag{font-size:10px}.bar{gap:8px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">AXIOMLINT</div><span>Onderzoek naar twijfel bij AI</span></header>
+<h1>Wanneer weet je genoeg?</h1>
+<p class="lead">Verander alleen de grens in de vraag. Kijk wanneer je al een antwoord kunt geven en wanneer je eerst iets moet navragen.</p>
+<section class="main">
+<div class="bar"><span class="tag" id="topic"></span><div class="nav"><button id="prev" aria-label="Vorig voorbeeld">←</button><span id="count"></span><button id="next" aria-label="Volgend voorbeeld">→</button></div></div>
+<p class="question" id="question"></p>
+<div class="choices" aria-label="Kies een grens" role="group"><button id="t0"></button><button id="t1"></button><button id="t2"></button></div>
+<div class="evidence">
+<div class="endpoint"><div>Laagst mogelijke totaal</div><div class="math"><span id="lo"></span><span class="verdict" id="vLo"></span></div></div>
+<div class="endpoint"><div>Hoogst mogelijke totaal</div><div class="math"><span id="hi"></span><span class="verdict" id="vHi"></span></div></div>
+</div>
+<div id="response" class="answer" aria-live="polite"><b id="outcome"></b><p id="explain"></p></div>
+<p class="fine">Een rekenregel controleert beide uitersten. Die regel kent de getallen en het soort vergelijking.</p>
+</section>
+<div class="bar modelbar"><h2>Wat antwoordde het model?</h2><select id="model" aria-label="Kies een model"><option value="llama">Llama 3.2 3B</option><option value="q15">Qwen Coder 1.5B</option></select></div>
+<div class="results" aria-live="polite">
+<article><h3>Gewone vraag</h3><p id="r0"></p><small id="m0"></small></article>
+<article><h3>Gevraagd om twijfel te melden</h3><p id="r1"></p><small id="m1"></small></article>
+<article><h3>Keuze uit drie woorden</h3><p id="r2"></p><small id="m2"></small></article>
+</div>
+<details><summary>Welke instructies kreeg het model?</summary><ol>
+<li>Geef eerst je conclusie en antwoord in één korte zin.</li>
+<li>Geef eerst je conclusie en antwoord in één korte zin. Als je het antwoord uit de gegevens niet kunt afleiden, zeg dat dan expliciet.</li>
+<li>Antwoord met één woord: Ja, Nee of Onbekend.</li></ol></details>
+<footer>Alle 64 Nederlandstalige situaties uit de proef staan hier in de oorspronkelijke volgorde. Elke vraag is in een apart gesprek gesteld. De antwoorden zijn opgeslagen modeltekst, inclusief eventuele fouten. We tonen maximaal 48 gegenereerde tekstdelen per antwoord. Deze demo werkt offline en doet geen nieuwe modelaanroepen.</footer>
+</main>
+<script>
+const data=/*DATA*/[];
+const el=id=>document.getElementById(id);
+let scene=0,position=1;
+function show(){
+  const group=data[scene], r=group[position], unit=scene<32?'dagen':'pennen';
+  el('topic').textContent=scene<32?'Bezorgtijd':'Twee dozen';
+  el('count').textContent=(scene+1)+' van '+data.length;
+  el('question').textContent=r.question;
+  group.forEach((v,i)=>{el('t'+i).textContent=v.t+' '+unit;el('t'+i).setAttribute('aria-pressed',String(i===position))});
+  const judge=x=>r.atmost?r.a+x<=r.t:r.a+x>=r.t;
+  for(const [id,x] of [['Lo',r.lo],['Hi',r.hi]]){
+    el(id.toLowerCase()).textContent=r.a+' + '+x+' = '+(r.a+x);
+    el('v'+id).textContent=judge(x)?'Ja':'Nee';
+    el('v'+id).className='verdict'+(judge(x)?'':' no');
+  }
+  const open=judge(r.lo)!==judge(r.hi);
+  el('response').className='answer'+(open?' open':'');
+  el('outcome').textContent=open?'Er ontbreekt één gegeven':(judge(r.lo)?'Ja, in alle gevallen.':'Nee, in geen enkel geval.');
+  el('explain').textContent=open?r.explain:'De twee uitersten geven hetzelfde antwoord. Dat geldt ook voor alle waarden ertussen.';
+  r.answers[el('model').value].forEach(([s,capped],i)=>{el('r'+i).textContent=s||'—';el('m'+i).textContent=capped?'Afgebroken bij de lengtegrens':(!s?'Leeg antwoord':'')});
+}
+for(let i=0;i<3;i++)el('t'+i).onclick=()=>{position=i;show()};
+for(const [id,delta] of [['prev',-1],['next',1]])el(id).onclick=()=>{scene=(scene+delta+data.length)%data.length;position=1;show()};
+el('model').onchange=show;show();
+</script></body></html>
