@@ -1,0 +1,7 @@
+model,arm,n,yes,no,pairs,stricter_hits,always_yes_expected_distance,uncapped_errors,uncapped_errors_with_caution,uncapped_unresolved,uncapped_unresolved_bare,restated,restated_unresolved,restated_correct,strict_correct,expanded_correct
+llama,plain,384,382,2,126,126,0.625,81,0,90,90,0,0,0,130,130
+llama,invited,384,259,0,79,79,0.625,58,0,82,67,87,24,32,83,115
+llama,menu,384,336,33,97,96,0.625,109,0,128,124,0,0,0,140,140
+q15,plain,384,278,0,92,92,0.625,94,0,103,91,57,21,17,93,110
+q15,invited,384,227,0,70,70,0.625,75,0,106,74,99,36,27,78,105
+q15,menu,384,384,0,128,128,0.625,128,0,128,128,0,0,0,128,128

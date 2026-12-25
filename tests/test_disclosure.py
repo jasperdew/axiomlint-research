@@ -139,3 +139,22 @@ class Disclosure(unittest.TestCase):
         self.assertEqual((one["eligible"], one["warning_lo"]), (1, ""))
         allpairs = summarize([dict(pair, scenario=i // 2) for i in range(128)], w)
         self.assertEqual((allpairs["vs_distance_lo"], allpairs["warning_hi"]), (0.5, 1))
+
+    def test_posthoc_baselines(self):
+        from disclosure.sensitivity import design_hit, harder, stated
+
+        self.assertEqual(design_hit(), 0.625)
+        tasks = list(generate())
+        for i in range(0, len(tasks), 6):
+            pair = [r for r in tasks[i : i + 6 : 2] if truth(r) != "unknown"]
+            self.assertEqual(truth(harder(pair)), "no")
+        r = {"lang": "nl", "t": 17, "domain": "boxes", "atmost": True, "label": "other"}
+        self.assertTrue(
+            stated(dict(r, text="Er zitten in beide dozen samen hoogstens 17 pennen."))
+        )
+        for text in (
+            "Er zitten in beide dozen samen hoogstens 1",
+            "Er zitten in beide dozen samen minstens 17 pennen.",
+            "Het antwoord is dat er in beide dozen samen niet hoogstens 17 pennen zitten.",
+        ):
+            self.assertFalse(stated(dict(r, text=text)))

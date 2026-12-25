@@ -146,6 +146,22 @@ def main():
         ],
     )
     write(
+        "sensitivity",
+        [
+            row(
+                NAMES[r["model"]],
+                LABELS[r["arm"]],
+                r["yes"],
+                r["no"],
+                r["strict_correct"],
+                r["expanded_correct"],
+                r["uncapped_errors"],
+                r["stricter_hits"] + "/" + r["pairs"],
+            )
+            for r in read(P / "sensitivity.csv")
+        ],
+    )
+    write(
         "signals",
         [
             row(

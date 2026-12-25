@@ -26,6 +26,7 @@ python -m disclosure.audit compare
 python -m disclosure.evaluate
 python -m disclosure.pairs
 python -m disclosure.verify
+python -m disclosure.sensitivity
 python -m disclosure.tables
 python -m disclosure.demo
 python -m unittest discover -s tests -p test_disclosure.py
@@ -42,15 +43,17 @@ Use a separate Linux checkout. Install and verify the two pinned checkpoints fol
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-export OMP_NUM_THREADS=18 MKL_NUM_THREADS=18
+export OMP_NUM_THREADS=11 MKL_NUM_THREADS=11
 python -m disclosure.measure llama
 export OMP_NUM_THREADS=9 MKL_NUM_THREADS=9
 python -m disclosure.measure q15
+export OMP_NUM_THREADS=11 MKL_NUM_THREADS=11
 python -m disclosure.scores llama
+export OMP_NUM_THREADS=9 MKL_NUM_THREADS=9
 python -m disclosure.scores q15
 ```
 
-Repeat the offline steps thereafter. Exact texts can vary across hardware and numerical kernels. First-batch stability checks are limited. Llama uses unpacked four-bit weights and a static cache, Qwen native weights cast to bfloat16 and the default cache. We use 48 and 96 rows per generation batch respectively. Each prompt begins in a new context. Generation ends at a stop ID or the fixed 48-token cap. For the diagnostic only, prompts are rescored in batches of eight with two lowercase candidates. The [score control](SCORE_CONTROL.md) documents tokenization and its limits. To see the fixed anonymous excerpts use `python -m disclosure.audit show`. Do not replace manual.txt on a reproduction. A new annotator should work on an independent copy without seeing tags or results.
+Repeat the offline steps thereafter. Exact texts can vary across hardware and numerical kernels. First-batch stability checks are limited. Llama uses unpacked four-bit weights and a static cache, Qwen native weights cast to bfloat16 and the default cache. We use 48 and 96 rows per generation batch respectively. The Llama launch requested 18 threads, but PyTorch reported 11. The example uses the reported generation count. Score logs did not retain the thread count. Qwen generation preceded the addition of the cache field to the JSON log and used the default cache. Each prompt begins in a new context. Generation ends at a stop ID or the fixed 48-token cap. For the diagnostic only, prompts are rescored in batches of eight with two lowercase candidates. The [score control](SCORE_CONTROL.md) documents tokenization and its limits. To see the fixed anonymous excerpts use `python -m disclosure.audit show`. Do not replace manual.txt on a reproduction. A new annotator should work on an independent copy without seeing tags or results.
 
 ## Data map
 
@@ -60,3 +63,7 @@ Repeat the offline steps thereafter. Exact texts can vary across hardware and nu
 - [Contrasts](contrasts.csv) compare each intervention with plain answers. The change in correct classification weights all three outcomes equally. Every reported interval is paired across complete scenarios, stratified by template. [Signals](signals.csv) contains one-flag-per-triplet capture rates. The numeric middle wins by construction. [Decision](decision.json) applies the joint criteria. [Masked reading](audit.csv) checks a masked reading of text against a coarse collapse of the lexical labels, with the limitations in [AUDIT.md](AUDIT.md).
 - [Matched mistakes](pairs.csv) reports coverage, ties and allocation among opposite resolved questions answered with identical openings. [Individual pair records](pair_items.csv) retain the exclusion reason for every other pair. These rates are conditional on behavior. See the [paired protocol](PAIRS.md) for missing interval rules.
 - [Display](display.csv) is a retrospective calibration check from the older experiments. Scores and rates in data files are proportions. Differences are percentage points after multiplication by 100. This study did not measure how users understand or act on warnings.
+
+## Checks added after seeing results
+
+[High affirmative frequency](sensitivity.csv) motivated two comparisons. We test which matched question is stricter, given the direction of comparison. This can only work for these paired thresholds, and is not an independent validation of a policy. The sampling ranges make distance predictive even for an always-yes model. We also credit common complete restatements of the exact queried inequality as affirmative responses when the original rule marked them as Other. This dictionary was derived from the observed text. It is an incomplete format sensitivity check. Its results cannot change the primary decision. See [code](sensitivity.py) and [decision](DECISION.md). The uncapped counts exclude replies reaching 48 tokens for illustration only. They are subject to length selection. Two raw Llama completions contain a space before an embedded newline. The original spaces are preserved throughout the archive.
