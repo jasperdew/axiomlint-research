@@ -1,0 +1,26 @@
+{
+  "first": {
+    "rows": 768,
+    "unique": 768,
+    "seconds": 64.22,
+    "repeat_max": 0.0,
+    "repeat_flips": 0,
+    "choices": [
+      6288,
+      8450
+    ],
+    "threads": 9
+  },
+  "last": {
+    "rows": 768,
+    "unique": 768,
+    "seconds": 62.85,
+    "repeat_max": 0.0,
+    "repeat_flips": 0,
+    "choices": [
+      6288,
+      8450
+    ],
+    "threads": 9
+  }
+}
