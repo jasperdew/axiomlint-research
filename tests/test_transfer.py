@@ -81,3 +81,37 @@ class Transfer(unittest.TestCase):
         costs[0]["tokens"] -= 1
         rows[1]["lo"] = 0
         self.assertTrue(decide(2, rows, costs)["stop"])
+
+    def test_fixed_sign_uniformization(self):
+        import numpy as np
+
+        from delegation.transfer.challenge import control
+
+        # A singleton, tied minimum across signs, and uniform sign respectively.
+        signs = np.array([[0, 1, 1, 1], [0, 0, 1, 1], [0, 0, 0, 0]], bool)
+        picks = np.array([[1, 0, 0, 0], [0.5, 0, 0.5, 0], [0, 1, 0, 0]])
+        rates = {(0, n, b): b for n in range(5) for b in (0, 1)}
+        same, rare, learned, unique = control(signs, picks, rates)
+        np.testing.assert_allclose(same, [[1, 0, 0, 0], [0.25] * 4, [0.25] * 4])
+        np.testing.assert_allclose(rare, same)
+        np.testing.assert_allclose(
+            learned, [[0, 1 / 3, 1 / 3, 1 / 3], [0, 0, 0.5, 0.5], [0.25] * 4]
+        )
+        np.testing.assert_allclose(unique, [1, 0, 0])
+
+    def test_same_sign_holds_boolean_mass(self):
+        from itertools import product
+
+        import numpy as np
+
+        from delegation.transfer.challenge import control
+
+        signs = np.array(list(product([True, False], repeat=4)))
+        rates = {(0, n, b): 0 for n in range(5) for b in (0, 1)}
+        for w in ([1, 0, 0, 0], [0, 0.5, 0.5, 0], [0.25] * 4):
+            pick = np.broadcast_to(w, signs.shape)
+            same, _, _, _ = control(signs, pick, rates)
+            np.testing.assert_allclose((same * signs).sum(1), (pick * signs).sum(1))
+            for s, p in zip(signs, same):
+                for b in (True, False):
+                    self.assertLessEqual(len(set(p[s == b])), 1)
