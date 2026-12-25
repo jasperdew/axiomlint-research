@@ -1,0 +1,15 @@
+{
+  "model": "llama",
+  "threads": 11,
+  "batch": 48,
+  "cache": "static",
+  "first_batch_repeat_differences": 0,
+  "stop_ids": [
+    128009,
+    128001
+  ],
+  "seconds": 1176.27,
+  "prompts": 1152,
+  "input_tokens": 79872,
+  "output_tokens": 24643
+}
