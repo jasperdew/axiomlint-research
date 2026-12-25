@@ -48,6 +48,7 @@ class CPU:
         cfg["tie_word_embeddings"] = "lm_head.weight" not in src
         config, model = {
             "llama": (LlamaConfig, LlamaForCausalLM),
+            "little": (LlamaConfig, LlamaForCausalLM),
             "gemma": (Gemma3TextConfig, Gemma3ForCausalLM),
         }[key]
         with torch.device("meta"):
