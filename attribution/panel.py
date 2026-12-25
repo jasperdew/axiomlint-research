@@ -120,6 +120,21 @@ def supported(v):
     return not isinstance(v, list) or all(map(supported, v))
 
 
+def compatible(spec):
+    valid = True
+    for part in spec.split(",") if spec else []:
+        number = int(part.lstrip("<="))
+        if part.startswith("<="):
+            valid = 2020 <= number
+        elif part.startswith("="):
+            valid = 2020 == number
+        else:
+            valid = 2020 >= number
+        if number >= 2020:
+            break
+    return valid
+
+
 def external():
     from jsonschema import Draft202012Validator
 
@@ -140,11 +155,13 @@ def external():
             parts = member.name.split("/")
             if (
                 len(parts) != 4
-                or parts[1:3] != ["tests", "draft2020-12"]
+                or parts[1:3] != ["validation", "tests"]
                 or not parts[-1].endswith(".json")
             ):
                 continue
-            for i, g in enumerate(json.load(ar.extractfile(member))):
+            for i, g in enumerate(json.load(ar.extractfile(member))["tests"]):
+                if not compatible(g.get("compatibility")):
+                    continue
                 schema = compact(g["schema"])
                 stats["groups"] += 1
                 if len(schema) > 320 or not supported(g["schema"]):
@@ -154,6 +171,7 @@ def external():
                     compact(t["data"]): t["valid"]
                     for t in g["tests"]
                     if len(compact(t["data"])) <= 128
+                    and compatible(t.get("compatibility"))
                 }
                 if len(tests) < 4:
                     stats["small"] += 1
@@ -202,7 +220,9 @@ def main():
         )
     assert len({r["uid"] for r in rows}) == len(rows)
     write(P / "frame.csv", rows)
-    write(CACHE / "att_inputs.csv", inputs)
+    assert len(inputs) > 1536
+    write(CACHE / "att_inputs.csv", inputs[:1536])
+    write(CACHE / "schema_inputs.csv", inputs[1536:])
     write(P / "index.csv", [{k: v for k, v in x.items() if k != "gold"} for x in rows])
     print(len(rows))
 

@@ -1,17 +1,26 @@
 """No outcome labels are read here. Cache identical hidden prompts."""
 
-import csv, json, sys, time
+import csv
+import json
+import sys
+import time
+
 import torch
+
+from attribution.panel import CACHE, MODELS, P, write
 from crossover.score import CPU, Qwen, batch, template
-from attribution.panel import CACHE, P, write, MODELS
 
 
 @torch.inference_mode()
-def run(model):
+def run(model, panel="program"):
+    assert panel in ("program", "schema")
+    name = ("schema_" if panel == "schema" else "") + model
     assert model in MODELS
     torch.manual_seed(108)
     engine = (Qwen if model.startswith("q") else CPU)(model)
-    with (CACHE / "att_inputs.csv").open() as f:
+    with (
+        CACHE / ("att_inputs.csv" if panel == "program" else "schema_inputs.csv")
+    ).open() as f:
         data = list(csv.DictReader(f))
     out = [{"uid": r["uid"]} for r in data]
     stats = {}
@@ -50,9 +59,9 @@ def run(model):
             choices=tokens,
             threads=torch.get_num_threads(),
         )
-    write(P / f"{model}.csv", out)
-    (P / f"{model}.json").write_text(json.dumps(stats, indent=2) + "\n")
+    write(P / f"{name}.csv", out)
+    (P / f"{name}.json").write_text(json.dumps(stats, indent=2) + "\n")
 
 
 if __name__ == "__main__":
-    run(sys.argv[1])
+    run(*sys.argv[1:])
