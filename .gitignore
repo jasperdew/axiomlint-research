@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+.env*
+research/source/
+research/mlsft.csv
+research/null*.npz
+model/
+smol/
+*.zip
+*.jsonl*
