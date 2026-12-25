@@ -1,0 +1,816 @@
+[
+  {
+    "name": "algorithms",
+    "version": "9059f70e80e3be3c987b9e7c20d63f5053b0d440",
+    "url": "https://codeload.github.com/TheAlgorithms/Python/tar.gz/9059f70e80e3be3c987b9e7c20d63f5053b0d440",
+    "sha256": "d79f0a0f0904bd632a3bf5cb31514804de108cf1af77ab5bdd1540a1a2b6f698"
+  },
+  {
+    "name": "exercism",
+    "version": "b16732a05e6796c6873c302e6df2a56d5fab140c",
+    "url": "https://codeload.github.com/exercism/problem-specifications/tar.gz/b16732a05e6796c6873c302e6df2a56d5fab140c",
+    "sha256": "c76b501d536c4181bf3ae77ff8c00644bcf86c1e9951a48bcc8bbf38b93ba6c6"
+  },
+  {
+    "name": "cytoolz",
+    "version": "1.2.0",
+    "url": "https://files.pythonhosted.org/packages/43/ce/d8bd9b5f85b11c7231f7cec791e1248949c8073e9cded5076759d973d35b/cytoolz-1.2.0.tar.gz",
+    "sha256": "fdd8ded8a93e1be009577fccddaacf78aa21cbe7dc6ec53c229def0198a1ffa5"
+  },
+  {
+    "name": "moremath",
+    "version": "1.2.2",
+    "url": "https://files.pythonhosted.org/packages/be/06/1adbd468c37dead086f8c1d52a0152839cf86b0f2c31656fffd76dc6715a/moremath-1.2.2.tar.gz",
+    "sha256": "64d657853a067a2efd84364b1ff966870153d3f560b9d5de80c01a05ed6ae68f"
+  },
+  {
+    "name": "lenses",
+    "excluded": "no eligible archive"
+  },
+  {
+    "name": "fastnumbers",
+    "version": "5.2.0",
+    "url": "https://files.pythonhosted.org/packages/13/c9/0ff60488a6c436c0ea91fbc79793a06226b57444d03f8d9049657a26e133/fastnumbers-5.2.0.tar.gz",
+    "sha256": "07266a2fca9e08eeb5a6c70be4c8db3637db9b930ea5198facbbb9b0b31d4d03"
+  },
+  {
+    "name": "textdistance",
+    "version": "4.6.3",
+    "url": "https://files.pythonhosted.org/packages/01/68/97ac72dd781301d6a52140066c68400c96f1a91f69737959e414844749b0/textdistance-4.6.3.tar.gz",
+    "sha256": "d6dabc50b4ea832cdcf0e1e6021bd0c7fcd9ade155888d79bb6a3c31fce2dc6f"
+  },
+  {
+    "name": "text-unidecode",
+    "version": "1.3",
+    "url": "https://files.pythonhosted.org/packages/ab/e2/e9a00f0ccb71718418230718b3d900e71a5d16e701a3dae079a21e9cd8f8/text-unidecode-1.3.tar.gz",
+    "sha256": "bad6603bb14d279193107714b288be206cac565dfa49aa5b105294dd5c4aab93"
+  },
+  {
+    "name": "case-converter",
+    "version": "1.2.0",
+    "url": "https://files.pythonhosted.org/packages/83/09/f5b4cf1f5da361e7c6f5f5f5d8bbf313a57d01574194f84abed68447fbb6/case_converter-1.2.0.tar.gz",
+    "sha256": "4e0281ae60d4335e57300bafd61cfb3fa65734587fe9efd32f6cec1a506685c5"
+  },
+  {
+    "name": "stringcase",
+    "version": "1.2.0",
+    "url": "https://files.pythonhosted.org/packages/f3/1f/1241aa3d66e8dc1612427b17885f5fcd9c9ee3079fc0d28e9a3aeeb36fa3/stringcase-1.2.0.tar.gz",
+    "sha256": "48a06980661908efe8d9d34eab2b6c13aefa2163b3ced26972902e3bdfd87008"
+  },
+  {
+    "name": "humps",
+    "version": "0.2.2",
+    "url": "https://files.pythonhosted.org/packages/fd/e0/d7a257bfa65809cc80bf956825e57094cba2f5b70c92ef761790dd4dcffa/humps-0.2.2.tar.gz",
+    "sha256": "777f7a17f6b20aa9cc078d63b56ebd66532c6b2c88b370f1d596d5205410f67c"
+  },
+  {
+    "name": "pyhumps",
+    "version": "3.8.0",
+    "url": "https://files.pythonhosted.org/packages/c4/83/fa6f8fb7accb21f39e8f2b6a18f76f6d90626bdb0a5e5448e5cc9b8ab014/pyhumps-3.8.0.tar.gz",
+    "sha256": "498026258f7ee1a8e447c2e28526c0bea9407f9a59c03260aee4bd6c04d681a3"
+  },
+  {
+    "name": "pluralizer",
+    "version": "2.0.0",
+    "url": "https://files.pythonhosted.org/packages/77/b3/bf7fe8341d5eb6b86f9b99d0419efe431b83be105db4d70646138fbadd30/pluralizer-2.0.0.tar.gz",
+    "sha256": "3d48412c17397f52fb5b5485cbb5427b687d6e21daca0e65d9dfc16a989ec0c9"
+  },
+  {
+    "name": "english-words",
+    "version": "2.0.2",
+    "url": "https://files.pythonhosted.org/packages/8e/95/12d90f2a3af18305b13d7c09401b59bd235db4cfb63d76ddf594748c2de8/english-words-2.0.2.tar.gz",
+    "sha256": "e51d05607fe92ebf65047a2359e977c78a46aa16d1d92a3cba0bac3e34957d8e"
+  },
+  {
+    "name": "simplemma",
+    "version": "2.0.0",
+    "url": "https://files.pythonhosted.org/packages/09/bf/c5f923da5eb468c6d4a86c6b3250ef92470a0d31bb51cd7d2fbbea22b7c0/simplemma-2.0.0.tar.gz",
+    "sha256": "03f9ba792aa51ebbe18a78fc3138c0c0087d81b284eefa534f6f2015233dcb8d"
+  },
+  {
+    "name": "wordfreq",
+    "excluded": "no eligible archive"
+  },
+  {
+    "name": "numexpr",
+    "version": "2.14.2",
+    "url": "https://files.pythonhosted.org/packages/79/c4/27ea7849eb4a7e3b51db446b0414254326dba8c6bdee09b9f2abf963e55d/numexpr-2.14.2.tar.gz",
+    "sha256": "e7144e83ea9e581f2273e0304f15836736c4e470e2bd2e378ce617662a1ca278"
+  },
+  {
+    "name": "python-Levenshtein",
+    "version": "0.28.0",
+    "url": "https://files.pythonhosted.org/packages/22/cc/e856b5a53a680e38b412e1dd46a98f3c65f26360a023cf04929e14da623a/python_levenshtein-0.28.0.tar.gz",
+    "sha256": "bc82fb336ddc11e6992eb72a9deb38f5ce26fcedf960f1aca293548b1fe28813"
+  },
+  {
+    "name": "distance",
+    "version": "0.1.3",
+    "url": "https://files.pythonhosted.org/packages/5c/1a/883e47df323437aefa0d0a92ccfb38895d9416bd0b56262c2e46a47767b8/Distance-0.1.3.tar.gz",
+    "sha256": "60807584f5b6003f5c521aa73f39f51f631de3be5cccc5a1d67166fcbf0d4551"
+  },
+  {
+    "name": "iteration",
+    "excluded": "no eligible archive"
+  },
+  {
+    "name": "iteround",
+    "excluded": "no eligible archive"
+  },
+  {
+    "name": "iterable-io",
+    "version": "1.0.4",
+    "url": "https://files.pythonhosted.org/packages/0f/c5/c3578d4ebc1f0e80c1a321b9f81a74c4486a6ad48e2a3dd1d228e3ba6199/iterable_io-1.0.4.tar.gz",
+    "sha256": "63b5b394aedbc61b4409a0d213130a4d153c602d1eac9dcff860a43ae0340405"
+  },
+  {
+    "name": "python-fn",
+    "excluded": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "fn",
+    "version": "0.4.3",
+    "url": "https://files.pythonhosted.org/packages/a2/32/9d184dc2e8225af558e155a3865d610df8533d5d48a2ed5943bf8a30a137/fn-0.4.3.tar.gz",
+    "sha256": "f8cd80cdabf15367a2f07e7a9951fdc013d7200412743d85b88f2c896c95bada"
+  },
+  {
+    "name": "logical-unification",
+    "version": "0.4.7",
+    "url": "https://files.pythonhosted.org/packages/b0/5d/37673e494a4eed550785ad1268df0202e69aa081bcbf7c0aafd0a853b0fc/logical_unification-0.4.7.tar.gz",
+    "sha256": "3d73b263a870827b3f52d89c94f3336afd7fcaecf1e0c67fa18e73025399775c"
+  },
+  {
+    "name": "kanren",
+    "version": "0.3.0",
+    "url": "https://files.pythonhosted.org/packages/8c/f0/0beacd82a099cf5d126c6af498add382da3a6fcd6d7e9ec894cb8c668df8/kanren-0.3.0.tar.gz",
+    "sha256": "4c3b8b2c599dc5946b2ba63cf960aa74bb12421b80cbb68397ab5d00394539f0"
+  },
+  {
+    "name": "unification",
+    "version": "0.3.1",
+    "url": "https://files.pythonhosted.org/packages/a2/e2/66aa8756f2a5c3f9f8c857c9f7b9ec036ea4e53eca52ffb2a372c1ec3d56/unification-0.3.1.tar.gz",
+    "sha256": "e59bb12cf3252c57436e9b65cb4eeb516fd6e07427ffad073d2d304a6da73c87"
+  },
+  {
+    "name": "multipledispatch",
+    "version": "1.0.0",
+    "url": "https://files.pythonhosted.org/packages/fe/3e/a62c3b824c7dec33c4a1578bcc842e6c30300051033a4e5975ed86cc2536/multipledispatch-1.0.0.tar.gz",
+    "sha256": "5c839915465c68206c3e9c473357908216c28383b425361e5d144594bf85a7e0"
+  },
+  {
+    "name": "plum-dispatch",
+    "version": "2.11.0",
+    "url": "https://files.pythonhosted.org/packages/95/4d/d02a0d307f3c10c40e8506de7db91920075d35354b5558874ba11f7a484b/plum_dispatch-2.11.0.tar.gz",
+    "sha256": "51346b6473a64aeb7a0a94566523ec1118e5a379e195c546f63e0b87f11a1431"
+  },
+  {
+    "name": "plum",
+    "version": "2.11.0",
+    "url": "https://files.pythonhosted.org/packages/2c/87/4495041c8aaa9646c98466db79311a4af70139f10bc0ef2e17b5c5c0cab3/plum-2.11.0.tar.gz",
+    "sha256": "a22f66243b830bda4fbf0ff66a8d63bcae19339259bff2fcdb1c57476dded4cd"
+  },
+  {
+    "name": "cattrs",
+    "version": "26.2.1",
+    "url": "https://files.pythonhosted.org/packages/23/75/e72b839c3dc869c990b4842f3dba730bdcdf5215f68fc7955edf849a1792/cattrs-26.2.1.tar.gz",
+    "sha256": "679132bfdc225c5ee40c024fc42519954767c387f950dc6751946c586bccdc6d"
+  },
+  {
+    "name": "dacite",
+    "version": "1.9.3",
+    "url": "https://files.pythonhosted.org/packages/cf/b5/d6ffee20bd4de195d49c9d0587e79bea07e995246e9fc4bd3369f9c491de/dacite-1.9.3.tar.gz",
+    "sha256": "0941c63c6c87eb148cea1560ef65db883a1515bd1440275ad1b9330806ba4be8"
+  },
+  {
+    "name": "dataclasses-json",
+    "version": "0.6.7",
+    "url": "https://files.pythonhosted.org/packages/64/a4/f71d9cf3a5ac257c993b5ca3f93df5f7fb395c725e7f1e6479d2514173c3/dataclasses_json-0.6.7.tar.gz",
+    "sha256": "b6b3e528266ea45b9535223bc53ca645f5208833c29229e847b3f26a1cc55fc0"
+  },
+  {
+    "name": "attrs-strict",
+    "version": "1.0.1",
+    "url": "https://files.pythonhosted.org/packages/5d/ee/b12773e4924b732330cba0c528a6a02740e5990fc5c9718a07d0a060b53d/attrs_strict-1.0.1.tar.gz",
+    "sha256": "e704863620146c5f2a8b601cd4574d148913db26fc0636f941fe4212e425eafe"
+  },
+  {
+    "name": "typeguard",
+    "version": "4.7.0",
+    "url": "https://files.pythonhosted.org/packages/ae/ca/e9b1db4efec88d2d1ee8f0f6ba6319cec0ae1194762b6909c9cd7abcfafa/typeguard-4.7.0.tar.gz",
+    "sha256": "060e0465dd9e0429301f5f9fa6b39d53de271e9415de85461037b4631a7e6f2c"
+  },
+  {
+    "name": "beartype",
+    "version": "0.23.1",
+    "url": "https://files.pythonhosted.org/packages/79/34/c0cfdaee9c796c8381439fed0fcab62810753b8b0adb1ec88fa7f41eaa5d/beartype-0.23.1.tar.gz",
+    "sha256": "8b805f246b32931c74f2b321ea0939fe5bb2ff43c12a3eff19cc4c854b832e1d"
+  },
+  {
+    "name": "typepy",
+    "version": "2.0.0",
+    "url": "https://files.pythonhosted.org/packages/28/c3/0c4382a6c70d0aa119bbf45c56340609c3f206b68756e7ff6b91abf83cd9/typepy-2.0.0.tar.gz",
+    "sha256": "413fec52a54a010e2e20d6e18eef68840ebf13b95b719e17b5e2e81c6e85e4a6"
+  },
+  {
+    "name": "typeable",
+    "version": "0.9.0",
+    "url": "https://files.pythonhosted.org/packages/38/17/be7ce6fd0d5fa22a5b4d9419a10615885f2ab27550e775bdf91eab1ae89a/typeable-0.9.0.tar.gz",
+    "sha256": "756ffebec9b6b09d5df78c7f3b58e9b677e8fc1e551a42c0c2f13494502dead1"
+  },
+  {
+    "name": "stringzilla",
+    "version": "5.3.2",
+    "url": "https://files.pythonhosted.org/packages/80/c8/08b367ab6503974465024db93c26e551dcfd4e9da608fe18460b71566eb0/stringzilla-5.3.2.tar.gz",
+    "sha256": "31dac11362af4014a906ee5ef0b06d98eea13ca712f99ab579cd38808b30fbcc"
+  },
+  {
+    "name": "typechecks",
+    "version": "0.1.3",
+    "url": "https://files.pythonhosted.org/packages/61/4a/441960242354ab881ebdd333c95ec82ba7db0e7eda9a62923e90e4dd44d5/typechecks-0.1.3.tar.gz",
+    "sha256": "b4a71cbfd7d0637fcfd139238c0bb3845e37ffbbda450e351148b5c716b0363a"
+  },
+  {
+    "name": "enforce",
+    "excluded": "no eligible archive"
+  },
+  {
+    "name": "schematics",
+    "version": "2.1.1",
+    "url": "https://files.pythonhosted.org/packages/d8/28/2c25f4c95bce21e37bc6dbe696dceeaa71c7c92665a12134b6c312390736/schematics-2.1.1.tar.gz",
+    "sha256": "34c87f51a25063bb498ae1cc201891b134cfcb329baf9e9f4f3ae869b767560f"
+  },
+  {
+    "name": "schema",
+    "version": "0.7.8",
+    "url": "https://files.pythonhosted.org/packages/fb/2e/8da627b65577a8f130fe9dfa88ce94fcb24b1f8b59e0fc763ee61abef8b8/schema-0.7.8.tar.gz",
+    "sha256": "e86cc08edd6fe6e2522648f4e47e3a31920a76e82cce8937535422e310862ab5"
+  },
+  {
+    "name": "voluptuous",
+    "version": "0.16.0",
+    "url": "https://files.pythonhosted.org/packages/92/f4/0738e6849858deae22218be3bbb8207ba83a96e9d0ec7e8e8cd67b30e5ca/voluptuous-0.16.0.tar.gz",
+    "sha256": "006535e22fed944aec17bef6e8725472476194743c87bd233e912eb463f8ff05"
+  },
+  {
+    "name": "cerberus",
+    "version": "1.3.8",
+    "url": "https://files.pythonhosted.org/packages/7a/cf/845d32e330e49e34f1a22dc44868750e75485d7c08c07d37795bcf0a780e/cerberus-1.3.8.tar.gz",
+    "sha256": "579554887ffd189226774b87570f4a76db75cf0efcbaffcacd5e98b8ee877f61"
+  },
+  {
+    "name": "strictyaml",
+    "version": "1.7.3",
+    "url": "https://files.pythonhosted.org/packages/b3/08/efd28d49162ce89c2ad61a88bd80e11fb77bc9f6c145402589112d38f8af/strictyaml-1.7.3.tar.gz",
+    "sha256": "22f854a5fcab42b5ddba8030a0e4be51ca89af0267961c8d6cfa86395586c407"
+  },
+  {
+    "name": "tomlkit",
+    "version": "0.15.3",
+    "url": "https://files.pythonhosted.org/packages/c9/85/4a7c68111c057a6498f5bc721ef93b388b420bb31d7020759f18a5f0c2ec/tomlkit-0.15.3.tar.gz",
+    "sha256": "b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81"
+  },
+  {
+    "name": "tomli",
+    "version": "2.5.0",
+    "url": "https://files.pythonhosted.org/packages/b0/78/9ad63712633ed3ab5cc1a648d863d7e7da371e9425e209555a0fe711b695/tomli-2.5.0.tar.gz",
+    "sha256": "264507556cd8b8c8e7c6ee037cdf443a463f03f4c958e57195e3d369711b8ff6"
+  },
+  {
+    "name": "simplejson",
+    "version": "4.3.0",
+    "url": "https://files.pythonhosted.org/packages/8c/c1/33e537d655a55e983c247cd794378d8206228621f1420f889f4643315adc/simplejson-4.3.0.tar.gz",
+    "sha256": "ffe34ab51a0d37e6d1c661a5672df00d2d5e18804e38eac07abffb83fa5ec3d7"
+  },
+  {
+    "name": "jsonpointer",
+    "version": "3.13",
+    "url": "https://files.pythonhosted.org/packages/db/9c/b1914e246ab90ff7eee219784af6251debfa22afd154178f914943aa698a/jsonpointer-3.13.tar.gz",
+    "sha256": "55582f38c602adab3fb6866643d5aa60c5744c716f1aec98f943f3d5bccebf20"
+  },
+  {
+    "name": "jsonpatch",
+    "version": "1.49",
+    "url": "https://files.pythonhosted.org/packages/39/ae/1d5af7d1a2ba1a9be989cada1bcf7789f5ddb7689899861c57518964e474/jsonpatch-1.49.tar.gz",
+    "sha256": "6cda5c2a85f8be92056a05122e57aedfe5e7580ff9e0c62624071cd5f45465cb"
+  },
+  {
+    "name": "jsonpath-ng",
+    "version": "1.18.0",
+    "url": "https://files.pythonhosted.org/packages/ad/cc/b4243831f3198f07f20a31342a78a21f8160d740b44886b63c0e8d55395c/jsonpath_ng-1.18.0.tar.gz",
+    "sha256": "ea3d8ccfa32f16061d78faaae4a159078817a11be64ddd46481f4ff36d2b5be4"
+  },
+  {
+    "name": "anytree",
+    "version": "2.13.0",
+    "url": "https://files.pythonhosted.org/packages/bc/a8/eb55fab589c56f9b6be2b3fd6997aa04bb6f3da93b01154ce6fc8e799db2/anytree-2.13.0.tar.gz",
+    "sha256": "c9d3aa6825fdd06af7ebb05b4ef291d2db63e62bb1f9b7d9b71354be9d362714"
+  },
+  {
+    "name": "treelib",
+    "version": "1.8.0",
+    "url": "https://files.pythonhosted.org/packages/7a/31/145bdbee73d7ee4ac4e879c37faa196a32208b288ca4f308c1ad8db3f010/treelib-1.8.0.tar.gz",
+    "sha256": "e1be2c6b66ffbfae85079fc4c76fb4909946d01d915ee29ff6795de53aed5d55"
+  },
+  {
+    "name": "sortedcollections",
+    "version": "2.1.0",
+    "url": "https://files.pythonhosted.org/packages/01/00/6d749cc1f88e7f95f5442a8abb195fa607094deba9e0475affbfb7fa8c04/sortedcollections-2.1.0.tar.gz",
+    "sha256": "d8e9609d6c580a16a1224a3dc8965789e03ebc4c3e5ffd05ada54a2fed5dcacd"
+  },
+  {
+    "name": "collections-extended",
+    "version": "2.0.2",
+    "url": "https://files.pythonhosted.org/packages/62/40/e92bd575a99b7fb1fe9f3198ff4addc7d9f66e3d7e976b4d1b5bca6e049d/collections-extended-2.0.2.tar.gz",
+    "sha256": "d68ebd1e2208444e392aa0016e5c085bd897f89296f5c1860787de5935994114"
+  },
+  {
+    "name": "ordered-set",
+    "version": "4.1.0",
+    "url": "https://files.pythonhosted.org/packages/4c/ca/bfac8bc689799bcca4157e0e0ced07e70ce125193fc2e166d2e685b7e2fe/ordered-set-4.1.0.tar.gz",
+    "sha256": "694a8e44c87657c59292ede72891eb91d34131f6531463aab3009191c77364a8"
+  },
+  {
+    "name": "orderedset",
+    "version": "2.0.3",
+    "url": "https://files.pythonhosted.org/packages/1d/b0/d85c1893d227ed20f2e446e16006aeab7ca698e721f7c607b647894efc63/orderedset-2.0.3.tar.gz",
+    "sha256": "b2f5ccfb5a86e7b3b3ddf18b29779cc18b24653abf9d6da4bebecf33780a6e29"
+  },
+  {
+    "name": "intervaltree",
+    "version": "3.2.1",
+    "url": "https://files.pythonhosted.org/packages/53/c3/b2afa612aa0373f3e6bb190e6de35f293b307d1537f109e3e25dbfcdf212/intervaltree-3.2.1.tar.gz",
+    "sha256": "f3f7e8baeb7dd75b9f7a6d33cf3ec10025984a8e66e3016d537e52130c73cfe2"
+  },
+  {
+    "name": "portion",
+    "version": "2.6.4",
+    "url": "https://files.pythonhosted.org/packages/b6/a3/f4f0439926d9bf16dd09dc3549afcfdfee83714121309fd57d34d3a32d2f/portion-2.6.4.tar.gz",
+    "sha256": "410996f1f09e80c02e5e8105d0753d5d65e787b4fd6b827f6950dcd05ea94908"
+  },
+  {
+    "name": "ranges",
+    "version": "0.3",
+    "url": "https://files.pythonhosted.org/packages/5b/5e/f3ba4a0f0557dd69b6811bc9752f41ae28c252ce743e4e38491f8e5cabe6/ranges-0.3.tar.gz",
+    "sha256": "f7c02e759b6b6a4e9869ed73c9341590fbd9503310d1968292441fb43213eb8a"
+  },
+  {
+    "name": "python-ranges",
+    "version": "1.2.4",
+    "url": "https://files.pythonhosted.org/packages/f9/44/2e2b005ef173a910b4dd62b5e654316a6a4ae053b1d5fc76a5ae85cbdb2f/python_ranges-1.2.4.tar.gz",
+    "sha256": "ab9000d3accb511b864dd35bd8edbc6e1ae48990cbd4e275aa39b2e848f554f3"
+  },
+  {
+    "name": "pytz",
+    "version": "2026.6",
+    "url": "https://files.pythonhosted.org/packages/f5/b0/168030b0bfcc334cf09fa3313afdb888d892c8a0027324683d1de0ec277e/pytz-2026.6.tar.gz",
+    "sha256": "3b0fc2727707663d6e517936f444fd8a8b240f1fc32f4bf7ee03274245945284"
+  },
+  {
+    "name": "tzlocal",
+    "version": "5.4.5",
+    "url": "https://files.pythonhosted.org/packages/d8/89/2bd035df331499589fc92e59375c17c6cea6a500453b2c5f6a6ec9572825/tzlocal-5.4.5.tar.gz",
+    "sha256": "ba976898bad27945178c9ca25c222c19e322b30c10342b9f40b46714f70d2d5f"
+  },
+  {
+    "name": "dateutils",
+    "version": "0.6.12",
+    "url": "https://files.pythonhosted.org/packages/70/2e/a2d1337ac0ebb32b3b4ad921d9621f8b2f6bb20de0da47ec5d3734f08ce2/dateutils-0.6.12.tar.gz",
+    "sha256": "03dd90bcb21541bd4eb4b013637e4f1b5f944881c46cc6e4b67a6059e370e3f1"
+  },
+  {
+    "name": "isodate",
+    "version": "0.7.2",
+    "url": "https://files.pythonhosted.org/packages/54/4d/e940025e2ce31a8ce1202635910747e5a87cc3a6a6bb2d00973375014749/isodate-0.7.2.tar.gz",
+    "sha256": "4cd1aa0f43ca76f4a6c6c0292a85f40b35ec2e43e315b59f06e6d32171a953e6"
+  },
+  {
+    "name": "iso8601",
+    "version": "2.1.0",
+    "url": "https://files.pythonhosted.org/packages/b9/f3/ef59cee614d5e0accf6fd0cbba025b93b272e626ca89fb70a3e9187c5d15/iso8601-2.1.0.tar.gz",
+    "sha256": "6b1d3829ee8921c4301998c909f7829fa9ed3cbdac0d3b16af2d743aed1ba8df"
+  },
+  {
+    "name": "aniso8601",
+    "version": "10.0.1",
+    "url": "https://files.pythonhosted.org/packages/8b/8d/52179c4e3f1978d3d9a285f98c706642522750ef343e9738286130423730/aniso8601-10.0.1.tar.gz",
+    "sha256": "25488f8663dd1528ae1f54f94ac1ea51ae25b4d531539b8bc707fed184d16845"
+  },
+  {
+    "name": "ciso8601",
+    "version": "2.4.1",
+    "url": "https://files.pythonhosted.org/packages/ae/18/1dae4f49f59e71082e853742f97e9a5012e107e68151dd2786ffe911872c/ciso8601-2.4.1.tar.gz",
+    "sha256": "76452eacea17b948645c66ca92b7d282e909dc04e9b158340adced09b3f77ee3"
+  },
+  {
+    "name": "pytimeparse",
+    "version": "1.1.10",
+    "url": "https://files.pythonhosted.org/packages/92/bf/87bd96fd60abf241cae10e6f7fc3882c8a81ebdbe76f49f9c3116b5b38ab/pytimeparse-1.1.10.tar.gz",
+    "sha256": "ecf0ee613a72cb0b1d3d5404bd398a64266576fc36ccf3149178af6f2ec6f736"
+  },
+  {
+    "name": "time-machine",
+    "version": "3.6.0",
+    "url": "https://files.pythonhosted.org/packages/a7/1d/48df18d3b2159ae3f49432622e3d7a23e01404cd6b99ee1361c9a4f37826/time_machine-3.6.0.tar.gz",
+    "sha256": "92dfc900bbd50d239ad311473ada2201acdca3c3e14562692fd2e31489b57e24"
+  },
+  {
+    "name": "business-duration",
+    "version": "0.68",
+    "url": "https://files.pythonhosted.org/packages/ea/24/82a24eac640844c4bb3015e144055b940089ea8ef822283d9274daf569dc/business_duration-0.68.tar.gz",
+    "sha256": "8d5dc0ef97c2e3b80cb30275e0b299b0e29c4a155ee2150b89d155ff75ab3068"
+  },
+  {
+    "name": "workalendar",
+    "version": "17.0.0",
+    "url": "https://files.pythonhosted.org/packages/a7/16/e2d59c5a3b2d01519778dc1820daab70054022d88ff8291df602b2620481/workalendar-17.0.0.tar.gz",
+    "sha256": "b82d6024aed452505b01baf06dbe8d6309a3135ff1d39dee07c31b21ece853b4"
+  },
+  {
+    "name": "holidays",
+    "version": "0.111",
+    "url": "https://files.pythonhosted.org/packages/cf/78/36a8a5913b8db1c61e6de5e804f224aef9913646749bc03dbcc8aba1898c/holidays-0.111.tar.gz",
+    "sha256": "6e1708204b0abe0c919e6c71472f36abbcbb7aa2afbe895c31ecb041c2278b18"
+  },
+  {
+    "name": "calendra",
+    "version": "7.11.1",
+    "url": "https://files.pythonhosted.org/packages/ad/63/27e536aa7ba1572f13b59d78548add3c31bc149c8481201dfbec691dfd0c/calendra-7.11.1.tar.gz",
+    "sha256": "397b552b8d937132c504ced13657aad5a6a64ae311a043ab24f35127dc275584"
+  },
+  {
+    "name": "datefinder",
+    "version": "1.0.0",
+    "url": "https://files.pythonhosted.org/packages/30/31/f1cd018576ae255190e83faadcbc8bf2e1ac2badbe7e0181e5a42e5dfb17/datefinder-1.0.0.tar.gz",
+    "sha256": "badac271404c500791e6a03e325462dd16bdaca3b3016807ae9f555d93c8acc6"
+  },
+  {
+    "name": "fuzzywuzzy",
+    "version": "0.18.0",
+    "url": "https://files.pythonhosted.org/packages/11/4b/0a002eea91be6048a2b5d53c5f1b4dafd57ba2e36eea961d05086d7c28ce/fuzzywuzzy-0.18.0.tar.gz",
+    "sha256": "45016e92264780e58972dca1b3d939ac864b78437422beecebb3095f8efd00e8"
+  },
+  {
+    "name": "thefuzz",
+    "version": "0.22.1",
+    "url": "https://files.pythonhosted.org/packages/81/4b/d3eb25831590d6d7d38c2f2e3561d3ba41d490dc89cd91d9e65e7c812508/thefuzz-0.22.1.tar.gz",
+    "sha256": "7138039a7ecf540da323792d8592ef9902b1d79eb78c147d4f20664de79f3680"
+  },
+  {
+    "name": "ftfy",
+    "version": "6.3.1",
+    "url": "https://files.pythonhosted.org/packages/a5/d3/8650919bc3c7c6e90ee3fa7fd618bf373cbbe55dff043bd67353dbb20cd8/ftfy-6.3.1.tar.gz",
+    "sha256": "9b3c3d90f84fb267fe64d375a07b7f8912d817cf86009ae134aa03e1819506ec"
+  },
+  {
+    "name": "uniseg",
+    "version": "0.10.1",
+    "url": "https://files.pythonhosted.org/packages/fc/5e/fc5b1c370dc523a580cb214ee7753c8631a2d4be8fc51283785415b62d92/uniseg-0.10.1.tar.gz",
+    "sha256": "5224267916fc01132cb2f7bf60882402dde72ab52c6977184827e4d9d6676de6"
+  },
+  {
+    "name": "emoji",
+    "version": "2.16.0",
+    "url": "https://files.pythonhosted.org/packages/34/01/a25a9c13e2f8945d06b219e08e88a5dd8a504ad1a79f872f25d6814f498c/emoji-2.16.0.tar.gz",
+    "sha256": "ff9e9b1c48389ef78ed1787e7693c555e84e6bb9bac16be1fd65e1616dbf80c8"
+  },
+  {
+    "name": "regex",
+    "version": "2026.12.23",
+    "url": "https://files.pythonhosted.org/packages/07/c4/4f9c38260e34c1c27d95a58e3a9df2e8a5718aa97a9d909e9bedcb134219/regex-2026.12.23.tar.gz",
+    "sha256": "eb23d2a9bb8380da2fd1020325c225f4d1131e748e965fce793b84b6b002fbbd"
+  },
+  {
+    "name": "unipath",
+    "version": "1.1",
+    "url": "https://files.pythonhosted.org/packages/8c/56/de14fb87407047321dad378cb403c6a9adfb7ba394a6f0e9d8839b8b0ef3/Unipath-1.1.tar.gz",
+    "sha256": "09839adcc72e8a24d4f76d63656f30b5a1f721fc40c9bcd79d8c67bdd8b47dae"
+  },
+  {
+    "name": "path",
+    "version": "17.1.1",
+    "url": "https://files.pythonhosted.org/packages/dd/52/a7bdd5ef8488977d354b7915d1e75009bebbd04f73eff14e52372d5e9435/path-17.1.1.tar.gz",
+    "sha256": "2dfcbfec8b4d960f3469c52acf133113c2a8bf12ac7b98d629fa91af87248d42"
+  },
+  {
+    "name": "pathlib2",
+    "version": "2.3.7.post1",
+    "url": "https://files.pythonhosted.org/packages/31/51/99caf463dc7c18eb18dad1fffe465a3cf3ee50ac3d1dccbd1781336fe9c7/pathlib2-2.3.7.post1.tar.gz",
+    "sha256": "9fe0edad898b83c0c3e199c842b27ed216645d2e177757b2dd67384d4113c641"
+  },
+  {
+    "name": "wcmatch",
+    "version": "13.0.2",
+    "url": "https://files.pythonhosted.org/packages/73/4d/175fe4afa45e3dbdfdb7fb261f46b8061233e11f0251c09a3d08f14a0cf2/wcmatch-13.0.2.tar.gz",
+    "sha256": "d11f6f1990fdd1e789228af4149ad7967ba9cd8a1c94a2aba9fa7d68afdb12c2"
+  },
+  {
+    "name": "glob2",
+    "version": "0.7",
+    "url": "https://files.pythonhosted.org/packages/d7/a5/bbbc3b74a94fbdbd7915e7ad030f16539bfdc1362f7e9003b594f0537950/glob2-0.7.tar.gz",
+    "sha256": "85c3dbd07c8aa26d63d7aacee34fa86e9a91a3873bc30bf62ec46e531f92ab8c"
+  },
+  {
+    "name": "natural",
+    "version": "0.2.0",
+    "url": "https://files.pythonhosted.org/packages/0d/ef/68cf67e7dded77070f3471cfaa36b4f59416011307f74d25ee16be94b5ee/natural-0.2.0.tar.gz",
+    "sha256": "18c83662d2d33fd7e6eee4e3b0d7366e1ce86225664e3127a2aaf0a3233f7df2"
+  },
+  {
+    "name": "natsort",
+    "version": "8.4.0",
+    "url": "https://files.pythonhosted.org/packages/e2/a9/a0c57aee75f77794adaf35322f8b6404cbd0f89ad45c87197a937764b7d0/natsort-8.4.0.tar.gz",
+    "sha256": "45312c4a0e5507593da193dedd04abb1469253b601ecaf63445ad80f0a1ea581"
+  },
+  {
+    "name": "funcsigs",
+    "version": "1.0.2",
+    "url": "https://files.pythonhosted.org/packages/94/4a/db842e7a0545de1cdb0439bb80e6e42dfe82aaeaadd4072f2263a4fbed23/funcsigs-1.0.2.tar.gz",
+    "sha256": "a7bb0f2cf3a3fd1ab2732cb49eba4252c2af4240442415b4abce3b87022a8f50"
+  },
+  {
+    "name": "decorator",
+    "version": "5.3.2",
+    "url": "https://files.pythonhosted.org/packages/4e/a2/dc08c667e7e51cb035ffab38ae98d7d0f249092591130db4f67dc26b0021/decorator-5.3.2.tar.gz",
+    "sha256": "d9883f1b8259e3bfc42565d0bc6fdc760012008552aa449f75efd2d48319b82b"
+  },
+  {
+    "name": "wrapt",
+    "version": "2.5.2",
+    "url": "https://files.pythonhosted.org/packages/9c/b0/f752d19e1e83ab8bd64aeccfde32ff086aee3ef08520f7340b69a8d0a4d2/wrapt-2.5.2.tar.gz",
+    "sha256": "551cb49e88b3722faad780303833bc4fa70685fb1773270fb98b40d39d9fddbf"
+  },
+  {
+    "name": "cachetools",
+    "version": "8.0.5",
+    "url": "https://files.pythonhosted.org/packages/70/8f/a366660659cbbb76e9667021694495a74d4078074320cd6d757aeaa79fa2/cachetools-8.0.5.tar.gz",
+    "sha256": "cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300"
+  },
+  {
+    "name": "stack-data",
+    "version": "0.6.3",
+    "url": "https://files.pythonhosted.org/packages/28/e3/55dcc2cfbc3ca9c29519eb6884dd1415ecb53b0e934862d3559ddcb7e20b/stack_data-0.6.3.tar.gz",
+    "sha256": "836a778de4fec4dcd1dcd89ed8abff8a221f58308462e1c4aa2a3cf30148f0b9"
+  },
+  {
+    "name": "executing",
+    "version": "2.3.0",
+    "url": "https://files.pythonhosted.org/packages/52/92/8a611141e42930c0f194f7504063ab87dfe970cf1a5af28e7703df448734/executing-2.3.0.tar.gz",
+    "sha256": "15919cb5d667e5cb4e099511971d00d659573fff2dd5c4e6cd8b71636c7858d2"
+  },
+  {
+    "name": "asttokens",
+    "version": "3.0.2",
+    "url": "https://files.pythonhosted.org/packages/25/1e/faf0f247f6f881b98fc4d6d07e14085cb89d13665084e6d6ac1dc2c03d0b/asttokens-3.0.2.tar.gz",
+    "sha256": "3ecdbd8f2cc195f53ccada3a613538bb5f9ef6f6869129f13e03c30a677b8fe2"
+  },
+  {
+    "name": "astor",
+    "version": "0.8.1",
+    "url": "https://files.pythonhosted.org/packages/5a/21/75b771132fee241dfe601d39ade629548a9626d1d39f333fde31bc46febe/astor-0.8.1.tar.gz",
+    "sha256": "6a6effda93f4e1ce9f618779b2dd1d9d84f1e32812c23a29b3fff6fd7f63fa5e"
+  },
+  {
+    "name": "astunparse",
+    "version": "1.6.3",
+    "url": "https://files.pythonhosted.org/packages/f3/af/4182184d3c338792894f34a62672919db7ca008c89abee9b564dd34d8029/astunparse-1.6.3.tar.gz",
+    "sha256": "5ad93a8456f0d084c3456d059fd9a92cce667963232cbf763eac3bc5b7940872"
+  },
+  {
+    "name": "libcst",
+    "version": "1.10.0",
+    "url": "https://files.pythonhosted.org/packages/92/55/db3877a95029ab2e76c92d9f8b392090270e3eaab904b638804e8cb889b7/libcst-1.10.0.tar.gz",
+    "sha256": "3d0a2a2aaee4eb5f70eba9339284a67cc48d1fc7d680a081c2b5075472a58222"
+  },
+  {
+    "name": "parso",
+    "version": "0.8.8",
+    "url": "https://files.pythonhosted.org/packages/ff/1d/073adceefd3968825e8523143076c24a21046414d0079b830ae5474eb7cb/parso-0.8.8.tar.gz",
+    "sha256": "8cc31cc3fce25a75343bfa1bbb4037700fb9f695a6c4c3032b3cc4a53d1b996c"
+  },
+  {
+    "name": "jedi",
+    "version": "0.20.2",
+    "url": "https://files.pythonhosted.org/packages/b2/3b/16f8642adbb40ed0ee706a59083cb34a7d99b4393ff34de87eea406eda43/jedi-0.20.2.tar.gz",
+    "sha256": "51e9459f2384f89b4e5cf3da17f542bfaf83ff33291ff06ef675afdcbf2a8301"
+  },
+  {
+    "name": "pygments",
+    "version": "2.21.1",
+    "url": "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz",
+    "sha256": "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
+  },
+  {
+    "name": "pyparsing",
+    "version": "3.3.4",
+    "url": "https://files.pythonhosted.org/packages/c7/e0/19c8f1e51bdf2c0d288cf7a626aaec489fe1f523510b9a2844bbbc36b74e/pyparsing-3.3.4.tar.gz",
+    "sha256": "dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260"
+  },
+  {
+    "name": "lark",
+    "version": "1.3.1",
+    "url": "https://files.pythonhosted.org/packages/da/34/28fff3ab31ccff1fd4f6c7c7b0ceb2b6968d8ea4950663eadcb5720591a0/lark-1.3.1.tar.gz",
+    "sha256": "b426a7a6d6d53189d318f2b6236ab5d6429eaf09259f1ca33eb716eed10d2905"
+  },
+  {
+    "name": "parsimonious",
+    "version": "0.11.0",
+    "url": "https://files.pythonhosted.org/packages/3c/0b/8a3b9f4a4943b56e67247c65e1b0564ec9bf0718b85f3fd9502d70afaf32/parsimonious-0.11.0.tar.gz",
+    "sha256": "e080377d98957beec053580d38ae54fcdf7c470fb78670ba4bf8b5f9d5cad2a9"
+  },
+  {
+    "name": "mistletoe",
+    "version": "1.6.0",
+    "url": "https://files.pythonhosted.org/packages/17/ea/ee6e364d62197e427f1d260500eac659a8855df207a77f74451658d749f3/mistletoe-1.6.0.tar.gz",
+    "sha256": "92f066c4720a25fa24bf260e6413702bbff3a5b8a93af314cb6cd8589726a8e1"
+  },
+  {
+    "name": "markdown-it-py",
+    "version": "4.4.0",
+    "url": "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz",
+    "sha256": "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
+  },
+  {
+    "name": "markdown2",
+    "version": "2.5.6",
+    "url": "https://files.pythonhosted.org/packages/33/71/d9aa82acea3a2a36681aa1e0b5e50ffa66c2008465613c428a88d67b53d4/markdown2-2.5.6.tar.gz",
+    "sha256": "44242359111d68fd6fc8bf9d04f4dc86f61937dcb70d248cd509228cb36e39bf"
+  },
+  {
+    "name": "html5lib",
+    "version": "1.1",
+    "url": "https://files.pythonhosted.org/packages/ac/b6/b55c3f49042f1df3dcd422b7f224f939892ee94f22abcf503a9b7339eaf2/html5lib-1.1.tar.gz",
+    "sha256": "b2e5b40261e20f354d198eae92afc10d750afb487ed5e50f9c4eaf07c184146f"
+  },
+  {
+    "name": "beautifulsoup4",
+    "version": "4.15.0",
+    "url": "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz",
+    "sha256": "288e3ca7d54b06f2ac191970bc275c1939cb46d450b255bf6718b04aa37ab4f7"
+  },
+  {
+    "name": "soupsieve",
+    "version": "4.1.6",
+    "url": "https://files.pythonhosted.org/packages/57/81/cca525e61310a48ce0e1e52e91e6decd9dbdf3c2c349ff650a97fb401378/soupsieve-4.1.6.tar.gz",
+    "sha256": "7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290"
+  },
+  {
+    "name": "cssselect",
+    "version": "1.6.0",
+    "url": "https://files.pythonhosted.org/packages/c8/8b/dc32df939ab541fca6ee8964d26aa231dbe231cdc2b2713228161441ba9c/cssselect-1.6.0.tar.gz",
+    "sha256": "8c83a7139e97b93aa5ebdc0f46e785f7056a08a8bf201e597a6a2629d7eb11db"
+  },
+  {
+    "name": "cssselect2",
+    "version": "0.10.1",
+    "url": "https://files.pythonhosted.org/packages/06/00/2456b6b664c7a770989cbe3c352aac4eb962c938486f03a2e1255ae963c6/cssselect2-0.10.1.tar.gz",
+    "sha256": "83b0d820ef589dabaf693289b647c2f5b410f76d285f56deba911ffa75a7b9d1"
+  },
+  {
+    "name": "tinycss2",
+    "version": "1.5.1",
+    "url": "https://files.pythonhosted.org/packages/a3/ae/2ca4913e5c0f09781d75482874c3a95db9105462a92ddd303c7d285d3df2/tinycss2-1.5.1.tar.gz",
+    "sha256": "d339d2b616ba90ccce58da8495a78f46e55d4d25f9fd71dfd526f07e7d53f957"
+  },
+  {
+    "name": "webencodings",
+    "version": "0.6.1",
+    "url": "https://files.pythonhosted.org/packages/d5/a0/8fd707bcb776a7be556bad06a2ea5fb9bd519df78ef8e26f70ccf0f38bff/webencodings-0.6.1.tar.gz",
+    "sha256": "565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910"
+  },
+  {
+    "name": "textwrap3",
+    "excluded": "no eligible archive"
+  },
+  {
+    "name": "tabulate",
+    "version": "0.10.0",
+    "url": "https://files.pythonhosted.org/packages/46/58/8c37dea7bbf769b20d58e7ace7e5edfe65b849442b00ffcdd56be88697c6/tabulate-0.10.0.tar.gz",
+    "sha256": "e2cfde8f79420f6deeffdeda9aaec3b6bc5abce947655d17ac662b126e48a60d"
+  },
+  {
+    "name": "prettytable",
+    "version": "3.19.0",
+    "url": "https://files.pythonhosted.org/packages/a5/40/61fccab02f0021d99251c4a34d989a72a1b76da658f84d87541af709773e/prettytable-3.19.0.tar.gz",
+    "sha256": "0ecedd6d9a560b330503bef15791b77954fa46b7123203d91e463330b61959ba"
+  },
+  {
+    "name": "colorama",
+    "version": "0.4.6",
+    "url": "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz",
+    "sha256": "08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"
+  },
+  {
+    "name": "colour",
+    "version": "0.1.5",
+    "url": "https://files.pythonhosted.org/packages/a0/d4/5911a7618acddc3f594ddf144ecd8a03c29074a540f4494670ad8f153efe/colour-0.1.5.tar.gz",
+    "sha256": "af20120fefd2afede8b001fbef2ea9da70ad7d49fafdb6489025dae8745c3aee"
+  },
+  {
+    "name": "colormath",
+    "version": "3.0.0",
+    "url": "https://files.pythonhosted.org/packages/ce/cf/70ea34103a76cc6fb1892289bda321cd0cc73b1a5500ee7fe9ef9f64acef/colormath-3.0.0.tar.gz",
+    "sha256": "3d4605af344527da0e4f9f504fad7ddbebda35322c566a6c72e28edb1ff31217"
+  },
+  {
+    "name": "pint",
+    "version": "0.26.2",
+    "url": "https://files.pythonhosted.org/packages/d3/b0/cef9c8913ebe959d97b2d57b1fc2a77a4291c4f2bd4dc3fe4d3313c938ea/pint-0.26.2.tar.gz",
+    "sha256": "391e5d2fc01fdb121c113b8eb47386688575542c1f5144c465ff318bf5133573"
+  },
+  {
+    "name": "quantities",
+    "version": "0.17.0",
+    "url": "https://files.pythonhosted.org/packages/c6/65/69619c6434d16cdc6384fae7110b5b2fdede3dabd32bb481084c019aad22/quantities-0.17.0.tar.gz",
+    "sha256": "69fd1c5236b416cc524c2d512847bed509d1e78f1fcca59304bfe60f1f1d759e"
+  },
+  {
+    "name": "uncertainties",
+    "version": "3.2.3",
+    "url": "https://files.pythonhosted.org/packages/fe/0c/cb09f33b26955399c675ab378e4063ed7e48422d3d49f96219ab0be5eba9/uncertainties-3.2.3.tar.gz",
+    "sha256": "76a5653e686f617a42922d546a239e9efce72e6b35411b7750a1d12dcba03031"
+  },
+  {
+    "name": "statistics",
+    "version": "1.0.3.5",
+    "url": "https://files.pythonhosted.org/packages/bb/3a/ae99a15e65636559d936dd2159d75af1619491e8cb770859fbc8aa62cef6/statistics-1.0.3.5.tar.gz",
+    "sha256": "2dc379b80b07bf2ddd5488cad06b2b9531da4dd31edb04dc9ec0dc226486c138"
+  },
+  {
+    "name": "sorted-nearest",
+    "version": "0.0.42",
+    "url": "https://files.pythonhosted.org/packages/55/d4/be043cce5bb6f00a34d214432dfb2d052da5a43094f140f26f4f8d97ab7f/sorted_nearest-0.0.42.tar.gz",
+    "sha256": "2a0b9694ff9890e485cd0c0d9de562131d6d0a6f685528e54cc8ddb3158ce7f3"
+  },
+  {
+    "name": "sympy-plot-backends",
+    "version": "4.2.1",
+    "url": "https://files.pythonhosted.org/packages/6b/24/0b58460d5d932d110ed59149db84ce2aac23b7437c9f70d304ff0f112c44/sympy_plot_backends-4.2.1.tar.gz",
+    "sha256": "d80058a40a2f1c33637e584c229014bcbe4aeecf9b198ea4f38de6bcf51ec420"
+  },
+  {
+    "name": "graphlib-backport",
+    "version": "1.1.0",
+    "url": "https://files.pythonhosted.org/packages/0d/3b/0c16eddec0b574a58ca7fc5c706737c6c19036a7fdbc7217f5546b47a5d2/graphlib_backport-1.1.0.tar.gz",
+    "sha256": "00a7888b21e5393064a133209cb5d3b3ef0a2096cf023914c9d778dff5644125"
+  },
+  {
+    "name": "rustworkx",
+    "version": "0.18.1",
+    "url": "https://files.pythonhosted.org/packages/86/0d/5b6b48005bbc19622ea7f295f2d5f1339474cb7893e57fd30e6553b2b534/rustworkx-0.18.1.tar.gz",
+    "sha256": "30affe6ee52a6257a01152418f9c1686ca114e7ab4a3bf87bb87fe35b7350f3e"
+  },
+  {
+    "name": "igraph",
+    "version": "1.0.0",
+    "url": "https://files.pythonhosted.org/packages/23/be/56bef1919005b4caf1f71522b300d359f7faeb7ae93a3b0baa9b4f146a87/igraph-1.0.0.tar.gz",
+    "sha256": "2414d0be2e4d77ee5357807d100974b40f6082bb1bb71988ec46cfb6728651ee"
+  },
+  {
+    "name": "pydot",
+    "version": "4.0.1",
+    "url": "https://files.pythonhosted.org/packages/50/35/b17cb89ff865484c6a20ef46bf9d95a5f07328292578de0b295f4a6beec2/pydot-4.0.1.tar.gz",
+    "sha256": "c2148f681c4a33e08bf0e26a9e5f8e4099a82e0e2a068098f32ce86577364ad5"
+  },
+  {
+    "name": "joblib",
+    "version": "1.6.0",
+    "url": "https://files.pythonhosted.org/packages/d5/1d/537ab090f302b838943a1b56497dd53059b9a9b46a074936470173a2e207/joblib-1.6.0.tar.gz",
+    "sha256": "2ccc96785b12046c08fd6d55839c12857831b54a3c1673ffadd2f04bfc4eda03"
+  },
+  {
+    "name": "immutables",
+    "version": "0.21",
+    "url": "https://files.pythonhosted.org/packages/69/41/0ccaa6ef9943c0609ec5aa663a3b3e681c1712c1007147b84590cec706a0/immutables-0.21.tar.gz",
+    "sha256": "b55ffaf0449790242feb4c56ab799ea7af92801a0a43f9e2f4f8af2ab24dfc4a"
+  },
+  {
+    "name": "pyrsistent",
+    "version": "0.20.0",
+    "url": "https://files.pythonhosted.org/packages/ce/3a/5031723c09068e9c8c2f0bc25c3a9245f2b1d1aea8396c787a408f2b95ca/pyrsistent-0.20.0.tar.gz",
+    "sha256": "4c48f78f62ab596c679086084d0dd13254ae4f3d6c72a83ffdf5ebdef8f265a4"
+  },
+  {
+    "name": "marisa-trie",
+    "version": "1.4.2",
+    "url": "https://files.pythonhosted.org/packages/8f/93/103a159d5482b6717ba41a457d167e553d3371f19cf63f21ed4db03ef846/marisa_trie-1.4.2.tar.gz",
+    "sha256": "036bea00b28251e9842d91c3cd1a065038b3cd2c499a65c4201c454388d2eb5f"
+  },
+  {
+    "name": "frozenlist",
+    "version": "1.8.0",
+    "url": "https://files.pythonhosted.org/packages/2d/f5/c831fac6cc817d26fd54c7eaccd04ef7e0288806943f7cc5bbf69f3ac1f0/frozenlist-1.8.0.tar.gz",
+    "sha256": "3ede829ed8d842f6cd48fc7081d7a41001a56f1f38603f9d49bf3020d59a31ad"
+  },
+  {
+    "name": "multidict",
+    "version": "7.3.0",
+    "url": "https://files.pythonhosted.org/packages/92/4d/3739e382b5af9b00f9a28e139931dcdb435e846627799766888ade5ffffa/multidict-7.3.0.tar.gz",
+    "sha256": "585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c"
+  },
+  {
+    "name": "orderedmultidict",
+    "version": "1.0.2",
+    "url": "https://files.pythonhosted.org/packages/5c/62/61ad51f6c19d495970230a7747147ce7ed3c3a63c2af4ebfdb1f6d738703/orderedmultidict-1.0.2.tar.gz",
+    "sha256": "16a7ae8432e02cc987d2d6d5af2df5938258f87c870675c73ee77a0920e6f4a6"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "key": "little",
+  "split": "bank",
+  "rows": 576,
+  "seconds": 36.24,
+  "threads": 9,
+  "tokens": 30240,
+  "choices": [
+    [
+      3082,
+      3641
+    ]
+  ],
+  "ties": 0,
+  "repeat": 0.03866767883300781,
+  "repeat_flips": 0
+}
