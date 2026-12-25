@@ -2,6 +2,14 @@
 
 Which AI-generated test expectations deserve a human review first?
 
+## Why do the models differ? · 25 December 2026
+
+[New paper, Same answers, different reviews](paper/crossover.pdf) · [LaTeX](paper/crossover.tex) · [Protocol](crossover/PROTOCOL.md) · [Reproduction and data](crossover/README.md)
+
+**Grouping alone can reverse a result.** We held five models' answers fixed and changed which functions competed for two checks. Across 2,000 schedules of the same 192 suites, signed review beat local uncertainty 1,846 times on Gemma 3 1B, lost 91 times and tied 63 times. Llama 3.2 3B gained in every schedule.
+
+On all controlled suite pairs, 5.8 of the 8.8 percentage points separating the models' gains came from how reviews were divided between functions. In a separate matched experiment, both models' errors received more attention against mixed competitors. Only Llama 3B among the two primary models showed clear preferential selection of errors over correct answers. The joint criterion failed. The learned policy selector also missed its deployment criterion. These results concern review of Boolean test expectations.
+
 ## Transfer study · 25 December 2026
 
 [English manuscript](paper/verification.pdf) · [LaTeX](paper/verification.tex) · [Reproduction and limitations](followup/README.md) · [Frozen protocol](followup/VALIDATION.md) · [Literature](followup/LITERATURE.md)

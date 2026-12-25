@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref,fancyhdr,microtype}
+\definecolor{ink}{HTML}{183448}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{rust}{HTML}{AD421E}
+\definecolor{light}{HTML}{CAD6DA}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Same answers, different reviews}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{teal}\textsf{AXIOMLINT\enspace /\enspace SOFTWARE TESTING}}
+\rhead{\small\color{ink}\textsf{Research draft\quad 25 December 2026}}
+\rfoot{\small\color{ink}\thepage}
+\lfoot{\small\color{ink}Competition for review slots in AI-generated tests}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\tagline}[1]{{\small\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\captext}[1]{\par{\small\color{ink}#1}\par}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/jasperdew/axiomlint-research/#1}{#2}}
+\newcommand{\rows}[1]{\csname @@input\endcsname tables/#1.tex }
+\newcommand{\tbl}[2]{\begin{center}\small\renewcommand{\arraystretch}{1.1}\begin{tabular}{#1}\toprule #2 \bottomrule\end{tabular}\end{center}}
+\raggedbottom
+\begin{document}
+\tagline{EMPIRICAL SOFTWARE TESTING \quad / \quad WORKING PAPER}
+{\fontsize{25}{29}\selectfont\bfseries\color{ink}Same answers, different reviews\par}
+{\large Why AI test review depends on which functions share a budget\par}
+\vspace{5pt}
+\textbf{Abstract.}
+A review policy can find more errors by choosing better tests within a function or by sending more reviews to a different function. We separate these mechanisms while holding each model's answers fixed. Five checkpoints predicted 1,060 new Boolean test expectations each. In a prospectively specified crossover, replacing unanimous competitors with mixed ones increased the signed rule's advantage over local uncertainty in selecting erroneous calls by 25.6 percentage points for Llama 3B and 26.1 for Gemma 1B. Within suites containing both errors and correct predictions, we found clear preferential selection of errors for Llama 3B alone among the two primary models. The joint specificity criterion failed. On a separate analysis of all controlled two-suite pools, the models' gains differed by 8.8 points. Allocation accounted for 5.8 points under a symmetric decomposition. The remaining evidence does not establish a general ability to recognize one's own mistakes.
+
+\heading{1\quad One error, two review queues}
+Consider intervals $[2,4]$ and $[3,9]$. They overlap on $[3,4]$, so the correct answer to a positive-length overlap test is True. Llama 3B answered False. We kept the four interval calls and all their scores fixed. We changed only the other four calls competing for two reviews.
+
+\tbl{lrrrr}{Competing answers & Local rank & Reviewed & Signed rank & Reviewed \\ \midrule
+\rows{cross_example}}
+\captext{\textbf{Worked example.} Lower rank numbers are earlier. The model's True-minus-False margin was $-0.4082$ throughout. This illustration was selected after analysis as the closest match among 32 strict reversals with one focal error in this direction. It is not a frequency estimate.}
+
+The focal test has the highest local priority within its own suite. Its signed priority is lower because two other calls in its suite favor True. With the unanimous competitor, three unrelated items outrank the mistake under signed review. When the competitor is mixed, even its best signed priority falls just below the focal mistake. The last slot turns on a difference of 0.008 logit units. The example illustrates sensitivity to both competition and near-ties.
+
+Both policies operate on stored scores. Neither sees the correct answer. Moving the same mistake from fifth to second place can make the author appear better at self-review. We ask how often this happens, whether errors benefit more than correct predictions, and whether a policy can anticipate when using prediction direction will hurt.
+
+\vfill
+\captext{\textit{Scope.} A simulated review verifies one expected Boolean result. The work concerns error localization in test expectations. It does not measure source-code fault localization or time saved by developers. \repo{tree/main/crossover}{Code, protocols and measurements}.}
+\input{crossover_methods}
+
+\newpage
+\tagline{RESULTS \quad / \quad MATCHED COMPETITORS}
+\heading{4\quad Errors receive more attention. So do correct answers.}
+The error-inclusion criterion passed on both primary checkpoints. Llama had errors in 153 of 192 suites, spread over 47 contracts. Gemma had errors in 167 suites across all 48. Their mean matched distances were 0.298 and 0.224. Omitting one domain at a time gave error-inclusion shifts of 24.5 to 27.2 points and 24.3 to 28.7 points, respectively.
+
+\tbl{lrrrr}{Checkpoint & Pairs & Eligible & Error shift, pp & Specificity, pp \\ \midrule
+\rows{cross_primary}}
+\captext{\textbf{Table 2.} Matched competitor pairs, focal suites with errors, mean change in signed-minus-local error inclusion and within-suite excess change for errors over correct calls. Brackets give 95\% contract bootstrap intervals. The first two rows are primary. Llama 1B answered True on all 576 bank inputs, leaving no mixed competitors.}
+
+\textbf{What moved?} Signed error inclusion itself rose by 24.3 points on Llama and 25.6 on Gemma. Local inclusion changed by $-1.4$ and $-0.5$ points. Artificially aligning all competitor signs at unchanged magnitudes gave a mixed-over-aligned advantage of 24.7 and 26.4 points. When each function received one slot, the competitor effect was exactly zero. Reversing all score signs preserved inclusion. No measured margin was exactly zero.
+
+\textbf{Specificity failed to replicate.} Across suites containing any correct predictions, the corresponding correct-item shifts were 16.0 and 26.1 points. Table 2 uses the stricter common denominator of heterogeneous suites within each model. Subtracting these marginal means would mix denominators. The specificity estimates stayed positive for Llama and negative for Gemma on every domain deletion. A negative point estimate with an interval spanning zero does not establish a harmful effect.
+
+\textbf{Why the average shift can be misleading.} With unanimous competitors, Llama's signed rule selected errors 13.5 points less often than local review. With mixed competitors it selected them 12.1 points more often. For Gemma the corresponding values were $-4.9$ and $+21.2$. The overall improvement in selection probability therefore tells us little about which checkpoint better distinguishes errors from correct answers.
+
+\heading{4.1\quad Transfer beyond constructed contracts}
+On TheAlgorithms, error-inclusion shifts were $+30.2$ $[23.1,37.3]$ points on Llama and $+26.4$ $[20.8,32.3]$ on Gemma. Specificity was $+15.0$ $[4.8,25.3]$ and $+1.3$ $[-8.7,11.4]$, respectively. These intervals resample files in one repository. The Exercism and PyPI estimates of specificity changed sign across authors or panels. With just five exercises and three packages, their point estimates are descriptive.
+
+\textbf{How often did the winner switch?} Across the matched competitors, the signed-minus-local error inclusion difference took both signs in 42.7\% of eligible Llama suites and 5.7\% of Gemma suites, weighting contracts equally. These are local changes. An entire evaluation panel can behave differently.
+
+\newpage
+\tagline{RESULTS \quad / \quad IDENTICAL ANSWERS UNDER NEW SCHEDULES}
+\heading{5\quad Can the headline result reverse?}
+We randomly permuted the same 192 suites into 96 two-suite pools 2,000 times. Each schedule spends 192 reviews, with every suite appearing once. For Llama 3B the signed gain remained positive in every schedule. For Gemma 1B it was positive in 92.3\%, negative in 4.55\% and zero in 3.15\%. Both Qwen sizes also admitted reversals. The single-slot quota removed all schedule variation.
+
+\begin{center}\small\rows{cross_histogram}\end{center}
+\captext{\textbf{Figure 1.} Extra errors found by signed versus local review per schedule, in bins of two net hits. Vertical axis gives percent of schedules. The dark line marks zero. These distributions reflect assignment of a fixed panel, not uncertainty over new programs.}
+
+\heading{5.1\quad Where did the gain come from?}
+We evaluated all $\binom{192}{2}=18{,}336$ pairs, including different suites of the same contract. Let $Q(A,B)$ use rule $A$ to allocate the two slots between suites and rule $B$ to fill them within suites. Allocation contributes half the sum of $Q(S,L)-Q(L,L)$ and $Q(S,S)-Q(L,S)$. The rest is the ranking contribution. This shares interaction effects equally. Tied allocations use exact hypergeometric probabilities.
+
+\tbl{lrrrrrr}{Checkpoint & Local & Signed & Gain & Allocation & Ranking & Quota gain \\ \midrule
+\rows{cross_pools}}
+\captext{\textbf{Table 3.} Mean precision (\%) and paired differences (points). The final column forces one review per suite. Contributions may differ from totals by rounding.}
+
+The Llama 3B minus Gemma 1B gain gap was 8.8 points $[2.7,14.8]$. Allocation contributed 5.8 $[1.0,10.6]$ and ranking 2.9 $[-1.3,7.2]$. With fixed quotas the gap shrank to 2.6 $[-3.2,8.4]$. The interval exceeds the planned $\pm5$ equivalence region. On TheAlgorithms the gap was 10.8 $[3.0,18.6]$ and 6.7 $[-3.9,17.2]$ with quotas. Paired intervals use a delete-one-contract or file jackknife with a $t$ multiplier, dropping every pair touching the omitted cluster.
+
+\newpage
+\tagline{EXPLANATIONS AND PRACTICAL USE}
+\heading{6\quad Which model differences matter?}
+The earlier \repo{blob/main/followup/MECHANISM.md}{exploratory package result} was $+15.2$ points for Llama and $-9.1$ for Gemma. One package supplied 75\% of that gap. The present controlled panel gives positive point estimates for both. On TheAlgorithms, gains are $+8.8$ $[1.0,16.6]$ and $-2.0$ $[-7.5,3.5]$. Gemma's weaker gain is more consistent across these settings than the sign of its effect.
+
+\textbf{Is this just scale?} Larger minus smaller gains within Llama and Qwen were 11.5 $[5.8,17.1]$ and 0.2 $[-6.1,6.6]$ points. Averaged over the primary models, the gain on the model's own errors exceeded its gain on the other model's errors by 4.1 $[-0.5,8.7]$ points. This comparison provides limited evidence for a model-specific signal.
+
+\textbf{Post hoc diagnostics.} On 121 suites with both correct and incorrect answers for both models, the paired specificity gap favored Llama by 11.3 points $[2.8,19.9]$. We then gave both authors the same 101 mixed competitor entries, normalizing each model by its median absolute bank margin. We compared them with magnitude-preserving all-positive competitors. Requiring at least one jointly wrong and one jointly correct item left 64 suites in 28 contracts. On those identical items the specificity gap was 13.0 $[2.0,24.6]$ points. On TheAlgorithms it was 11.9 $[-7.2,30.2]$. This selected overlap changes the question. These exploratory intervals are unadjusted.
+
+\textbf{Which ingredient changed?} We also exchanged sign patterns, absolute margins and error maps between authors and evaluated all eight combinations. Averaging over the six switch orders attributes 3.0, 1.2 and 4.6 points of the controlled gain gap to these factors. On TheAlgorithms the contributions were $-1.5$, 4.1 and 8.2 points. The changing locations of the authors' errors matter on both panels. The synthetic combinations need not be possible outputs of any model. This accounting overlaps with the allocation analysis and cannot be added to it.
+
+\heading{6.1\quad Can we foresee a loss?}
+We fit separate standardized logistic models with $L_2$ regularization ($C=1$) on the bank, using $R,L,S$, predicted sign, absolute mean sign and score standard deviation. Direct review takes the two highest predicted risks. A gate selects signed only when its two choices have higher summed risk than local. We used no focal labels for fitting.
+
+\tbl{lrrrrrrr}{Checkpoint & Random & Raw & Direct & Gate & Use S & Loss & AUROC \\ \midrule
+\rows{cross_gate}}
+\captext{\textbf{Table 4.} Controlled review precision (\%), gate use of signed (\%), frequency of signed losing to local (\%) and AUROC of predicted local-minus-signed hits for that loss. Llama 1B had no losses.}
+
+The gate improved on local by 9.5 points for Llama 3B but trailed signed by 2.0. On Gemma it trailed signed by 1.0. Relative to local review, the gate helped in 20.9\% of Llama pools and harmed in 4.7\%. For Gemma these rates were 6.4\% and 3.6\%. It failed the deployment rule. A high pooled precision can partly reflect a high underlying error rate, as the random column illustrates.
+\input{crossover_literature}
+\input{crossover_sources}
+\end{document}

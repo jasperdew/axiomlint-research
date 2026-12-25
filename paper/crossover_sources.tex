@@ -1,0 +1,25 @@
+\newpage
+\tagline{REFERENCES AND REPRODUCTION}
+\heading{References}
+\newcommand{\refentry}[3]{\par\hangindent=1.1em\noindent #1. \textit{#2}. \source{#3}{arXiv:#3}.}
+{\small\raggedright
+\refentry{Ashuach et al. (2026)}{Masked by Consensus: Disentangling Privileged Knowledge in LLM Correctness}{2604.12373}
+\refentry{Kadavath et al. (2022)}{Language Models (Mostly) Know What They Know}{2207.05221}
+\refentry{Konstantinou, Tambon and Papadakis (2026)}{On the Risk of Coding Before Testing: An Empirical Study on LLM-Based Test Generation Workflow}{2607.05139}
+\refentry{Mughal and Bilal (2026)}{LLM-Based Test Oracles: Source-of-Authority Taxonomy -- A Systematic Literature Review}{2607.05031}
+\refentry{Phalod (2026)}{When Should a Language Model Trust Itself? Same-Model Self-Verification as a Conditional Confidence Signal}{2605.02915}
+\refentry{Sun et al. (2026)}{ACES: Who Tests the Tests? Leave-One-Out AUC Consistency for Code Generation}{2604.03922}
+\refentry{Taherkhani et al. (2024)}{Toward Automated Validation of Language Model Synthesized Test Cases Using Semantic Entropy}{2411.08254}
+\refentry{J. Zhao, Zhou and Cohen (2026)}{Evaluating and Mitigating the Misguidance Effect of Buggy Code in LLM-Generated Unit Tests}{2607.22883}
+\refentry{H. Zhou et al. (2023)}{Batch Calibration: Rethinking Calibration for In-Context Learning and Prompt Engineering}{2309.17249}
+\refentry{Y. Zhou et al. (2026)}{Certainty Is Not Just Correctness: Rethinking Token-Level Certainty in LLM Reasoning}{2610.00296}
+\par}
+\heading{Reproduction map}
+\textbf{Data.} The \href{https://github.com/TheAlgorithms/Python/tree/9059f70e80e3be3c987b9e7c20d63f5053b0d440}{Python algorithms snapshot} and the \href{https://github.com/exercism/problem-specifications/tree/b16732a05e6796c6873c302e6df2a56d5fab140c}{Exercism snapshot} are fixed by commit. The \repo{blob/main/crossover/sources.json}{archive manifest} identifies versions, digests and unavailable distributions. The \repo{blob/main/crossover/contracts.py}{constructed contracts} include both reference calculations.
+
+\textbf{Estimands.} The \repo{blob/main/crossover/effects.csv}{matched contrasts} address sensitivity to competitors. The \repo{blob/main/crossover/policies.csv}{two-suite policy comparison} addresses total review precision. The \repo{blob/main/crossover/contrasts.csv}{cluster contrasts} quantify uncertainty. The \repo{blob/main/crossover/shared.csv}{common-item comparison} and \repo{blob/main/crossover/diagnostics.csv}{synthetic swaps} are exploratory.
+
+\textbf{Reproduction.} The \repo{blob/main/crossover/README.md}{offline commands} regenerate the statistics from stored measurements and rebuild this manuscript. From-weight measurement is a separate step. The \repo{blob/main/paper/verification.pdf}{earlier working paper} documents the motivating package study.
+
+\vfill
+\captext{\textbf{Materials and disclosure.} The \repo{tree/main/crossover}{software and data} include the protocols, source and model digests, exact measurements, failed matches, sampling seeds and reproduction commands. Source archives remain subject to their own licenses. Codex assisted with design, code, analysis and drafting. This working paper has not been submitted externally. Human authorship, rights review and independent reproduction remain open.}

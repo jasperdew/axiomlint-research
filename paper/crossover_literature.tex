@@ -1,0 +1,20 @@
+\newpage
+\tagline{POSITIONING AND LIMITS}
+\heading{7\quad Which part of the result is new?}
+\textbf{Difficulty and correctness.} \source{2610.00296}{Y. Zhou et al. (2026)} distinguish identifying easier questions from choosing the correct response to a given question. \source{2604.12373}{Ashuach et al. (2026)} compare own and peer hidden-state predictors, including where models disagree. Those results make a pooled leaderboard difficult to interpret as evidence for privileged knowledge. We study retained margins for different inputs to a function. Our crossover changes only which other function competes for finite review capacity.
+
+\textbf{Calibration and selection.} \source{2309.17249}{H. Zhou et al. (2023)} use batch statistics to address label bias. \source{2605.02915}{Phalod (2026)} compares self-verification against likelihood baselines. Here no prediction is recalibrated or re-queried. We compare one ranking with another and intervene on the distribution of review slots. The intervention can affect a focal item even when no score in its own function changes.
+
+\textbf{Software testing.} \source{2411.08254}{Taherkhani et al. (2024)} train VALTEST on uncertainty features to filter generated tests. \source{2607.05031}{Mughal and Bilal (2026)} separate the source of authority of a test oracle from its evaluation mechanism. Our constrained Boolean task makes reference provenance and simulated review counts explicit. It cannot establish the validity of free-form generated tests or the number of implementation faults caught. We make no priority or benchmark superiority claim. These linked primary papers include preprints. The literature search was targeted.
+
+\textbf{Evidence available to the verifier.} \source{2207.05221}{Kadavath et al.} directly elicit judgments on an answer. Our study measures selection induced by retained scores, so any inference about explicit critique would require a separate experiment. \source{2607.22883}{Zhao et al.} and \source{2607.05139}{Konstantinou et al.} examine how code context affects generated tests. We omit implementations to remove this source of dependence. \source{2604.03922}{Sun et al.} use execution votes to rank programs. Here the available actions are checks of specific test expectations, with no execution matrix.
+
+\heading{7.1\quad What remains unresolved}
+The sign manipulation isolates a scheduling effect. Naturally mixed and unanimous competitors differ on unmeasured features. The design supports statements about the specified rule under the measured pools. It cannot identify a causal effect of model size, hidden reasoning, or model family. Prompt sensitivity, quantization and pretraining remain possible explanations. A public example may have appeared in training, and a short instruction can omit crucial context.
+
+Because related contracts share arguments, bootstrapping 48 contracts can understate uncertainty. The six-domain deletion ranges are sensitivity checks, not six independent replications. The external data include few repositories. Intervals describe sensitivity to the sampled units under an exchangeability assumption. No participant time, actual review quality or production defect reduction was measured.
+
+\heading{8\quad Conclusion}
+Changing the competition for review slots can reverse an apparent self-review advantage without altering a single answer. It can also increase the review probability of mistakes while giving similar priority to correct outputs. These mechanisms explain part of the observed model difference. Neither the sign of the original Gemma effect nor an advantage for larger checkpoints generalized across settings.
+
+A practical evaluation should report both a shared budget and fixed quotas, distinguish errors from correct calls that also receive more attention, and compare with a direct risk ranking. This study provides no validated threshold for trusting unchecked tests.

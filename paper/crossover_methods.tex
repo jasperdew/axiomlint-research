@@ -1,0 +1,46 @@
+\newpage
+\tagline{DESIGN AND IDENTIFICATION}
+\heading{2\quad Separating priority from correctness}
+For each assertion, $s_i$ is the logit for \texttt{ True} minus that for \texttt{ False}. A positive margin predicts True. Set $a_i=1$ for True and $-1$ otherwise. Bars average over one function's four inputs. Larger values receive earlier review. We compare
+\[
+ R_i=-|s_i|,\qquad L_i=\overline{|s|}-|s_i|,\qquad S_i=a_i(\bar s-s_i).
+\]
+The raw rule $R$ and local rule $L$ induce the same order within a function. Signed priority $S$ can alter that order. Subtraction gives a useful identity,
+\[
+ L_i-S_i=\tfrac12\sum_{j:a_j\ne a_i}|s_j|.
+\]
+\textbf{Why a competitor can change the result.} Suppose two slots are available among eight calls. For a unanimous competitor, $L=S$ on that competitor. If some competitor signs are flipped to create a mixed set while retaining magnitudes, its local priorities remain fixed and every signed priority weakly decreases. Thus no focal signed inclusion probability can fall. This argument never uses the focal label. Any detected increase in error inclusion must therefore be compared with the increase on correct items. Arbitrary flips are a mathematical control. Real competitors also differ in score magnitudes.
+
+For example, the signed and local rules agree whenever all four predictions have the same sign. With two positive and two negative predictions, all members of each predicted class receive the same penalty. This preserves order within a predicted class and can move a review to a different class or function. No additional inference call is involved.
+
+\heading{2.1\quad Complete paired crossover}
+We re-scored an existing bank of 144 four-call suites on integer predicates. Per checkpoint, we paired unanimous with mixed competitors without replacement, maximizing the number of matches and then minimizing distance. Distance is the mean absolute difference of sorted absolute margins divided by the median absolute bank margin. The caliper was 0.75. Every new focal suite faced each matched pair in both conditions. No competitor appeared in the model prompt.
+
+Write $w_i^A(z)$ for the inclusion probability under rule $A$ against competitor $z$, uniformly splitting a cutoff tie. For matched mixed and unanimous competitors $m,u$, we measured
+\[
+ T_i=\big[w_i^S(m)-w_i^L(m)\big]-\big[w_i^S(u)-w_i^L(u)\big].
+\]
+We averaged over matches, then errors within a suite, then eligible suites within a contract, finally weighting contracts equally. The specificity contrast averages $T$ on errors minus $T$ on correct calls within suites containing both. The fixed-quota control allocates one review per function. It must give $T_i=0$.
+
+\textbf{Decision rule.} For each of Llama 3B and Gemma 1B we required at least 12 matches, 30 contracts with errors, a mean increase of at least five percentage points and a positive lower bound from 20,000 percentile bootstrap draws of contracts. Both had to pass. Claiming selective targeting further required positive lower bounds for specificity on both. Crossover intervals are two-sided 95\% and conditional on the bank. We use specificity here to mean preferential selection of errors, distinct from the true negative rate in binary classification.
+\newpage
+\tagline{DATA AND MEASUREMENT}
+\heading{3\quad What was held fixed}
+\textbf{Controlled panel.} We wrote 48 deterministic Boolean contracts across ASCII text, integer sequences, paired strings, integer triples, intervals and Gregorian dates. Each has two executable label implementations. All agreed. Within each domain we reused a set of 16 arguments, shuffling them separately for each contract into four disjoint suites. The 768 calls form 192 suites, including 38 with uniform reference labels. We retained all-correct and all-wrong suites in the policy evaluation. The conditional error outcome excludes suites without errors.
+
+\textbf{Source transfer.} We extracted public Boolean examples statically. We required literal calls in documented Python examples or exercise inputs with Boolean expected outputs. Digest order selected four calls per function. Function signatures and short descriptions replace implementations. We capped each GitHub source at 60 functions and each distribution at six. We checked the public archive digests and ran no third-party package code.
+
+\tbl{lrrrr}{Panel & Clusters & Suites & Calls & Uniform suites \\ \midrule
+Constructed contracts & 48 & 192 & 768 & 38 \\
+TheAlgorithms/Python & 52 & 60 & 240 & 6 \\
+Exercism & 5 & 5 & 20 & 1 \\
+PyPI & 3 & 8 & 32 & 2 \\}
+\captext{\textbf{Table 1.} Clusters are respectively contracts, files, exercise files and packages. The two GitHub sources are each a single repository. Only three of 136 candidate PyPI distributions contributed usable suites. Seven archives were unavailable or ineligible.}
+
+\textbf{Execution.} Each model saw a function description, an instruction to complete a Boolean test, and one assertion prefix. We checked single-token continuations, scored fresh contexts with right padding in batches of eight, and read the two output dot products in float32 from bfloat16 hidden states. We used PyTorch 2.8 on an Intel Xeon Platinum 8481C. Llama 3.2 Instruct (1B, 3B) and Gemma 3 1B IT used unpacked 4-bit MLX weights. Native Qwen2.5-Coder Instruct (0.5B, 1.5B) weights were cast to bfloat16. The \repo{blob/main/crossover/models.py}{checkpoint manifest} specifies exact revisions. Scores across families need not have comparable scales.
+
+\textbf{Measurement checks.} We obtained 5,300 focal and 2,880 bank margins. We repeated the first eight inputs in each of 15 scoring runs. No sign changed among 120 repeats. The largest repeat discrepancy was 0.039 logit units. We retained the first measurements. Bank examples, constructed inputs and public examples were kept separate.
+
+\textbf{Sample size.} Alternating old predicate families between focal and bank roles gave between-family SD estimates of 0.111 and 0.092. A normal approximation for 48 independent contracts and a five-point shift gave 88\% and 97\% marginal power against zero. The calculation does not account for the point threshold, both models passing, or shared domains.
+
+\textbf{Protocol history.} The \repo{commit/d3348ed}{design} preceded focal data and the \repo{commit/ed4dc18}{code lock} preceded focal extraction. A wrong archive path initially yielded zero Exercism tasks. We \repo{commit/6e28e0e}{corrected it} before seeing focal scores and measured that panel separately. Digests of the original 1,040 inputs and labels were unchanged. We specified \repo{commit/da77c19}{secondary pooled contrasts} during scoring, before opening focal outcomes. These internal records establish order of work. They do not constitute external registration or independent replication.
