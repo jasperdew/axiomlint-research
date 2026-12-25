@@ -29,7 +29,7 @@ def run(key):
     ]
     order = sorted(range(len(records)), key=lambda i: len(records[i]["tokens"]))
     start = time.monotonic()
-    size = 96
+    size = 48 if key == "llama" else 96
     for b in range(0, len(order), size):
         rows = [records[i] for i in order[b : b + size]]
         lengths = [len(r["tokens"]) for r in rows]
