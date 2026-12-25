@@ -7,7 +7,7 @@ import pandas as pd
 
 from crossover.analysis import ci, combined
 from crossover.contrasts import summarize
-from crossover.design import top, priority
+from crossover.design import priority, top
 from crossover.models import P
 
 

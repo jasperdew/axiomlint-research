@@ -84,3 +84,32 @@ class SecondaryChecks(unittest.TestCase):
         self.assertTrue(d.groupby("cluster").call.nunique().eq(16).all())
         self.assertEqual(d.cluster.nunique(), 48)
         self.assertEqual(d.domain.nunique(), 6)
+
+    def test_partition_penalty_and_sign_flip(self):
+        x = np.array([[1.0, -0.5, 2.0, -3.0], [-4.0, -2.0, -1.0, -1.0]])
+        other = np.sign(x[:, :, None]) != np.sign(x[:, None, :])
+        penalty = (other * abs(x[:, None, :])).sum(2) / 2
+        np.testing.assert_allclose(
+            priority(x, "local") - priority(x, "signed"), penalty
+        )
+        np.testing.assert_array_equal(priority(x, "signed"), priority(-x, "signed"))
+
+    def test_three_way_interaction_is_shared_equally(self):
+        from itertools import product
+
+        from crossover.diagnose import split_gap
+
+        cells = {
+            (a, b, c): np.array([3 * a + 6 * a * b + 12 * a * b * c, -3 * a * b * c])
+            for a, b, c in product(range(2), repeat=3)
+        }
+        np.testing.assert_allclose(split_gap(cells), [[10, -1], [7, -1], [4, -1]])
+
+    def test_common_item_mask_excludes_disagreements(self):
+        from crossover.analysis import conditional
+
+        x = np.array([[0.1, 0.9, 0.3, 0.4], [0.2, 0.8, 0.1, 0.7]])
+        a = np.array([[1, 0, 0, 1], [1, 0, 1, 0]], dtype=bool)
+        b = np.array([[1, 1, 0, 0], [0, 1, 0, 1]], dtype=bool)
+        v = conditional(x, a & b) - conditional(x, ~(a | b))
+        np.testing.assert_allclose(v, [-0.2, np.nan])
