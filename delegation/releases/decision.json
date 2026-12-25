@@ -1,0 +1,15 @@
+{
+  "decision": "replicate",
+  "criteria": {
+    "llama_uniform": true,
+    "llama_opposite": true,
+    "llama_shared": true,
+    "llama_direct": true,
+    "q15_uniform": true,
+    "q15_opposite": true,
+    "q15_shared": true,
+    "q15_direct": true,
+    "q05_uniform": true,
+    "q05_opposite": true
+  }
+}
