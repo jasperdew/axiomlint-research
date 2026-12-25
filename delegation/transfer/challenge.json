@@ -1,0 +1,12 @@
+{
+  "decision": "seek_new_data",
+  "criteria": {
+    "llama_same": true,
+    "llama_rare": true,
+    "llama_learned": true,
+    "q15_same": true,
+    "q15_rare": true,
+    "q15_learned": true,
+    "small_direction": true
+  }
+}
