@@ -1,0 +1,4 @@
+model,pools,changed,gains,eligible,dominant
+llama,672,424,180,143,60
+gemma,672,134,36,35,15
+q15,672,511,124,96,35
