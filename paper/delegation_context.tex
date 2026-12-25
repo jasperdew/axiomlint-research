@@ -1,0 +1,21 @@
+\newpage
+\tagline{PRIOR WORK AND LIMITS}
+\heading{11\quad What this study adds}
+\textbf{Choosing whether to delegate.} \source{2006.01862}{Mozannar and Sontag} study the decision to defer to an expert. \source{2302.04761}{Toolformer} learns API selection, timing and integration. \source{2305.06983}{FLARE} triggers retrieval on uncertain text. \href{https://aclanthology.org/2025.naacl-long.174/}{When2Call} tests whether to invoke a tool, clarify or decline. \href{https://aclanthology.org/2025.emnlp-main.898/}{H. Xu et al.} align invocation with estimated knowledge boundaries. \source{2612.18312}{Kim et al.} combine an internal probe and a short draft to choose when to invoke reasoning with Python or retrieval. We make no novelty claim for confidence-triggered computation.
+
+\textbf{Forecasting benefit.} \href{https://aclanthology.org/2026.findings-emnlp.1325/}{CoBRA} learns from paired outcomes with and without tools. \source{2605.06350}{Bouchard} studies relative gains from escalation versus random selection and the role of shared difficulty. \source{2605.14038}{Cheng et al.} distinguish a model's need for a tool from its actual decision. \source{2605.09252}{Sun et al.} compare internal evidence of necessity with prompted behavior. Our test keeps the number of checks per function fixed, holds the executor constant and changes who supplies the comparison operator. The decomposition is elementary. Its use here is diagnostic.
+
+\textbf{Executing and trusting a result.} \source{2211.10435}{PAL} delegates computation through generated programs. \href{https://aclanthology.org/2026.findings-acl.877/}{R. Xu et al.} study when to trust the returned value. \source{2612.20295}{Patil} varies the output of the tool after a call. We adopt the executed result without further interpretation. \href{https://aclanthology.org/2026.acl-long.1951/}{Fatahi Bayat et al.} separate reasoning quality from final accuracy. Our narrow endpoint does not test reasoning quality. The \art{LITERATURE.md}{evidence map} describes the targeted search, including preprints.
+
+\textbf{Test oracles.} \source{2607.05031}{Mughal and Bilal} distinguish a verifier's mechanism from the source of authority for its verdict. \source{2608.19626}{Liang et al.} show how a single reference can inflate apparent feedback gains. Our two computation paths share the intended rule. Agreement checks implementation, leaving human intent and defect detection open.
+
+\textbf{Author specificity.} \source{2410.13787}{Binder et al.} compare self-prediction with external prediction. \source{2604.12373}{Ashuach et al.} find domain-dependent advantages over peers for correctness probes. We compare output scores on all cases and target the net benefit of acting on them.
+
+\heading{11.1\quad Boundaries of the evidence}
+The pilot uses short synthetic lists. Transfer adds new sources under a fixed grammar. A constrained menu and prefilled arguments simplify both stages. A free-form agent would also have to choose tools, construct arguments, handle exceptions and interpret outputs. Granting the correct comparison is an optimistic control for the same selected items. Neither intervention validates a general test oracle.
+
+The quota represents a hypothetical constraint on execution. Token counts imply no measured advantage in latency or cost. The checks in this study are cheap once the operation is set.
+
+\input{delegation_decision}
+\vfill
+\captext{\textbf{Record.} This working report has not been submitted. The \art{README.md}{reproduction guide} includes the internal Git locks, negative findings and software. Codex assisted with design, code, analysis and drafting. Independent replication and human authorship review remain open.}

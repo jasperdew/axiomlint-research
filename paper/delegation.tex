@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref,fancyhdr,microtype}
+\definecolor{ink}{HTML}{183448}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{rust}{HTML}{AD421E}
+\definecolor{light}{HTML}{CAD6DA}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={When does a Python check help?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{teal}\textsf{AXIOMLINT\enspace /\enspace SOFTWARE TESTING}}
+\rhead{\small\color{ink}\textsf{Research draft\quad 25 December 2026}}
+\rfoot{\small\color{ink}\thepage}
+\lfoot{\small\color{ink}Targeted execution of Boolean tests}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\tagline}[1]{{\small\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\captext}[1]{\par{\small\color{ink}#1}\par}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/jasperdew/axiomlint-research/#1}{#2}}
+\newcommand{\rows}[1]{\csname @@input\endcsname tables/route_#1.tex }
+\newcommand{\tbl}[2]{\begin{center}\small\renewcommand{\arraystretch}{1.1}\begin{tabular}{#1}\toprule #2 \bottomrule\end{tabular}\end{center}}
+\raggedbottom
+\newcommand{\art}[2]{\repo{blob/main/delegation/#1}{#2}}
+\begin{document}
+\tagline{EMPIRICAL SOFTWARE TESTING \quad / \quad SEQUENTIAL STUDY}
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}When does a Python check help?\par}
+{\large Which answer to check depends on the rule and sometimes on the model\par}
+\vspace{4pt}
+\input{delegation_abstract}
+\heading{1\quad The choice a verifier must make}
+A service can check one of four test expectations per function. In one pilot suite Llama predicted that $2-1+3$ was at most $-2$. Python correctly reversed the answer. In another it correctly judged that the minimum of $(-1,5,0)$ exceeded $-5$, then selected a less-than comparison for Python. The check broke the answer. These \art{demo.py}{replayable examples} illustrate why the gains and losses must be counted together.
+
+\textbf{Three decisions.} The author first predicts the expected answer. A controller chooses which case to check. A tool adapter binds the intended operation to executable code. We separate these decisions experimentally. A tool might improve average accuracy even if checking a uniformly chosen case would work equally well. A controller can identify likely mistakes even if those mistakes survive the second computation.
+
+\heading{1.1\quad A paired measure of targeting}
+Let $e_i$ be the direct answer's error indicator and $u_i$ the error indicator after adopting the tool result. In a suite of four calls the policy's inclusion weights $w_i$ sum to one. The primary outcome is the difference in final accuracy between this policy and one uniform check, averaged over functions,
+\[
+ \Delta = \underbrace{\tfrac14\sum_i(w_i-\tfrac14)e_i}_{\text{direct errors targeted}}
+           -\underbrace{\tfrac14\sum_i(w_i-\tfrac14)u_i}_{\text{tool errors targeted}}.
+\]
+The identity follows by subtracting the two expected numbers of remaining errors and dividing by four. A perfect checker makes the second term zero. An inaccurate tool can increase or decrease the targeting advantage depending on where its mistakes occur. We report gains in percentage points over all original calls, including the three left alone. Gross fixes and newly broken answers have equal weight.
+
+The prior \repo{blob/main/paper/attribution.pdf}{attribution study} showed that moving checks between functions can obscure what a confidence score predicts. Fixing one slot per function removes that source of variation. This study tests a narrower question about which call to verify.
+\vfill
+\captext{\textit{Scope.} A controller reads constrained output scores. No model is retrained. The tests concern a Boolean oracle on supplied inputs. We measure neither defect detection in production nor a model's private experience of doubt. \repo{tree/main/delegation}{Protocols, code and measurements}.}
+\newpage
+\tagline{DESIGN AND STOPPING RULES}
+\heading{2\quad Screening before spending}
+The \repo{commit/05f7191}{sequential plan} treated all previously inspected outcomes as development evidence. Three panels supplied 192 four-call suites of controlled contracts, 384 generated logical predicates and 98 public JSON schemas. We selected the smallest absolute True-minus-False logit difference, treating exact ties uniformly. A hypothetical correct checker replaced the selected answer. Each panel received equal weight. The controls were uniform checking, first call, shortest and longest prompt in tokens, with identical quotas.
+
+\tbl{lrrrrr}{Author & Direct & Random & Margin & Edge [95\% interval] & Best gap \\ \midrule
+\rows{screen}}
+\captext{\textbf{Table 1.} Development accuracy (\%) and paired differences (points). Edge compares margin with random. Best gap compares with the best cheap control by equal-panel mean. Intervals resample old contracts and the two panels' existing blocks.}
+
+The screening rule required at least one point above random, positive effects in at least two panels and a positive best gap in at least two authors. Llama and Qwen qualified. Gemma did not. The apparent opportunity justified a limited test with new inputs. Development intervals are descriptive after prior inspection.
+
+\heading{2.1\quad A fresh, bounded execution pilot}
+We crossed eight statistics of integer lists with four thresholds per statistic and four comparisons, giving 128 specifications. Each received four unique inputs. We sampled list lengths from three to eight and elements from $-9$ to $9$, rejecting repeated lists. We retained homogeneous outcomes. The statistics include sum, minimum, maximum, distinct count, range, sum of magnitudes, negative count and maximum absolute adjacent change.
+
+We used Llama 3.2 3B Instruct and Qwen2.5-Coder 1.5B Instruct at \repo{blob/main/crossover/models.py}{pinned revisions}. The first used unpacked four-bit MLX weights, the second native weights cast to bfloat16. CPU inference used fresh contexts, batches of eight with right padding, and float32 output comparisons. We checked single-token continuations and repeated the first batch of each condition.
+
+\textbf{Binding.} In a fresh prompt without test inputs, each author chose one of four shuffled comparison operators for the specified statistic and threshold. The correct slot was balanced over A--D. We reused that choice for the function. Python executed a fixed, restricted operation. A second implementation checked the intended answers. Correctly supplied bindings isolate the contribution of translation mistakes. This design does not require the author to generate executable code or extract arguments.
+
+\textbf{Gate.} The \repo{commit/7debdcf}{pilot criteria} and \repo{commit/38185c9}{templates} preceded measurement. Each author had to improve by at least one point over uniform tool use, beat each cheap control and improve over direct answers with its own binding. A pass would justify replication only. Paired 95\% intervals use 20,000 draws of contracts within statistic. The repeated grammar limits generalization.
+
+\textbf{Planning the next sample.} Using pilot variability, 480 suites would give about 80\% marginal power against zero at 1.3--1.4 points over random, less for the full conjunction. The \art{transfer/power.csv}{calculation} ignores stopping and repeated templates. Intervals throughout condition on sampled tasks, with no adjustment for stage selection. A missed threshold is distinct from evidence of equivalence.
+\input{delegation_outcomes}
+\input{delegation_transfer}
+\input{delegation_challenge}
+\input{delegation_versions}
+\input{delegation_history}
+\input{delegation_explanation}
+\input{delegation_context}
+\input{delegation_appendix}
+\end{document}

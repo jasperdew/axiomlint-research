@@ -1,0 +1,25 @@
+\newpage
+\tagline{INDEPENDENT INPUTS \quad / \quad OPPOSITE RULES}
+\begingroup\setlength{\parskip}{3pt}\setlength{\intextsep}{3pt}
+\heading{8\quad Does the priority belong to this particular rule?}
+After the answer controls passed, we \repo{commit/1555787}{locked a separate test} using public \href{https://docs.pypi.org/api/index-api/}{PyPI release metadata}. Of 48 named projects, 47 had at least eight numeric three-part releases. The package named \texttt{packaging} had none in this format. Four interior anchors per project each received the anchor itself, an older release, a newer one and one other release in random order. Two anchors contrasted older than with at least, and two contrasted newer than with at most. Each pair uses identical inputs and the same shuffled operator menu. These are experimental requirements on published versions. We make no claim about actual dependency policies.
+
+The author saw one specification per context. We measured 188 pairs, 376 specifications and 1,504 answers per checkpoint. A Python version parser executed the selected comparison, checked against numeric tuples. We then held the predictions, bindings and potential outcomes fixed and swapped \emph{only the ranking} between opposite rules. Borrowing a second ranking is a diagnostic intervention with extra information.
+
+\heading{8.1\quad A paired interaction}
+Let $w_1,w_2$ be the two selection distributions and $G_1,G_2$ the two gain vectors. Averaged over both rules, the benefit of using each rule's own ranking instead of the opposite ranking is
+\[
+ D=(w_1-w_2)^\top(G_1-G_2)/8,\qquad
+ |D|\leq \tfrac12\,\mathrm{TV}(w_1,w_2).
+\]
+The bound follows because each coordinate of the gain difference lies in $[-2,2]$. An input-only rule has identical priorities and gives zero interaction. Using the shared distribution $(w_1+w_2)/2$ instead of swapping fully gives exactly $D/2$. This identity makes the one-point criterion against Shared equivalent to a two-point criterion against Opposite.
+
+\tbl{lrrrrrr}{Author & Direct & Own & All & Binding & Flip & TV \\ \midrule
+\rows{versions}}
+\captext{\textbf{Table 12.} Accuracy, exact bindings, frequency of reversing the direct prediction when the truth reverses, and mean selection distance, all in percent. All executes four checks per rule.}
+
+\tbl{lrrr}{Comparator & Llama 3B & Qwen 1.5B & Qwen 0.5B \\ \midrule
+\rows{crossed}}
+\captext{\textbf{Table 13.} Own minus comparator in points, using 20,000 resamples of whole projects. Ideal supplies the intended rule on both sides. Same answer uses the control in Section 7.}
+\input{delegation_cross_result}
+\endgroup

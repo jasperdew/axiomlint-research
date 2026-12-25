@@ -1,0 +1,47 @@
+\newpage
+\tagline{APPENDIX A \quad / \quad EFFECTS AND REPRODUCTION}
+\heading{A.1\quad What changes when we change the comparator?}
+Every point compares the author's own ranking to a replacement ranking on exactly the same direct answers and potential tool results. The top block shows the practical improvement over random allocation. The other two blocks address the source of the ranking signal. Their controls require extra information.
+
+\begin{center}
+\small\textsf{\textcolor{teal}{\rule{6pt}{6pt}\enspace Llama 3B (upper)}\qquad\textcolor{rust}{\rule{6pt}{6pt}\enspace Qwen Coder 1.5B (lower)}}\\[10pt]
+\setlength{\unitlength}{1pt}
+\begin{picture}(385,297)
+\input{tables/route_figure}
+\end{picture}\\[4pt]
+{\small\textsf{Change in final accuracy (percentage points)}}
+\end{center}
+\captext{\textbf{Figure 1.} Squares show paired means. Bars show percentile 95\% intervals from the resampling units defined for each stage. Positive values favor the original author's ranking for the current rule. The stages differ in tasks, selection and clustering. No cross-stage pooled effect is estimated.}
+
+\heading{A.2\quad Reproduction record}
+Thirteen scoring runs produced 12,832 original predictions and 3,208 operation choices. Including secondary prompts, the harness scored 20,968 prompts and 1,725,797 unpadded input tokens. Repeating the first batch of each condition produced no changes of the top candidate, although the largest absolute logit difference was 0.101. This does not guarantee numerical determinism throughout the data.
+
+A fresh checkout reproduced 49 derived files from archived model scores and the two cached transfer source archives. Scalar replay independently checked selection and outcome arithmetic. These checks do not constitute independent model replication. The \art{README.md}{reproduction guide} documents checkpoints, prompts, source snapshots, score files, audit scripts and the order in which the criteria were fixed. The \art{DECISION.md}{decision record} lists unsuccessful as well as successful comparisons.
+\newpage
+\tagline{APPENDIX B \quad / \quad SOURCES}
+\heading{B.1\quad References}
+\begingroup\small
+\setlength{\parskip}{5pt}
+\newcommand{\arxref}[3]{\par\hangindent=12pt\textbf{#1} \source{#2}{#3}. arXiv\kern1pt #2.}
+\newcommand{\aclref}[4]{\par\hangindent=12pt\textbf{#1} \href{https://aclanthology.org/#2/}{#3}. #4.}
+\arxref{Ashuach, T., et al. (2026).}{2604.12373}{Masked by Consensus: Disentangling Privileged Knowledge in LLM Correctness}
+\arxref{Binder, F. J., et al. (2024).}{2410.13787}{Looking Inward: Language Models Can Learn About Themselves by Introspection}
+\arxref{Bouchard, D. (2026).}{2605.06350}{Is Escalation Worth It? On the Depth of LLM Cascades}
+\arxref{Cheng, Y., et al. (2026).}{2605.14038}{Model-Adaptive Tool Necessity Reveals the Knowing-Doing Gap in LLM Tool Use}
+\aclref{Fatahi Bayat, F., P. Pezeshkpour, and E. Hruschka (2026).}{2026.acl-long.1951}{From Proof to Program: Characterizing Tool-Induced Reasoning Hallucinations in Large Language Models}{ACL}
+\arxref{Gao, L., et al. (2022).}{2211.10435}{PAL: Program-aided Language Models}
+\arxref{Jiang, Z., et al. (2023).}{2305.06983}{Active Retrieval Augmented Generation}
+\arxref{Kim, D., et al. (2026).}{2612.18312}{Adaptive-TIR: Mitigating Tool Overuse in Tool-Integrated Reasoning through Latent Knowledge Probing}
+\arxref{Liang, Y., et al. (2026).}{2608.19626}{Auditing and Decomposing Feedback-Driven Evolution in LLM Test Generation under the Oracle Problem}
+\arxref{Mozannar, H., and D. Sontag (2020).}{2006.01862}{Consistent Estimators for Learning to Defer to an Expert}
+\arxref{Mughal, A. H., and M. Bilal (2026).}{2607.05031}{LLM-Based Test Oracles: Source-of-Authority Taxonomy -- A Systematic Literature Review}
+\arxref{Patil, R. (2026).}{2612.20295}{How Language Models Use Tools: A Counterfactual Study}
+\aclref{Ross, H., A. S. Mahabaleshwarkar, and Y. Suhara (2025).}{2025.naacl-long.174}{When2Call: When (not) to Call Tools}{NAACL}
+\arxref{Schick, T., et al. (2023).}{2302.04761}{Toolformer: Language Models Can Teach Themselves to Use Tools}
+\arxref{Sun, C.-E., et al. (2026).}{2605.09252}{LLM Agents Already Know When to Call Tools -- Even Without Reasoning}
+\aclref{Xu, H., et al. (2025).}{2025.emnlp-main.898}{Alignment for Efficient Tool Calling of Large Language Models}{EMNLP}
+\aclref{Xu, R., et al. (2026).}{2026.findings-acl.877}{When to Trust Tools? Adaptive Tool Trust Calibration for Tool-Integrated Math Reasoning}{Findings of ACL}
+\aclref{Zou, W., et al. (2026).}{2026.findings-emnlp.1325}{CoBRA: Learning Tool-Use Boundaries via Counterfactual Margins}{Findings of EMNLP}
+\endgroup
+\vfill
+\captext{arXiv dates refer to the first public version. Publication status can differ from the source consulted. The \art{LITERATURE.md}{literature map} contains search scope, further comparisons and caveats. Data sources are linked in Sections 5, 8 and 9.}

@@ -1,0 +1,25 @@
+\newpage
+\tagline{FALSIFICATION \quad / \quad HOW MUCH DOES THE SCORE REVEAL?}
+\heading{7\quad Could the Boolean answer alone explain the gain?}
+An author might be very likely to answer True. In that case most of its low-margin answers could be False. If the False answers are also frequently wrong, the apparent success of a confidence score might come entirely from which answer it picks. A cheaper policy could then ignore the score magnitude.
+
+We \repo{commit/3d9bf4f}{specified a conditional test} after inspecting the first 192 transfer suites and before observing the remaining 288. We executed it only because the pooled gate passed. Thus this split protects the comparator from fitting on its evaluation outcomes, but the analysis is selected on the pooled result. It cannot provide an independent replication.
+
+\textbf{Keep the answer fixed.} Choose by minimum margin, then randomly select one of the calls in the same suite with the same predicted Boolean as the original selection. For a tied cutoff, average over the possible selected signs. Unlike arbitrary random selection, this policy preserves exactly which answer was singled out. It gives the same choice whenever that answer occurs only once.
+
+Write $w$ for selection probabilities, $q$ for this answer-matched control and $r$ for uniform selection. With gain vector $G$ across the four calls, the edge separates into
+\[
+  (w-r)^\top G/4 =
+  \underbrace{(w-q)^\top G/4}_{\text{within the chosen answer}}
+  +\underbrace{(q-r)^\top G/4}_{\text{between answers}}.
+\]
+We also check the rarer answer, splitting ties uniformly, and a rule estimating gains by domain, number of True predictions and the candidate's Boolean. The learned rule uses first-batch rewards and shrinks group means toward the domain mean with eight pseudo-observations.
+
+\tbl{lrrr}{Comparator & Llama 3B & Qwen 1.5B & Qwen 0.5B \\ \midrule
+\rows{challenge}}
+\captext{\textbf{Table 11.} Second batch alone, 1,152 calls per author. Entries are paired gains in points for margin selection versus each listed rule, except Between, which reports the second term above. The first row equals the sum of the next two before rounding. Intervals use 20,000 paired, panel-stratified suite resamples.}
+
+Both primary authors exceeded each answer-based control by at least one point with positive lower bounds. The measured within-answer effect was positive for the smaller checkpoint but imprecise. Its gain against uniform fell from 2.70 points in batch one to 0.02 in batch two. The small checkpoint's pooled direction alone is weak evidence.
+
+\heading{7.1\quad The explanation still at risk}
+A margin can track something about the input even when the answer itself is fixed. An unusual number might be difficult under many different rules. Our next test holds the actual input string fixed and gives the same author two opposite rules. It asks how much it matters to use the ranking produced for \emph{this} rule rather than the other one.

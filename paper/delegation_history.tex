@@ -1,0 +1,19 @@
+\newpage
+\tagline{FINAL TEST \quad / \quad CROSSING THE AUTHOR AND THE RULE}
+\heading{9\quad Can another model choose just as well?}
+A score may be sensitive to the specification yet capture a difficulty shared by many models. To test author specificity we \repo{commit/1ac1138}{fixed one last experiment} after the version test. We used 48 different projects, taking the earliest recorded file upload date of each release from \href{https://docs.pypi.org/api/json/}{PyPI metadata} and removing duplicate dates. For two anchors per project, we drew two earlier and two later dates. We excluded equality. Each set was scored under before or after and its explicit negation. The same 768 cases went to each primary checkpoint, with balanced truths under every rule. A separate ordinal calculation checked the calendar executor.
+
+\textbf{Intervention.} Keep every answer and tool binding fixed. Select a case using the other checkpoint's margin on the same rule (Peer), the author's own margin on the opposite rule, or both substitutions. A peer can rank a call despite making a different prediction on it. Computing both authors or both rules is diagnostic and would cost extra in deployment.
+
+Let $w_A,w_B$ be the two authors' same-rule selection weights and $G_A,G_B$ their respective gains. The mean advantage of using one's own ranking over the peer's is $(w_A-w_B)^\top(G_A-G_B)/8$ per suite. This symmetric comparison cancels a benefit shared identically by both authors. It need not identify the source of a difference in their gains.
+
+\tbl{lrrrrrrr}{Author & Direct & Random & Opposite & Peer & Own & All & Binding \\ \midrule
+\rows{history_acc}}
+\captext{\textbf{Table 14.} Accuracy (\%) over 768 answers per author and percentage of exact bindings. One execution per suite except Direct (zero) and All (four).}
+
+\tbl{lrrr}{Comparator & Llama 3B & Qwen 1.5B & Joint mean \\ \midrule
+\rows{history}}
+\captext{\textbf{Table 15.} Own minus comparator in points. We resampled 48 whole projects 20,000 times, preserving both models and both instructions. The joint column averages paired effects within each resample. Ideal fixes the operator before comparing rankings.}
+
+\textbf{Criteria.} Each checkpoint must gain one point or more with a positive lower bound over uniform and opposite selection, and improve over direct. Author specificity also requires that same threshold over Peer in both checkpoints and a positive joint lower bound. At a hypothetical project SD of six points, 80\% marginal power would require roughly 2.4 points. The wording, task and treatment of equality changed together.
+\input{delegation_final_result}

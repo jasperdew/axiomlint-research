@@ -1,0 +1,39 @@
+\newpage
+\tagline{PILOT \quad / \quad OUTCOMES}
+\heading{3\quad What changed after intervention?}
+We compared three ways to act on an initial answer. Self-review asks the same checkpoint for a second answer given its proposal. Execution takes the result of Python with either a known correct comparison or one chosen by the author. The primary routing score is the negative absolute logit gap. An alternative asks the model whether a check would help, then selects the highest Yes-minus-No margin or acts on every Yes.
+
+\tbl{lrrrrrr}{& \multicolumn{3}{c}{Llama 3B} & \multicolumn{3}{c}{Qwen 1.5B} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Policy & Acc. & Fixed & Broke & Acc. & Fixed & Broke \\ \midrule
+\rows{policies}}
+\captext{\textbf{Table 2.} Final accuracy (\%) and expected counts per 512 answers. Bound means the intended operator was supplied. Model means the checkpoint selected an operator. Review one uses the margin. Ask one uses the strongest request per function. All Yes has no quota. Random and tied cutoffs use their exact expectations.}
+
+\input{delegation_effects}
+\heading{3.1\quad Did uncertainty add value at fixed cost?}
+\tbl{lrr}{Paired comparison & Llama & Qwen \\ \midrule
+\rows{contrasts}}
+\captext{\textbf{Table 3.} Differences and paired 95\% intervals, in percentage points. The first two rows compare margin routing to uniform checking with the indicated binding. Their difference measures excess targeting of tool errors. The last row uses the explicit request score and model binding. Review uses one second opinion per contract.}
+
+\input{delegation_gate}
+\newpage
+\tagline{MECHANISM AND COST}
+\heading{4\quad How much work did each policy require?}
+The harness measures all potential responses so that we can replay policies on the same calls without imputing what a model would do. For a deployed policy the direct answer is already available. Ranking by margin requires no further generation. The request-based option reads one additional model response per item before any tool binding. Every contract that uses the model-bound executor adds one binding prompt, shared across calls to that function.
+
+\tbl{lrrrrrr}{& \multicolumn{3}{c}{Llama 3B} & \multicolumn{3}{c}{Qwen 1.5B} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Policy & Calls & Prompts & Tokens & Calls & Prompts & Tokens \\ \midrule
+\rows{resource}}
+\captext{\textbf{Table 4.} Python calls, extra model prompts and extra unpadded input tokens, beyond the original 512 prompts. Expected token counts can be fractional when selection ties. The random, first, longest and shortest one-call strategies cost the same as model-bound margin selection.}
+
+\heading{4.1\quad Where can the tool pathway fail?}
+\tbl{lrrrrrrr}{Author & A & B & C & D & Correct & Affected & Still right \\ \midrule
+\rows{binding}}
+\captext{\textbf{Table 5.} Operator choices in 128 prompts, with 32 correct answers at each position. Correct counts exact bindings. Affected counts individual inputs exposed to an incorrect binding. Still right counts how many of those calls nevertheless returned the correct Boolean.}
+
+\input{delegation_mechanism}
+\heading{4.2\quad What if operator binding improved?}
+Suppose an external mechanism independently supplies the correct operator on a fraction $p$ of functions without changing the routing scores. If $R$ denotes the observed targeting edge with model binding and $I$ the edge with a correct binding, the expected edge is $(1-p)R+pI$. This calculation follows from averaging the two interventions. It assumes random repair and says nothing about the feasibility or cost of detecting a wrong binding.
+
+\input{delegation_sensitivity}

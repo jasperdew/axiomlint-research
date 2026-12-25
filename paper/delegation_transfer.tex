@@ -1,0 +1,41 @@
+\newpage
+\tagline{TRANSFER \quad / \quad THREE NEW TASK FAMILIES}
+\heading{5\quad Does the pilot survive a change of task?}
+The \repo{commit/510cf75}{transfer design} specified 480 suites with four calls each, or 1,920 answers per model. The same inputs went to both pilot authors and Qwen2.5-Coder 0.5B Instruct. The latter was held out from the routing study. We had seen it in earlier work. It shares a family with one primary author. The design holds the quota and method fixed.
+
+\textbf{Three equal panels.} We sampled 640 distinct source strings from the \href{https://www.unicode.org/Public/15.0.0/ucd/NormalizationTest.txt}{Unicode 15 conformance file}, checking whether a form leaves a string unchanged. We compared Python normalization with published columns. We sampled 640 distinct \href{https://github.com/python/cpython/tree/v3.12.0}{CPython paths} and applied literal prefix, suffix, inclusion or exclusion rules derived from a path in each suite. We also generated 640 date calls around calendar anchors. Explicit character comparisons and a separate Gregorian ordinal supplied the latter two references. We kept constant suites. All correctly bound checks agreed with the references.
+
+\textbf{Decision.} We allowed a single futility look after 192 suites, with no early success. The initial edges over uniform were $+1.99$, $+2.31$ and $+2.70$ points in table order. The \art{transfer/LOCK.md}{stopping rule} called for the remaining 288 suites. The pooled primary criterion required a positive gain over direct, at least one point over each of five controls and a positive paired lower 95\% bound against each, for both primary authors. We also required positive direction over uniform in two panels per primary and overall in the smaller checkpoint, with matching attempts and binding prompts.
+
+\tbl{lrrrrrrr}{Author & Direct & Review & Uniform & Target & All & Fixed & Broke \\ \midrule
+\rows{transfer}}
+\captext{\textbf{Table 6.} Accuracy (\%) over all 1,920 answers per author. Review and Target select the smallest margin. Counts refer to Target. All executes four checks per suite.}
+
+\heading{5.1\quad Did other inexpensive choices do as well?}
+\tbl{lrrr}{Comparator & Llama 3B & Qwen 1.5B & Qwen 0.5B \\ \midrule
+\rows{transfer_gaps}}
+\captext{\textbf{Table 7.} Target minus comparator in points. We used 20,000 paired suite resamples within panels. Call-only ranks expected gains using a ridge regression fitted to pilot rewards and character counts. The first five comparators each spend one execution and one binding prompt per suite. Review spends one inference. Direct spends neither.}
+\input{delegation_verdict}
+
+\newpage
+\tagline{TRANSFER \quad / \quad DIAGNOSTICS}
+\heading{6\quad Difficulty, translation and prompt sensitivity}
+The question is whether choosing by margin still helps once Python must act on the author's own interpretation. Tool errors matter through their \emph{concentration} on the selected items. A binding can be wrong for an entire suite yet affect only some calls.
+
+\tbl{lrrrrrr}{Author & Unicode & Paths & Dates & Ideal & Excess & Failure \\ \midrule
+\rows{panels}}
+\captext{\textbf{Table 8.} Targeting gains over uniform in points by domain. The last three columns pool all domains. Ideal supplies the intended operation. Excess is the extra tool error targeted, equal to Ideal minus the observed pooled edge. Failure gives the expected edge if one in ten attempts independently returns no result, retaining the original answer.}
+
+\input{delegation_domains}
+\heading{6.1\quad Swapping two words}
+For the first quarter of each phase in each domain we reversed the order of True and False in the instruction, leaving the labels and their scoring unchanged. We recomputed both the direct choice and the route. Results concern the same 120 suites in each condition. This check captures sensitivity to one perturbation only.
+
+\tbl{lrrrr}{Author & Original edge & Reversed edge & Answer flips & Route change \\ \midrule
+\rows{reverse}}
+\captext{\textbf{Table 9.} Gains over uniform in points on matched subsets. Answer flips are percentages of 480 calls. Route change is the mean total variation distance between the two selection distributions, expressed as a percentage.}
+\input{delegation_perturbation}
+
+\heading{6.2\quad Work and translation quality}
+\tbl{lrrrrrr}{Author & Prompts & Bind tokens & Review tokens & Unicode & Paths & Dates \\ \midrule
+\rows{transfer_cost}}
+\captext{\textbf{Table 10.} Additional prompts per strategy and total extra input tokens for binding versus self-review. The last three columns report exact binding accuracy (\%). The one-call execution policies used the same 480 bindings and 480 attempts per author. All used 1,920 attempts and the same bindings.}

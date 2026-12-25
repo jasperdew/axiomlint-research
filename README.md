@@ -2,6 +2,14 @@
 
 Which AI-generated test expectations deserve a human review first?
 
+## When does a Python check help? · 25 December 2026
+
+[English manuscript](paper/delegation.pdf) · [LaTeX](paper/delegation.tex) · [Decisions and limitations](delegation/DECISION.md) · [Protocols, code and data](delegation/README.md) · [Literature](delegation/LITERATURE.md)
+
+**What matters most is which rule is being checked.** With one Python execution per four answers, ranking by the model's smallest output margin improved accuracy by 1.73 points for Llama 3B and 2.38 for Qwen Coder 1.5B over random checking on 480 new suites. The smaller model was inconclusive. The two primary models also performed better using the current rule's priorities than the opposite rule's priorities on identical published versions and on a separate set of upload dates.
+
+**Can another model choose just as well?** On 48 held-out project histories Llama gained 4.04 points using its own priorities over Qwen's. Qwen's own advantage was −0.65 points with an interval spanning zero. The prespecified claim of an advantage for each author failed. A structural check shows why good targeting can coexist with an unreliable executable translation. This is a controlled test of binary expectations, with no inference to autonomous tool use or real defect detection.
+
 ## Can model outputs explain a review gain? · 25 December 2026
 
 [Research paper](paper/attribution.pdf) · [LaTeX](paper/attribution.tex) · [Reproduction and audit tool](attribution/README.md) · [Frozen main protocol](attribution/PROTOCOL.md) · [Gemma follow-up](attribution/POLARITY_PLAN.md)

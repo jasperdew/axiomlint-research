@@ -1,0 +1,29 @@
+\newpage
+\tagline{INTERPRETATION \quad / \quad WHAT THE LAST TEST IDENTIFIES}
+\heading{10\quad How good targeting can coexist with a bad check}
+The final test has an informative restriction. We excluded equality, so the four menu options collapse into two possible behaviors. Older than and at most agree on every call, as do newer than and at least. A binding can therefore implement the right direction for all four calls or reverse every one. It cannot fail selectively on only some dates in a suite. This structural observation was made after scoring. It explains an exact equality in Table 15 and does not change any decision.
+
+\textbf{Cancellation.} Suppose the tool error indicator is constant within a suite, $u_i=c$. Take any two one-check policies $w$ and $v$. Because their weights each sum to one,
+\[
+ \operatorname{Acc}(w)-\operatorname{Acc}(v)
+ = \tfrac14\sum_i(w_i-v_i)(e_i-c)
+ = \tfrac14\sum_i(w_i-v_i)e_i .
+\]
+Thus every equal-quota comparison here has the same value it would have with a perfect operation. This holds even when the tool reverses the whole suite. It need not hold on the version task, where equality occurs, or if the number of checks varies across suites. The \art{history/invariance.py}{structural audit} checks all four operations under every rule, as well as equality of the reported point estimates and interval endpoints.
+
+\heading{10.1\quad The consequences of executing more often}
+\tbl{lrrrrrr}{& \multicolumn{3}{c}{Llama 3B} & \multicolumn{3}{c}{Qwen 1.5B} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Policy & Fix & Break & Net & Fix & Break & Net \\ \midrule
+Uniform & 28.25 & 24.50 & 3.75 & 80 & 4 & 76 \\
+Own & 57 & 17 & 40 & 105 & 3 & 102 \\
+All & 113 & 98 & 15 & 320 & 16 & 304 \\
+}
+\captext{\textbf{Table 16.} Counts out of 768 date answers per checkpoint. Uniform is the exact expectation. All uses four times the execution budget.}
+
+Llama reversed the direction on 34 of 192 suites and Qwen on six. Selecting one input exposed 34 and six calls respectively to an incorrect tool result. Checking everything raised those counts to 136 and 24. Exact binding accuracy in Table 14 is lower than direction accuracy because it also penalizes a wrong choice of inclusivity.
+
+For Llama, targeted checking beat checking everything by 3.26 points on this sample, with a paired interval of $[-0.39,7.03]$. This is inconclusive. For Qwen, checking everything gained 26.30 points over targeted checking, $[23.44,28.91]$. The same deployment choice can have very different consequences.
+
+\heading{10.2\quad What we can defend}
+Across both crossed panels, the current rule's margin produced a better queue than the opposite rule's margin for both primary authors. On the final panel only Llama clearly preferred its own queue over the other model's. These are behaviors of a fixed controller. No observation here demonstrates that either model knows when to ask for a tool on its own.
