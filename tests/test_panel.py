@@ -72,3 +72,19 @@ class ExternalPanel(unittest.TestCase):
                     self.assertAlmostEqual(
                         float(hits / n), float(record[rule]), places=8
                     )
+
+
+class Tool(unittest.TestCase):
+    def test_blind_plan(self):
+        from followup.queue_cli import plan
+
+        a = read("example")
+        b = [dict(r, gold="irrelevant") for r in a]
+        out, ceiling = plan(a, 2, audit=2, seed=8)
+        self.assertEqual((out, ceiling), plan(b, 2, audit=2, seed=8))
+        self.assertEqual(sum(r["action"] == "audit" for r in out), 2)
+        self.assertEqual(sum(r["action"] == "review" for r in out), 2)
+        self.assertEqual(sum(r["signed_weight"] for r in out), 2)
+        self.assertNotIn("gold", out[0])
+        with self.assertRaises(ValueError):
+            plan(a + a, 2)
