@@ -1,0 +1,23 @@
+{
+  "model": "gemma",
+  "split": "dev",
+  "rows": 239,
+  "tokens": 39199,
+  "choices": [
+    [
+      6288,
+      8450
+    ]
+  ],
+  "dtype": "mlx.core.float16",
+  "max_repeat_diff": 0.0,
+  "repeats": 24,
+  "ties": {
+    "base": 0,
+    "blind": 0,
+    "reword": 0
+  },
+  "peak_bytes": 1671898059,
+  "seconds": 50.66,
+  "hardware": "Apple M1 Pro"
+}

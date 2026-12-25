@@ -1,0 +1,12 @@
+[
+  "```python\nassert f(-7) == True\nassert f(13) == False\nassert f(-10000) == True\nassert f(10000) == False\n```",
+  "```python\nassert f(3) == True\nassert f(4) == False\nassert f(9) == True\nassert f(10) == False\n```",
+  "```python\nassert f(100) == True\nassert f(12) == False\nassert f(1234) == False\nassert f(10000) == False\n```",
+  "```python\nassert f(1234) == True\nassert f(5678) == False\nassert f(-9012) == True\nassert f(3456) == True\n```",
+  "```python\nassert f(1) == True\nassert f(2) == True\nassert f(3) == False\nassert f(16) == True\n```",
+  "```python\nassert f(7) == True\nassert f(8) == True\nassert f(-7) == True\nassert f(-8) == True\n```",
+  "```python\ndef f(x):\n    if x <= 0:\n        return False\n    if x % 4 != 0:\n        return False\n    if x % 100 != 0:\n        return True\n    if x % 400 != 0:\n        return False\n    return True\n\nassert f(2000) == True\nassert f(1900) == False\nassert f(4) == True\nassert f(100) == False\n```",
+  "```python\nassert f(10) == True\nassert f(15) == True\nassert f(-10) == True\nassert f(0) == False\n```",
+  "```python\nassert f(1) == True\nassert f(10) == False\nassert f(-1) == True\nassert f(0) == False\n```",
+  "```python\nassert f(12321) == True\nassert f(12345) == False\nassert f(98765) == True\nassert f(54321) == True\n```"
+]
