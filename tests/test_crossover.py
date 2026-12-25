@@ -1,0 +1,63 @@
+import unittest
+
+import numpy as np
+import pandas as pd
+
+from crossover.analysis import fill, intervention, policies
+from crossover.design import match, priority, seats, top
+from crossover.models import MODELS, P
+from followup.mechanism import hybrid
+
+
+class Crossover(unittest.TestCase):
+    def test_fill_matches_hypergeometric(self):
+        rng = np.random.default_rng(108)
+        a, b = rng.integers(-2, 3, (2, 96, 8))
+        ref = [hybrid(np.repeat([0, 1], 4), x, y, 2) for x, y in zip(a, b)]
+        np.testing.assert_allclose(fill(a, b), ref, atol=1e-12)
+        np.testing.assert_allclose(fill(a, a), top(a, 2), atol=1e-12)
+
+    def test_crossover_negative_controls(self):
+        rng = np.random.default_rng(199)
+        x = rng.normal(size=(28, 4))
+        z = rng.normal(size=(30, 4))
+        for rule in ("local", "signed"):
+            p = seats(x, z, rule)
+            np.testing.assert_allclose(p, seats(-x, -z, rule))
+            q = seats(x, z, rule, True)
+            np.testing.assert_allclose(q, np.broadcast_to(q[:, 0:1], q.shape))
+        self.assertTrue(
+            (seats(x, z, "signed") >= seats(x, abs(z), "signed") - 1e-9).all()
+        )
+        np.testing.assert_allclose(seats(x, z, "local"), seats(x, abs(z), "local"))
+
+    def test_degenerate_bank_and_caliper(self):
+        self.assertEqual(len(match(np.ones((8, 4)))[0]), 0)
+        bank = np.array([[1, 1, 1, 1], [-1, 1, 1, 1], [9, 9, 9, 9], [-8, 1, 1, 1]])
+        u, m, d = match(bank)
+        self.assertEqual(list(u), [0])
+        self.assertEqual(list(m), [1])
+        self.assertEqual(list(d), [0.0])
+
+    def test_integrated_fixture(self):
+        rng = np.random.default_rng(55)
+        bank = np.vstack([np.ones((20, 4)), np.tile([1, 1, -1, 1], (20, 1))])
+        x = rng.normal(size=(16, 4))
+        err = rng.random(x.shape) > 0.5
+        meta = pd.DataFrame(
+            {"task": range(16), "cluster": np.arange(16) // 4, "domain": "a"}
+        )
+        r, *_ = intervention(meta, x, err, bank, "test", "fixture")
+        self.assertAlmostEqual(r["fixed_shift"], 0)
+        g = policies(x, err, rng.random(x.shape), np.arange(16).reshape(-1, 2))
+        np.testing.assert_allclose(g.delta, g.allocation + g.ranking)
+        np.testing.assert_allclose(
+            g.quota_local,
+            ((top(priority(x, "local"), 1) * err).sum(1)).reshape(-1, 2).mean(1),
+        )
+
+    def test_pinned_ids(self):
+        for model in MODELS:
+            d = pd.read_csv(P / f"bank_{model}.csv")
+            self.assertEqual(d.uid.nunique(), 576)
+            self.assertTrue(np.isfinite(d.score).all())

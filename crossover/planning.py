@@ -5,7 +5,7 @@ from statistics import NormalDist
 import numpy as np
 import pandas as pd
 
-from crossover.design import tasks, match
+from crossover.design import match, tasks
 from crossover.models import P
 
 
