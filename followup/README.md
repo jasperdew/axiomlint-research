@@ -2,6 +2,8 @@
 
 [Paper](../paper/verification.pdf) · [Development protocol](PROTOCOL.md) · [Frozen panel](VALIDATION.md) · [Literature](LITERATURE.md) · [Human study design](review/README.md)
 
+[Post-paper analysis of why models differed](MECHANISM.md) separates how many slots a function receives from which examples are selected within it. This is exploratory.
+
 ## Reading the evidence
 
 The two new authors had different outcomes on the **same 11 eligible packages**. The precommitted replication rule failed. Equal-package signed minus local precision was +15.15 pp on Llama and −9.09 pp on Gemma. Four and one packages had nonzero differences. Removing ubelt yielded +6.67 and 0 pp. The only positive Llama hit on ubelt was a documented importability example that may depend on the environment. The two authors do not provide two independent samples of projects. A zero ceiling means the queues have identical inclusion probabilities, even when both miss most errors.
@@ -55,6 +57,7 @@ python -m followup.audit
 python -m followup.transfer
 python -m followup.pair_check
 python -m followup.precision_audit
+python -m followup.mechanism
 python -m followup.tables
 python -m followup.verify
 tectonic paper/verification.tex
