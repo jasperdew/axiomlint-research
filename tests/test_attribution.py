@@ -165,3 +165,27 @@ class ExactAudit(unittest.TestCase):
         self.assertFalse(
             advise("llama", x.ravel(), "10110000")["localization_dominant"]
         )
+
+
+class Polarity(unittest.TestCase):
+    def test_intervention_is_only_mapping_and_order(self):
+        from attribution.polarity import inputs
+
+        a = inputs("normal")
+        b = inputs("inverse")
+        self.assertEqual(len(a), 768)
+        for u, v in zip(a, b, strict=True):
+            self.assertEqual(u["uid"], v["uid"])
+            self.assertEqual(u["call"], v["call"])
+            for k in ("first", "last"):
+                self.assertEqual(
+                    u[k]
+                    .replace("True", "@")
+                    .replace("False", "True")
+                    .replace("@", "False"),
+                    v[k],
+                )
+            self.assertEqual(
+                sorted(u["first"].rstrip(".").split(". ")),
+                sorted(u["last"].rstrip(".").split(". ")),
+            )
