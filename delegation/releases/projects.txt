@@ -1,0 +1,6 @@
+numpy scipy pandas matplotlib seaborn plotly bokeh altair
+requests urllib3 httpx aiohttp flask django fastapi starlette
+pytest hypothesis coverage tox black ruff mypy pylint
+setuptools pip wheel packaging virtualenv build twine poetry
+sphinx jinja2 rich click typer pydantic pillow imageio
+sqlalchemy redis celery boto3 botocore attrs networkx sympy
