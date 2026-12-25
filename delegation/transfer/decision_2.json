@@ -1,0 +1,23 @@
+{
+  "stop": false,
+  "decision": "replicate",
+  "criteria": {
+    "llama_random": true,
+    "llama_first": true,
+    "llama_long": true,
+    "llama_short": true,
+    "llama_ridge": true,
+    "llama_gain": true,
+    "llama_panels": true,
+    "llama_matched": true,
+    "q15_random": true,
+    "q15_first": true,
+    "q15_long": true,
+    "q15_short": true,
+    "q15_ridge": true,
+    "q15_gain": true,
+    "q15_panels": true,
+    "q15_matched": true,
+    "holdout": true
+  }
+}
