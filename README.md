@@ -2,6 +2,22 @@
 
 Which AI-generated test expectations deserve a human review first?
 
+## Transfer study · 25 December 2026
+
+[English manuscript](paper/verification.pdf) · [LaTeX](paper/verification.tex) · [Reproduction and limitations](followup/README.md) · [Frozen protocol](followup/VALIDATION.md) · [Literature](followup/LITERATURE.md)
+
+**Signed centering did not meet the replication criterion.** At a quarter-budget within 11 held-out Python packages, mean precision relative to local uncertainty changed by +15.2 percentage points on Llama 3.2 3B and −9.1 on Gemma 3 1B. A single review in one package changed both estimates substantially. An error predictor trained on development data did not reliably beat raw margin when routing remaining assertions for independent checks. Full peer replacement sometimes introduced more errors than it removed.
+
+Try the label-free queue and independent random audit with a synthetic score file. No model or network is needed.
+
+```bash
+python3 -m followup.queue_cli followup/example.csv -k 2 --audit 2 --seed 108
+```
+
+The [reviewer study](followup/review/README.md) is a design with synthetic assignments only. No person-hour benefit or production safety is claimed.
+
+## Original pilot
+
 This repository measures how well two small code assistants identify mistakes in their own Boolean test predictions. It includes a review-queue demo, numerical outputs from 11,116 constrained model decisions, a separate check on 359 historical Java edits, and a working paper.
 
 [Read the paper](paper/Paper-4-AxiomLint.md) · [PDF](paper/Paper-4-AxiomLint.pdf) · [Methods and sources](METHODS.md) · [Study log](paper/plan.md)

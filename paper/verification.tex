@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref,fancyhdr,microtype}
+\definecolor{ink}{HTML}{183448}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{rust}{HTML}{AD421E}
+\definecolor{light}{HTML}{CAD6DA}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={When does a model's review queue reveal its own errors?}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{teal}\textsf{AXIOMLINT\enspace /\enspace SOFTWARE TESTING}}
+\rhead{\small\color{ink}\textsf{Research draft\quad 25 December 2026}}
+\rfoot{\small\color{ink}\thepage}
+\lfoot{\small\color{ink}Boolean test expectations and selective verification}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\tagline}[1]{{\small\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\captext}[1]{\par{\small\color{ink}#1}\par}
+\newcommand{\source}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/jasperdew/axiomlint-research/#1}{#2}}
+\newcommand{\rows}[1]{\csname @@input\endcsname tables/#1.tex }
+\newcommand{\tbl}[2]{\begin{center}\small\renewcommand{\arraystretch}{1.1}\begin{tabular}{#1}\toprule #2 \bottomrule\end{tabular}\end{center}}
+\raggedbottom
+\begin{document}
+\tagline{EMPIRICAL STUDY \quad / \quad WORKING PAPER}
+{\fontsize{25}{29}\selectfont\bfseries\color{ink}When does a model's review queue\\ reveal its own errors?\par}
+{\large A paired study of Boolean expectations across Python packages\par}
+\vspace{4pt}
+\textbf{Abstract.}
+A model can give the same answer to every test of a function while assigning the answers different scores. Does the direction of those scores help identify wrong expectations beyond local uncertainty?
+We decompose a signed review score into local uncertainty and a penalty for evidence supporting the opposite prediction. We then compare their review queues under a fixed budget. After development on 239 examples, we screened 101 held-out packages and obtained 129 eligible examples in 11 packages. With equal package weights, signed centering improved review precision by 15.2 percentage points for Llama 3.2 3B and reduced it by 9.1 for Gemma 3 1B. One package with an environment-dependent example had substantial leverage. The prespecified replication criterion failed. A learned model for escalating residual risk also failed to reliably beat raw uncertainty. We distinguish useful prioritization from evidence that the unreviewed expectations are safe.
+
+\heading{1\quad The review decision}
+Consider a developer who asks a model for the expected result of each call in a regression suite. The developer can verify only one quarter against the requirement. A wrong expectation can conceal a fault or reject correct behavior. It is the proposed expectation, rather than a line in the implementation, that this study seeks to locate.
+
+Three questions require different evidence. Can the author rank its errors? Can it anticipate when its ranking will fail? How many errors can remain after a second check? We study all three using fixed calls, then test the first on complete model-generated assertions. We use published examples as independent labels in the limited sense that their authors supplied them before our measurements. They may have entered model training.
+
+\tbl{lrrrr}{Model & Local (\%) & Signed (\%) & Gain, pp [95\% interval] & Ceiling, pp \\ \midrule
+\rows{primary}}
+\captext{\textbf{Table 1.} Held-out package means. The ceiling is the mean largest possible absolute gain given the two queues, before looking at labels. Intervals resample packages.}
+
+The distinction matters in practice. For Llama, only four packages changed realized precision. For Gemma, the direction depended on one package. The package bootstrap alone gives an optimistic impression of the strength of the evidence. Section 3 examines this sensitivity.
+
+\vfill
+\captext{\textit{Status.} AI-assisted research draft for independent review. No human performance data or production defect counts. \repo{tree/main}{Code, measurements and protocols}.}
+\newpage
+\tagline{METHODS}
+\heading{2\quad What direction contributes}
+Let $s_i$ be the logit for \texttt{ True} minus that for \texttt{ False} after the assertion prefix. Write $a_i=+1$ for $s_i>0$ and $-1$ otherwise, and $e_i$ for disagreement with the documented label. Bars average tests of one function. Larger scores take priority. For a singleton, all three rules use raw uncertainty.
+\[
+ R_i=-|s_i|,\qquad L_i=\overline{|s|}-|s_i|,\qquad S_i=a_i(\bar s-s_i).
+\]
+\textbf{An exact penalty.} Since $a_i s_i=|s_i|$, in a suite of size $m\ge 2$,
+\[
+  L_i-S_i=\frac{1}{m}\sum_j(|s_j|-a_i s_j)
+  =\frac{2}{m}\sum_{j:a_j\ne a_i}|s_j|.
+\]
+Thus $S$ can only lower the local score. It preserves within-class order. If predictions agree throughout a suite the two rules coincide. With two opposite predictions the signed scores tie at $-(|s_1|+|s_2|)/2$, even when confidence differs sharply. Suppressing one candidate can promote an unrelated function through the package cutoff.
+
+\textbf{A label-free limit.} Let $w_i^S,w_i^L$ be selection probabilities for the top $k$ reviews, splitting residual capacity equally across a cutoff tie. Both sum to $k$. With $d_i=w_i^S-w_i^L$ the precision difference obeys
+\[
+ |\Delta|=\left|k^{-1}\sum_i d_i e_i\right|\le (2k)^{-1}\sum_i|d_i|=B.
+\]
+The positive and negative masses are equal, and assigning errors exactly to positive entries attains the upper bound. This is total variation between normalized queues. A low $B$ rules out a large gain on this batch. Even $B=0$ permits every prediction to be wrong.
+
+\heading{2.1\quad Reassessing the historical comparison}
+\tbl{llrrrrr}{Author & Corpus & $k$ & Raw & Local & Signed & Signed $-$ local, pp \\ \midrule
+\rows{pilot}}
+\captext{\textbf{Table 2.} Pilot hits on 348 MBPP and 237 HumanEval tests. Intervals use 10,000 paired function resamples. This comparison followed inspection of pilot outcomes.}
+
+The original 141 functions all contained both labels. On MBPP, Qwen2.5-Coder 0.5B predicted the same value throughout 95 of 116 suites. SmolLM2 360M did so on 90. For Qwen the apparent gain of 21 hits over raw margin shrinks to seven over local uncertainty. Predictions also depend on prompt order. Swapping the displayed answers changed 222 of 348 Qwen decisions. With the contract removed, its within-function concordance was still 66.4\%, versus 78.9\% with the contract. Averaging the original and logically reversed rankings gave 53.9\%. Input patterns and prompt bias remain plausible explanations.
+\newpage
+\tagline{PROSPECTIVE TRANSFER}
+\heading{3\quad Testing on a fixed package panel}
+\textbf{Sampling.} We fixed the two new model families in \repo{commit/57408b0}{the development protocol} and the source digests, code, sample frame and decision rule in \repo{commit/2784596}{the validation protocol} before extracting held-out outcomes. These Git records establish analysis order within this project. They are neither external registration nor independent replication. Package versions were selected by availability, without sampling from a population registry.
+
+We parsed public top-level Python function docstrings. An eligible example directly called that function with literal arguments and displayed a Boolean. We provided the name, positional argument names and first prose paragraph, renaming the call to \texttt{f}. No implementation was provided. The extractor deduplicated by function name and normalized call, including against development. It retained complete functions in digest order until reaching 16 examples per package or exhausting them. Of 1,182 Boolean examples in parsed validation docstrings, 917 failed filters, 21 were duplicates and 102 exceeded the sampling cap. File and docstring parse failures are separate. Eighteen packages yielded 142 examples from 64 functions. Eleven had at least four examples, giving 28 reviews across 129 cases.
+
+\textbf{Decision rule.} For each package of size $n$, $k=\lfloor n/4\rfloor$. Average paired precision differences equally over packages. Require a gain of at least five points for Llama, a positive lower percentile bound from 20,000 paired package draws and positive direction for Gemma. We retained the original sample after observing low yield.
+
+\begin{center}\rows{projects}\end{center}
+\captext{\textbf{Figure 1.} Signed minus local precision in points. \textcolor{teal}{Upper dots show Llama}, \textcolor{rust}{lower dots Gemma}. The column marked $k$ gives the review budget.}
+
+\textbf{A fragile improvement.} Under a post hoc symmetric sign-flip null, four nonzero Llama differences all favoring signed yield two-sided $p=2/16=0.125$. This explains why the positive bootstrap bound merits caution. In \texttt{ubelt}, a single review changed both outcomes. Llama's gain depended on an importability check whose correct result depends on the environment. Removing that package reduces the differences to $+6.7$ and $0.0$ points. Keeping only packages with at least two reviews gives $+9.5$ and $0.0$. Neither analysis rescues replication.
+\newpage
+\tagline{BASELINES AND GENERATION}
+\heading{4\quad Can simpler policies do as well?}
+\tbl{lrrr}{Policy & Llama (\%) & Gemma (\%) & Extra calls per package \\ \midrule
+\rows{policies}}
+\captext{\textbf{Table 3.} Mean package precision. Each extra call scores one assertion. Peer and reworded support rank evidence against the original prediction. Input-only centering uses the author's original choice but removes the specification from rescoring.}
+
+Round robin selects the weakest margin from each function before considering second choices. Its differences from raw uncertainty were $+4.1$ points for Llama and $+0.5$ for Gemma. A halfway average achieved 74.2\% for Llama but only 61.1\% for Gemma. These are exploratory comparisons. A peer can help in one direction and hurt in the other. The uncentered peer score ranked Gemma's errors at 86.8\% precision but Llama's at 23.2\%. Calling both models doubles the number of predictions and changes the compute cost.
+
+\textbf{Composition.} The 129 eligible cases include 27 singletons, 19 tests in homogeneous suites and 83 in mixed suites. Llama's signed versus local hit counts were 0.5 versus 0, 4 versus 4 and 14 versus 11, respectively. For Gemma they were 0 versus 0, 5 versus 5 and 11 versus 12. These pooled counts reflect allocation across strata. They do not estimate causal effects of label mix.
+
+\heading{4.1\quad Complete model-authored assertions}
+\tbl{lrrrrrrrrr}{Author & Slots & Format & Domain & Valid & Errors & $k$ & Support & Local & Signed \\ \midrule
+\rows{generation}}
+\captext{\textbf{Table 4.} Ten integer contracts, four requested statements each. The last three columns count expected hits. Valid means structurally admissible, including incorrect answers.}
+
+We greedily decoded up to 112 tokens per contract. The first four nonempty, non-fence lines define slots. One Llama response began with an implementation and lost four slots despite later assertions. We used an AST whitelist and independent predicates without running generated code. No duplicate, missing, non-Boolean or unscorable slots remained under this parsing order. A fresh constrained score measures support for the written answer, which can differ from its own sign. We review lowest support first. Signed centering found fewer errors than this baseline for Llama and fewer than random expectation (2.89) for Gemma. These small constructed contracts do not establish repository-level performance.
+\newpage
+\tagline{SELECTIVE VERIFICATION}
+\heading{5\quad Predicting failure and routing missed errors}
+A poor first review means its expected hit is below the within-function error rate. We fit separate standardized logistic models on development data, using suite size, consensus, population standard deviation of scores, maximum leave-one-neighbor change (zero below size three), average absolute margin and the top-two signed gap. A second fit adds answer changes under a reworded instruction. We used $L_2$ regularization with $C=1$ throughout.
+
+\tbl{lrr}{Failure predictor & Llama AUROC & Gemma AUROC \\ \midrule
+\rows{predict}}
+\captext{\textbf{Table 5.} Across 34 non-singletons, 3 Llama and 7 Gemma failures. We keep 17,638 and 19,989 of 20,000 package bootstrap draws containing both classes. Intervals are conditional on this choice. No multiplicity adjustment.}
+
+No learned predictor clears the prespecified lower bound of 0.5. Dispersion is promising for Gemma alone. This target misses catastrophic shared errors. All answers were wrong on six Llama and eight Gemma suites, making a below-random first choice impossible. Restricting post hoc to suites with both correct and incorrect answers gives static AUROC 0.588 and 0.411. Removing one neighbor while fixing the target changed its top-one selection probability for 28 of 84 Llama and 23 of 84 Gemma targets in suites of at least three. This changes priorities without changing the model answer.
+
+\heading{5.1\quad What to check next}
+After $k$ signed reviews per package, we used another $k$ checks on the remainder. Digest order resolves ties for disjoint decisions. A separate development-only logistic model estimates individual errors from the three scores, dispersion, consensus, neighbor sensitivity, prediction and suite size. A trusted lookup resolves an error perfectly by assumption. Blind peer replacement instead adopts the other model's answer.
+
+\tbl{llrrrrrr}{Author & Policy & Calls & Found & Clean & Missed & Peer net & Harm \\ \midrule
+\rows{routes}}
+\captext{\textbf{Table 6.} Pooled counts on 101 remaining items per author. Clean counts unnecessary lookups. Peer net is errors removed minus errors introduced, with harm counting introductions. The All policy checks every item. Uniform selection at 28 calls matches randomized full checks in expectation within package.}
+
+\newpage
+\tagline{EVIDENCE AND LIMITS}
+\heading{5.2\quad Does escalation help?}
+Learned minus raw lookup precision averaged $+2.6$ points $[-5.0,10.9]$ and $-13.6$ $[-36.4,0.0]$ over packages. Checking every Llama answer left after triage with Gemma and adopting it would introduce 24 errors and remove three. A second model provides no general guarantee.
+
+\textbf{A stricter exploratory target.} After viewing the panel, we asked whether any expected error mass remained after one review per function. This occurred on 20 of 34 Llama and 26 of 34 Gemma suites. Refitting the static model on development for this target yielded AUROC 0.693 and 0.764. Suite size alone reached 0.657 and 0.764. Larger suites simply provide more opportunities to miss an error. On the historical HumanEval data every eligible function retained error mass for both authors, so AUROC was undefined.
+\heading{6\quad What would justify stopping?}
+The primary queue trades off one error against another. It cannot certify unchecked items. As an exploratory alternative, fix the remaining pool of $N$ assertions, sample $m$ uniformly without replacement, and independently adjudicate them. If $x$ are wrong, define
+\[
+ U(x)=\max\{M:\Pr(X\le x\mid X\sim\mathrm{Hypergeom}(N,M,m))\ge .05\}-x .
+\]
+Here $M$ counts errors before this audit. Inverting the lower-tail test yields a conservative one-sided 95\% upper count among the $N-m$ unchecked assertions. For any fixed $M$, failure requires a lower-tail event with probability below .05. This is a fixed-sample statement. It does not cover adaptive peeking, unreliable adjudication, biased selection or simultaneous claims about many projects.
+
+At the second-stage budgets in Table 6, even a clean random sample cannot certify a residual error rate below 20\% in any eligible package. For example, after checking five of sixteen remaining Babel examples, zero observed errors still permits six among eleven. A team needing stronger evidence can expand a prospectively designed audit or check every assertion against an independent authority. The tolerance is a user decision.
+
+\heading{6.1\quad Reference quality and cost}
+A partial cross-check against locally installed libraries covered 38 of the 142 held-out examples. Narrow rules for range membership, normalized paths, hashability and mutating calls covered another 25. All matched the published outputs. Library checks share implementation lineage and rules were written after seeing examples. The other 79 remain unverified. Only 10 expected Llama signed hits and eight Gemma hits fell within this checked subset. Some apparent errors may reflect incomplete arguments, platform state or example-specific defaults. We retained them under the frozen rule.
+
+\textbf{Power.} Development yielded 98 functions in six contributing packages, five eligible. Resampling packages and functions within packages, re-centering the resulting precision differences to a true five-point shift and simulating 5,000 panels per size gave a positive normal-approximation lower limit in 67\% of 30-package and 91\% of 50-package panels. With a true effect at the decision boundary, only about half meet the point threshold even at large sizes. This sensitivity calculation omits the replication requirement, uses few clusters and is not a guarantee of bootstrap power. The observed panel is small.
+
+\textbf{Deployment.} A no-call queue assumes retained logits. A new prompt or peer costs an additional forward pass per scored example. Matching calls leaves model size, tokens and latency unmatched. A planned four-period reviewer experiment balances task packs and method order, with independent adjudication and confirmed errors per person-hour. No participants were recruited. Time savings, false-alert costs for humans and production bug detection remain unmeasured.
+
+\newpage
+\tagline{RELATED WORK AND REPRODUCIBILITY}
+\heading{7\quad Where this comparison fits}
+\source{2102.09690}{Contextual calibration} and \source{2309.17249}{Batch Calibration} already address label bias. \source{2411.08254}{VALTEST} is especially close. It learns validity from token uncertainty, using function-based folds and cross-dataset tests with a retention threshold. Our two-choice margins do not reproduce its richer generation features. Our contribution is a paired decomposition and transfer test under fixed review capacity. We claim no superiority over learned test filters.
+
+\source{2307.16023}{Hossain et al.} and \source{2405.03786}{TOGLL} evaluate oracle generation and fault detection. \source{2608.00884}{Documentation interventions} show why a specification-free control is important. \source{2607.05139}{Konstantinou et al.} and \source{2607.22883}{Zhao et al.} document coupled code and test failures. We omit implementations to remove one dependence channel. \source{2605.02915}{Phalod} likewise finds that self-verification depends on the likelihood baseline.
+
+\source{2604.03922}{ACES} uses held-out test votes to rank programs. \source{2602.10522}{ConVerTest} combines repeated generation and execution. December 2026 work includes \source{2612.05192}{Wen et al.} on execution-based curation and \source{2612.37932}{Taherkhani et al.} on selection during reinforcement learning. Each uses evidence beyond a single retained pair of logits. The \repo{blob/main/followup/LITERATURE.md}{source matrix} details tasks, labels and comparison units. The search was targeted and includes preprints.
+
+\heading{7.1\quad Measurement record}
+We used 4-bit MLX Llama 3.2 3B Instruct and Gemma 3 1B IT on an Apple M1 Pro. Model size determined primary status. Every assertion had a fresh context. We checked the continuation against tokenization of the entire prefix and answer, used float16 outputs with float32 subtraction, and obtained 2,286 scores across three prompts, two splits and two models. All 96 within-batch repeats matched. Different batch shapes produced small numerical shifts. No base score tied at zero. The public manifests pin model revisions, original source archives and derived rows without redistributing package code.
+
+\textbf{Pilot audit.} Reanalysis of 11,116 archived decisions reproduced the stored tables. \rows{replay}
+
+\textbf{Java boundary check.} On 359 archived Defects4J pairs across 17 projects, the pilot gave the fixed candidate the higher review score in 54.3\% and 47.1\% of comparisons. Both models rejected both lines in every pair. Choosing the longer candidate attained 64.9\%. This limited-context result cannot characterize full repair workflows such as \source{2404.15236}{naturalness-based patch ranking}.
+
+\heading{8\quad Conclusion}
+Signed centering changed allocation in predictable ways, but its benefit failed to replicate. The simplest robust practice supported here is to report how much a queue can change, measure the errors left behind and reserve a separate independent check for claims about residual risk.
+\input{references}
+\end{document}

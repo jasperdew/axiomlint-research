@@ -1,3 +1,5 @@
+The [transfer study methods and data dictionary](followup/README.md) cover A1–A6, the frozen package panel, generated tests and independent audit calculations. The historical instructions below concern the pilot.
+
 # Boolean test expectations and patch choices
 
 - Files beginning model_ and smol_ record Qwen2.5-Coder-0.5B-Instruct and SmolLM2-360M-Instruct respectively. These ten files are the inputs for the offline analysis. They contain task or bug IDs, expected Boolean values where relevant, and score differences. They do not contain benchmark source text.
