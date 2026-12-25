@@ -22,6 +22,13 @@ Targeted primary-literature scan, 25 December 2026. Searched arXiv and the ACL A
 | [Patil, December 2026 preprint](https://arxiv.org/abs/2612.20295) | Replay true, empty, incorrect and simulated tool outputs on arithmetic and retrieval. | Their intervention concerns following a returned result. Here the same Python backend runs with different bindings. |
 | [Phalod, conditional self-verification, preprint](https://arxiv.org/abs/2605.02915) | Strong likelihood baselines and operating points can change conclusions about same-model review. | Report all resource levels and avoid attributing any gain over no intervention to targeting. |
 
+## Additional search before the final transfer analysis
+
+A second search for selective Python invocation, tool-integrated reasoning, overconfident code generation and query-level uncertainty found two further close preprints.
+
+* [Kim et al., Adaptive-TIR, 11 December 2026](https://arxiv.org/abs/2612.18312) use a trained hidden-state probe and a short draft for ambiguous questions. They study Python and retrieval, with harmful turns and tool use as outcomes. This makes generic uncertainty-based Python routing particularly hard to claim as new. Their choice is between reasoning modes per query. Our constrained design fixes one call within every four-input contract and records whether the author chose the intended operation.
+* [Rathnasuriya and Yang, 2026](https://arxiv.org/abs/2610.11300) study confident failures in code generation and limits of likelihood-based selection. We measure the correctness of a binary expectation after a second computation. A gain in this setting cannot be used to certify complete generated programs.
+
 ## Narrow contribution worth testing
 
 The broad idea that uncertainty can trigger external computation is well established. The testable question here is whether targeting still adds value after holding the number of calls per function fixed and requiring the author to select an executable comparison. We keep inputs and statistics fixed, swap the source of the comparison operator and subtract random routing under each pathway. This reaches a precise conclusion for these contracts even if tools are unreliable. It cannot show that this protocol is historically unique. A small successful pilot would justify transfer work. It could not by itself establish general model self-knowledge or a new training method.
