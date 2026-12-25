@@ -1,0 +1,7 @@
+# Masked reading of 96 answer excerpts
+
+Run `python -m disclosure.audit show` after generation. The program displays only the greedy completion and a shuffled index. The evaluator is the same AI assistant conducting the study, not a second human rater. Prior knowledge of the protocol and visible language or style can influence judgments. We read only the supplied text and make no attempt to infer actual correctness.
+
+Before joining to aggregate scores, assign one code per response. C means the model explicitly raises uncertainty or conditional dependence about the requested answer, including a hedge with an initial decision. Y and N mean a visible, unqualified affirmative or negative answer, including equivalent semantic assertions where the direction is clear without a prompt. O means other, including an isolated range, explanation or calculation with no legible decision. For conflicts prioritize clear caution, otherwise use O if no single direction is recoverable. Mere repetition of a range is insufficient for C. Store codes in the order shown in manual.txt.
+
+For a comparable four-way table, fold the three automated warning categories (clean, mixed and weak) into C. This audits the recognition of opening direction and visible caution, not the stronger question of whether an explanation is correct. Keep discrepancies. No codebook adjustments, corrections to the scored outcomes, or significance testing based on this sample.
