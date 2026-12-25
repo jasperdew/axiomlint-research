@@ -22,13 +22,24 @@ def main(regenerate):
             dest.mkdir()
             for src in (ROOT / folder).glob("*.py"):
                 shutil.copyfile(src, dest / src.name)
-        for folder in ("delegation/transfer", "delegation/releases", "paper/tables"):
+        for folder in (
+            "delegation/transfer",
+            "delegation/releases",
+            "delegation/history",
+            "paper/tables",
+        ):
             (target / folder).mkdir(parents=True)
         for src in (ROOT / "delegation/transfer").glob("*.py"):
             shutil.copyfile(src, target / "delegation/transfer" / src.name)
         for src in (ROOT / "delegation/releases").glob("*.py"):
             shutil.copyfile(src, target / "delegation/releases" / src.name)
+        for src in (ROOT / "delegation/history").glob("*.py"):
+            shutil.copyfile(src, target / "delegation/history" / src.name)
         inputs = [
+            "delegation/history/projects.txt",
+            "delegation/history/dates.json",
+            "delegation/history/llama.csv",
+            "delegation/history/q15.csv",
             "delegation/releases/projects.txt",
             "delegation/releases/versions.json",
             *[f"delegation/releases/{key}.csv" for key in ("llama", "q15", "q05")],
@@ -102,6 +113,8 @@ def main(regenerate):
             run("transfer.challenge")
         run("releases.evaluate")
         run("releases.verify")
+        run("history.evaluate")
+        run("history.verify")
         checks = 0
         for generated in sorted(target.rglob("*")):
             name = generated.relative_to(target)

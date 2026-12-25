@@ -15,6 +15,7 @@ def main():
     groups = []
     for key in KEYS:
         if key != "q05":
+            groups.append((P / "history" / key, dict(direct=768, binding=192)))
             groups.append(
                 (P / key, dict(direct=512, review=512, request=512, binding=128))
             )
