@@ -61,3 +61,26 @@ class Crossover(unittest.TestCase):
             d = pd.read_csv(P / f"bank_{model}.csv")
             self.assertEqual(d.uid.nunique(), 576)
             self.assertTrue(np.isfinite(d.score).all())
+
+
+class SecondaryChecks(unittest.TestCase):
+    def test_jackknife_counts_internal_edges_once(self):
+        from itertools import combinations
+
+        from crossover.contrasts import leave_one
+
+        labels = np.array([0, 0, 1, 1, 1, 2, 3])
+        pairs = np.array(list(combinations(range(len(labels)), 2)))
+        v = np.arange(len(pairs), dtype=float)
+        expected = [v[(labels[pairs] != k).all(1)].mean() for k in np.unique(labels)]
+        np.testing.assert_allclose(leave_one(v, pairs, labels), expected)
+
+    def test_dual_reference_and_design(self):
+        from crossover.contracts import controlled
+
+        d = pd.DataFrame(controlled())
+        self.assertEqual(len(d), 768)
+        self.assertTrue(d.groupby("task").size().eq(4).all())
+        self.assertTrue(d.groupby("cluster").call.nunique().eq(16).all())
+        self.assertEqual(d.cluster.nunique(), 48)
+        self.assertEqual(d.domain.nunique(), 6)
