@@ -74,6 +74,11 @@ class CPU:
                     mod.config, device=torch.device("cpu")
                 )
                 mod.original_inv_freq = mod.inv_freq
+        if key == "gemma":
+            # Gemma3TextScaledWordEmbedding keeps this scalar outside state_dict.
+            self.model.model.embed_tokens.embed_scale = torch.tensor(
+                cfg["hidden_size"] ** 0.5
+            )
         assert all(not x.is_meta for x in self.model.buffers())
 
     def encode(self, text):
