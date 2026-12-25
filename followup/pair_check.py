@@ -106,7 +106,7 @@ def pairs(model, source):
             )
 
 
-def study(model, source):
+def study(model, source, comparator=None):
     records = []
     for family, variant, scores, labels in pairs(model, source):
         for r in evaluate(scores, labels):
@@ -139,7 +139,8 @@ def study(model, source):
         )
     cols = ["hit", "found", "original", "left"]
     groups = a.groupby(["rule", "family"])[cols].mean()
-    comparator = "original" if source == "validation" else "weakest"
+    if comparator is None:
+        comparator = "original" if source == "validation" else "weakest"
     base = groups.loc[comparator]
     sizes = units.groupby("family").size().loc[base.index].to_numpy()
     n = len(base)
@@ -185,3 +186,15 @@ if __name__ == "__main__":
             print(d.round(3).to_string(index=False))
         if key == "yield":
             print(d[d.rule == "conflict"].round(3).to_string(index=False))
+
+    # Post hoc sensitivity. Switch comparator for each panel without changing the
+    # pool, sampling weights or the actual choices made by any policy.
+    other = []
+    for model, source in panels:
+        comparator = "weakest" if source == "validation" else "original"
+        other.extend(
+            r for r in study(model, source, comparator)[2] if r["rule"] == "conflict"
+        )
+    pd.DataFrame(other).to_csv(
+        P / "pair_sensitivity.csv", index=False, float_format="%.10g"
+    )
