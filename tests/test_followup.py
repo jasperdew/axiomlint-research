@@ -55,3 +55,20 @@ class Checks(unittest.TestCase):
         self.assertIsNone(parse_example(doctest.Example("wrong(1)", "True"), "right"))
         with self.assertRaises(ValueError):
             parse_example(doctest.Example("right(evil())", "True"), "right")
+
+
+class Schedule(unittest.TestCase):
+    def test_balance(self):
+        from followup.review.design import schedule
+        from collections import Counter
+
+        plan = pd.DataFrame(schedule(37, 2))
+        self.assertEqual(len(plan), 128)
+        self.assertTrue((plan.groupby(["pack", "period", "policy"]).size() == 1).all())
+        pairs = Counter()
+        for _, g in plan.groupby("person"):
+            self.assertEqual(g.pack.nunique(), 4)
+            self.assertEqual(g.policy.nunique(), 4)
+            pairs.update(zip(g.policy, g.policy[1:]))
+        self.assertEqual(len(pairs), 12)
+        self.assertEqual(set(pairs.values()), {8})
