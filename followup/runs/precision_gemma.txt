@@ -1,0 +1,7 @@
+gemma 0 4.3
+gemma 96 13.7
+gemma 192 23.0
+gemma 288 32.3
+gemma 384 41.5
+gemma 480 50.8
+elapsed 59.74062022099997

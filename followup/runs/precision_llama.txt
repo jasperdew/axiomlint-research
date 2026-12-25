@@ -1,0 +1,7 @@
+llama 0 13.5
+llama 96 39.9
+llama 192 66.3
+llama 288 87.0
+llama 384 101.8
+llama 480 119.7
+elapsed 133.91930891000004

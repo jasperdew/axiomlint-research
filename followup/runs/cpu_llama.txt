@@ -1,0 +1,15 @@
+loaded llama 2.8.0+cpu 9 6.401941050000005
+context tokens [3082, 3641]
+llama repeat 0.0 torch.bfloat16
+llama 0 0.9
+llama 96 8.1
+llama 192 17.4
+llama 288 33.3
+llama 384 49.7
+llama 480 66.3
+llama done 576 30240 81.9
+dev base 239
+dev opposite 239
+validation base 142
+validation opposite 142
+elapsed 217.555745548

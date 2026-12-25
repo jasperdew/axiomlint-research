@@ -1,0 +1,15 @@
+loaded gemma 2.8.0+cpu 9 2.3878401690000146
+context tokens [6288, 8450]
+gemma repeat 0.5 torch.bfloat16
+gemma 0 0.8
+gemma 96 5.9
+gemma 192 11.2
+gemma 288 16.5
+gemma 384 21.9
+gemma 480 27.3
+gemma done 576 30882 32.3
+dev base 239
+dev opposite 239
+validation base 142
+validation opposite 142
+elapsed 88.08648875100005

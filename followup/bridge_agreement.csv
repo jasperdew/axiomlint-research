@@ -1,0 +1,5 @@
+model,split,n,changed,mae,correlation,original_ties,opposite_ties
+llama,dev,239,2,0.04779027197,0.999685734,4,16
+llama,validation,142,1,0.05342209507,0.9994940114,3,17
+gemma,dev,239,1,0.1963585251,0.9984147511,1,6
+gemma,validation,142,1,0.1259077905,0.9987384468,2,5

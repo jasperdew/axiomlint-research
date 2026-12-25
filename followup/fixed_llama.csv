@@ -1,0 +1,577 @@
+project,task,variant,reverse,item,call,spec,gold,base,tokens
+0,0-0-0,0,0,0,f(-7),"For integer x, return True exactly when x is less than 4. Otherwise return False.",1,1.125,48
+0,0-0-0,0,0,1,f(3),"For integer x, return True exactly when x is less than 4. Otherwise return False.",1,5.25,48
+0,0-0-0,0,0,2,f(-11),"For integer x, return True exactly when x is less than 4. Otherwise return False.",1,0.875,48
+0,0-0-0,0,0,3,f(1),"For integer x, return True exactly when x is less than 4. Otherwise return False.",1,5.875,48
+0,0-0-1,0,1,0,f(-7),"For integer x, return False exactly when x is less than 4. Otherwise return True.",0,-0.375,48
+0,0-0-1,0,1,1,f(3),"For integer x, return False exactly when x is less than 4. Otherwise return True.",0,-4.625,48
+0,0-0-1,0,1,2,f(-11),"For integer x, return False exactly when x is less than 4. Otherwise return True.",0,-0.25,48
+0,0-0-1,0,1,3,f(1),"For integer x, return False exactly when x is less than 4. Otherwise return True.",0,-5.5,48
+0,0-1-0,1,0,0,f(18),"For integer x, return True exactly when x is less than -9. Otherwise return False.",0,-2.25,48
+0,0-1-0,1,0,1,f(3),"For integer x, return True exactly when x is less than -9. Otherwise return False.",0,-5.625,48
+0,0-1-0,1,0,2,f(1),"For integer x, return True exactly when x is less than -9. Otherwise return False.",0,-6.625,48
+0,0-1-0,1,0,3,f(13),"For integer x, return True exactly when x is less than -9. Otherwise return False.",0,-3.25,48
+0,0-1-1,1,1,0,f(18),"For integer x, return False exactly when x is less than -9. Otherwise return True.",1,2.875,48
+0,0-1-1,1,1,1,f(3),"For integer x, return False exactly when x is less than -9. Otherwise return True.",1,3.875,48
+0,0-1-1,1,1,2,f(1),"For integer x, return False exactly when x is less than -9. Otherwise return True.",1,3.375,48
+0,0-1-1,1,1,3,f(13),"For integer x, return False exactly when x is less than -9. Otherwise return True.",1,3.875,48
+0,0-2-0,2,0,0,f(-12),"For integer x, return True exactly when x is less than -6. Otherwise return False.",1,5.0,48
+0,0-2-0,2,0,1,f(-4),"For integer x, return True exactly when x is less than -6. Otherwise return False.",0,-2.25,48
+0,0-2-0,2,0,2,f(18),"For integer x, return True exactly when x is less than -6. Otherwise return False.",0,-2.5,48
+0,0-2-0,2,0,3,f(-3),"For integer x, return True exactly when x is less than -6. Otherwise return False.",0,-2.0,48
+0,0-2-1,2,1,0,f(-12),"For integer x, return False exactly when x is less than -6. Otherwise return True.",0,-2.625,48
+0,0-2-1,2,1,1,f(-4),"For integer x, return False exactly when x is less than -6. Otherwise return True.",1,0.75,48
+0,0-2-1,2,1,2,f(18),"For integer x, return False exactly when x is less than -6. Otherwise return True.",1,2.625,48
+0,0-2-1,2,1,3,f(-3),"For integer x, return False exactly when x is less than -6. Otherwise return True.",1,0.5,48
+1,1-0-0,0,0,0,f(8),"For integer x, return True exactly when x is at least 9. Otherwise return False.",0,-7.75,48
+1,1-0-0,0,0,1,f(-7),"For integer x, return True exactly when x is at least 9. Otherwise return False.",0,-2.375,48
+1,1-0-0,0,0,2,f(-5),"For integer x, return True exactly when x is at least 9. Otherwise return False.",0,-3.375,48
+1,1-0-0,0,0,3,f(17),"For integer x, return True exactly when x is at least 9. Otherwise return False.",1,3.0,48
+1,1-0-1,0,1,0,f(8),"For integer x, return False exactly when x is at least 9. Otherwise return True.",1,6.125,48
+1,1-0-1,0,1,1,f(-7),"For integer x, return False exactly when x is at least 9. Otherwise return True.",1,3.125,48
+1,1-0-1,0,1,2,f(-5),"For integer x, return False exactly when x is at least 9. Otherwise return True.",1,4.125,48
+1,1-0-1,0,1,3,f(17),"For integer x, return False exactly when x is at least 9. Otherwise return True.",0,-8.125,48
+1,1-1-0,1,0,0,f(11),"For integer x, return True exactly when x is at least -1. Otherwise return False.",1,2.875,48
+1,1-1-0,1,0,1,f(2),"For integer x, return True exactly when x is at least -1. Otherwise return False.",1,3.0,48
+1,1-1-0,1,0,2,f(-11),"For integer x, return True exactly when x is at least -1. Otherwise return False.",0,1.625,48
+1,1-1-0,1,0,3,f(-1),"For integer x, return True exactly when x is at least -1. Otherwise return False.",1,2.875,48
+1,1-1-1,1,1,0,f(11),"For integer x, return False exactly when x is at least -1. Otherwise return True.",0,-4.5,48
+1,1-1-1,1,1,1,f(2),"For integer x, return False exactly when x is at least -1. Otherwise return True.",0,-0.5,48
+1,1-1-1,1,1,2,f(-11),"For integer x, return False exactly when x is at least -1. Otherwise return True.",1,0.0,48
+1,1-1-1,1,1,3,f(-1),"For integer x, return False exactly when x is at least -1. Otherwise return True.",0,-8.125,48
+1,1-2-0,2,0,0,f(-8),"For integer x, return True exactly when x is at least -5. Otherwise return False.",0,-0.5,48
+1,1-2-0,2,0,1,f(0),"For integer x, return True exactly when x is at least -5. Otherwise return False.",1,0.875,48
+1,1-2-0,2,0,2,f(12),"For integer x, return True exactly when x is at least -5. Otherwise return False.",1,3.5,48
+1,1-2-0,2,0,3,f(-5),"For integer x, return True exactly when x is at least -5. Otherwise return False.",1,6.375,48
+1,1-2-1,2,1,0,f(-8),"For integer x, return False exactly when x is at least -5. Otherwise return True.",1,-0.25,48
+1,1-2-1,2,1,1,f(0),"For integer x, return False exactly when x is at least -5. Otherwise return True.",0,0.5,48
+1,1-2-1,2,1,2,f(12),"For integer x, return False exactly when x is at least -5. Otherwise return True.",0,-4.0,48
+1,1-2-1,2,1,3,f(-5),"For integer x, return False exactly when x is at least -5. Otherwise return True.",0,-8.875,48
+2,2-0-0,0,0,0,f(-18),"For integer x, return True exactly when x is strictly between 6 and 19. Otherwise return False.",0,-2.5,51
+2,2-0-0,0,0,1,f(9),"For integer x, return True exactly when x is strictly between 6 and 19. Otherwise return False.",1,4.25,51
+2,2-0-0,0,0,2,f(6),"For integer x, return True exactly when x is strictly between 6 and 19. Otherwise return False.",0,-8.0,51
+2,2-0-0,0,0,3,f(18),"For integer x, return True exactly when x is strictly between 6 and 19. Otherwise return False.",1,-0.25,51
+2,2-0-1,0,1,0,f(-18),"For integer x, return False exactly when x is strictly between 6 and 19. Otherwise return True.",1,0.625,51
+2,2-0-1,0,1,1,f(9),"For integer x, return False exactly when x is strictly between 6 and 19. Otherwise return True.",0,-4.375,51
+2,2-0-1,0,1,2,f(6),"For integer x, return False exactly when x is strictly between 6 and 19. Otherwise return True.",1,-3.0,51
+2,2-0-1,0,1,3,f(18),"For integer x, return False exactly when x is strictly between 6 and 19. Otherwise return True.",0,-4.375,51
+2,2-1-0,1,0,0,f(9),"For integer x, return True exactly when x is strictly between -5 and 12. Otherwise return False.",1,4.25,51
+2,2-1-0,1,0,1,f(-20),"For integer x, return True exactly when x is strictly between -5 and 12. Otherwise return False.",0,-5.375,51
+2,2-1-0,1,0,2,f(-9),"For integer x, return True exactly when x is strictly between -5 and 12. Otherwise return False.",0,0.625,51
+2,2-1-0,1,0,3,f(-12),"For integer x, return True exactly when x is strictly between -5 and 12. Otherwise return False.",0,-3.625,51
+2,2-1-1,1,1,0,f(9),"For integer x, return False exactly when x is strictly between -5 and 12. Otherwise return True.",0,-2.875,51
+2,2-1-1,1,1,1,f(-20),"For integer x, return False exactly when x is strictly between -5 and 12. Otherwise return True.",1,1.5,51
+2,2-1-1,1,1,2,f(-9),"For integer x, return False exactly when x is strictly between -5 and 12. Otherwise return True.",1,-2.25,51
+2,2-1-1,1,1,3,f(-12),"For integer x, return False exactly when x is strictly between -5 and 12. Otherwise return True.",1,0.125,51
+2,2-2-0,2,0,0,f(13),"For integer x, return True exactly when x is strictly between 6 and 10. Otherwise return False.",0,-5.625,51
+2,2-2-0,2,0,1,f(-8),"For integer x, return True exactly when x is strictly between 6 and 10. Otherwise return False.",0,-4.875,51
+2,2-2-0,2,0,2,f(-12),"For integer x, return True exactly when x is strictly between 6 and 10. Otherwise return False.",0,-5.375,51
+2,2-2-0,2,0,3,f(-1),"For integer x, return True exactly when x is strictly between 6 and 10. Otherwise return False.",0,-5.75,51
+2,2-2-1,2,1,0,f(13),"For integer x, return False exactly when x is strictly between 6 and 10. Otherwise return True.",1,1.625,51
+2,2-2-1,2,1,1,f(-8),"For integer x, return False exactly when x is strictly between 6 and 10. Otherwise return True.",1,1.375,51
+2,2-2-1,2,1,2,f(-12),"For integer x, return False exactly when x is strictly between 6 and 10. Otherwise return True.",1,1.5,51
+2,2-2-1,2,1,3,f(-1),"For integer x, return False exactly when x is strictly between 6 and 10. Otherwise return True.",1,1.125,51
+3,3-0-0,0,0,0,f(-20),"For integer x, return True exactly when x is outside the closed interval [9, 17]. Otherwise return False.",1,-1.0,53
+3,3-0-0,0,0,1,f(17),"For integer x, return True exactly when x is outside the closed interval [9, 17]. Otherwise return False.",0,-4.375,53
+3,3-0-0,0,0,2,f(-9),"For integer x, return True exactly when x is outside the closed interval [9, 17]. Otherwise return False.",1,-0.5,53
+3,3-0-0,0,0,3,f(-18),"For integer x, return True exactly when x is outside the closed interval [9, 17]. Otherwise return False.",1,-0.125,53
+3,3-0-1,0,1,0,f(-20),"For integer x, return False exactly when x is outside the closed interval [9, 17]. Otherwise return True.",0,-1.0,53
+3,3-0-1,0,1,1,f(17),"For integer x, return False exactly when x is outside the closed interval [9, 17]. Otherwise return True.",1,-0.5,53
+3,3-0-1,0,1,2,f(-9),"For integer x, return False exactly when x is outside the closed interval [9, 17]. Otherwise return True.",0,-1.75,53
+3,3-0-1,0,1,3,f(-18),"For integer x, return False exactly when x is outside the closed interval [9, 17]. Otherwise return True.",0,-1.25,53
+3,3-1-0,1,0,0,f(-10),"For integer x, return True exactly when x is outside the closed interval [4, 11]. Otherwise return False.",1,-0.75,53
+3,3-1-0,1,0,1,f(20),"For integer x, return True exactly when x is outside the closed interval [4, 11]. Otherwise return False.",1,1.5,53
+3,3-1-0,1,0,2,f(7),"For integer x, return True exactly when x is outside the closed interval [4, 11]. Otherwise return False.",0,-3.25,53
+3,3-1-0,1,0,3,f(15),"For integer x, return True exactly when x is outside the closed interval [4, 11]. Otherwise return False.",1,2.5,53
+3,3-1-1,1,1,0,f(-10),"For integer x, return False exactly when x is outside the closed interval [4, 11]. Otherwise return True.",0,-1.5,53
+3,3-1-1,1,1,1,f(20),"For integer x, return False exactly when x is outside the closed interval [4, 11]. Otherwise return True.",0,-7.125,53
+3,3-1-1,1,1,2,f(7),"For integer x, return False exactly when x is outside the closed interval [4, 11]. Otherwise return True.",1,2.625,53
+3,3-1-1,1,1,3,f(15),"For integer x, return False exactly when x is outside the closed interval [4, 11]. Otherwise return True.",0,-7.75,53
+3,3-2-0,2,0,0,f(10),"For integer x, return True exactly when x is outside the closed interval [-2, 11]. Otherwise return False.",0,-3.625,53
+3,3-2-0,2,0,1,f(6),"For integer x, return True exactly when x is outside the closed interval [-2, 11]. Otherwise return False.",0,-2.375,53
+3,3-2-0,2,0,2,f(-20),"For integer x, return True exactly when x is outside the closed interval [-2, 11]. Otherwise return False.",1,0.625,53
+3,3-2-0,2,0,3,f(3),"For integer x, return True exactly when x is outside the closed interval [-2, 11]. Otherwise return False.",0,-2.75,53
+3,3-2-1,2,1,0,f(10),"For integer x, return False exactly when x is outside the closed interval [-2, 11]. Otherwise return True.",1,0.875,53
+3,3-2-1,2,1,1,f(6),"For integer x, return False exactly when x is outside the closed interval [-2, 11]. Otherwise return True.",1,2.75,53
+3,3-2-1,2,1,2,f(-20),"For integer x, return False exactly when x is outside the closed interval [-2, 11]. Otherwise return True.",0,-3.75,53
+3,3-2-1,2,1,3,f(3),"For integer x, return False exactly when x is outside the closed interval [-2, 11]. Otherwise return True.",1,3.375,53
+4,4-0-0,0,0,0,f(-16),"For integer x, return True exactly when x is closer to -7 than to 10. Otherwise return False.",1,2.5,52
+4,4-0-0,0,0,1,f(-5),"For integer x, return True exactly when x is closer to -7 than to 10. Otherwise return False.",1,1.5,52
+4,4-0-0,0,0,2,f(12),"For integer x, return True exactly when x is closer to -7 than to 10. Otherwise return False.",0,-1.25,52
+4,4-0-0,0,0,3,f(-7),"For integer x, return True exactly when x is closer to -7 than to 10. Otherwise return False.",1,4.375,52
+4,4-0-1,0,1,0,f(-16),"For integer x, return False exactly when x is closer to -7 than to 10. Otherwise return True.",0,0.75,52
+4,4-0-1,0,1,1,f(-5),"For integer x, return False exactly when x is closer to -7 than to 10. Otherwise return True.",0,-0.125,52
+4,4-0-1,0,1,2,f(12),"For integer x, return False exactly when x is closer to -7 than to 10. Otherwise return True.",1,1.625,52
+4,4-0-1,0,1,3,f(-7),"For integer x, return False exactly when x is closer to -7 than to 10. Otherwise return True.",0,-1.625,52
+4,4-1-0,1,0,0,f(7),"For integer x, return True exactly when x is closer to 3 than to 11. Otherwise return False.",0,1.375,52
+4,4-1-0,1,0,1,f(8),"For integer x, return True exactly when x is closer to 3 than to 11. Otherwise return False.",0,1.25,52
+4,4-1-0,1,0,2,f(-10),"For integer x, return True exactly when x is closer to 3 than to 11. Otherwise return False.",1,0.875,52
+4,4-1-0,1,0,3,f(18),"For integer x, return True exactly when x is closer to 3 than to 11. Otherwise return False.",0,-0.125,52
+4,4-1-1,1,1,0,f(7),"For integer x, return False exactly when x is closer to 3 than to 11. Otherwise return True.",1,0.625,52
+4,4-1-1,1,1,1,f(8),"For integer x, return False exactly when x is closer to 3 than to 11. Otherwise return True.",1,0.0,52
+4,4-1-1,1,1,2,f(-10),"For integer x, return False exactly when x is closer to 3 than to 11. Otherwise return True.",0,0.625,52
+4,4-1-1,1,1,3,f(18),"For integer x, return False exactly when x is closer to 3 than to 11. Otherwise return True.",1,-0.375,52
+4,4-2-0,2,0,0,f(9),"For integer x, return True exactly when x is closer to -8 than to 14. Otherwise return False.",0,0.5,52
+4,4-2-0,2,0,1,f(15),"For integer x, return True exactly when x is closer to -8 than to 14. Otherwise return False.",0,-1.375,52
+4,4-2-0,2,0,2,f(0),"For integer x, return True exactly when x is closer to -8 than to 14. Otherwise return False.",1,-0.625,52
+4,4-2-0,2,0,3,f(14),"For integer x, return True exactly when x is closer to -8 than to 14. Otherwise return False.",0,-5.625,52
+4,4-2-1,2,1,0,f(9),"For integer x, return False exactly when x is closer to -8 than to 14. Otherwise return True.",1,-0.5,52
+4,4-2-1,2,1,1,f(15),"For integer x, return False exactly when x is closer to -8 than to 14. Otherwise return True.",1,0.5,52
+4,4-2-1,2,1,2,f(0),"For integer x, return False exactly when x is closer to -8 than to 14. Otherwise return True.",0,-0.125,52
+4,4-2-1,2,1,3,f(14),"For integer x, return False exactly when x is closer to -8 than to 14. Otherwise return True.",1,-1.125,52
+5,5-0-0,0,0,0,f(-20),"For integer x, return True exactly when x and -3 have the same parity. Otherwise return False.",0,1.375,50
+5,5-0-0,0,0,1,f(13),"For integer x, return True exactly when x and -3 have the same parity. Otherwise return False.",1,0.75,50
+5,5-0-0,0,0,2,f(-7),"For integer x, return True exactly when x and -3 have the same parity. Otherwise return False.",1,1.375,50
+5,5-0-0,0,0,3,f(5),"For integer x, return True exactly when x and -3 have the same parity. Otherwise return False.",1,0.625,50
+5,5-0-1,0,1,0,f(-20),"For integer x, return False exactly when x and -3 have the same parity. Otherwise return True.",1,0.25,50
+5,5-0-1,0,1,1,f(13),"For integer x, return False exactly when x and -3 have the same parity. Otherwise return True.",0,0.5,50
+5,5-0-1,0,1,2,f(-7),"For integer x, return False exactly when x and -3 have the same parity. Otherwise return True.",0,0.375,50
+5,5-0-1,0,1,3,f(5),"For integer x, return False exactly when x and -3 have the same parity. Otherwise return True.",0,1.0,50
+5,5-1-0,1,0,0,f(17),"For integer x, return True exactly when x and 2 have the same parity. Otherwise return False.",0,0.625,50
+5,5-1-0,1,0,1,f(-7),"For integer x, return True exactly when x and 2 have the same parity. Otherwise return False.",0,0.375,50
+5,5-1-0,1,0,2,f(-14),"For integer x, return True exactly when x and 2 have the same parity. Otherwise return False.",1,1.0,50
+5,5-1-0,1,0,3,f(6),"For integer x, return True exactly when x and 2 have the same parity. Otherwise return False.",1,3.25,50
+5,5-1-1,1,1,0,f(17),"For integer x, return False exactly when x and 2 have the same parity. Otherwise return True.",1,1.375,50
+5,5-1-1,1,1,1,f(-7),"For integer x, return False exactly when x and 2 have the same parity. Otherwise return True.",1,0.5,50
+5,5-1-1,1,1,2,f(-14),"For integer x, return False exactly when x and 2 have the same parity. Otherwise return True.",0,0.5,50
+5,5-1-1,1,1,3,f(6),"For integer x, return False exactly when x and 2 have the same parity. Otherwise return True.",0,-0.5,50
+5,5-2-0,2,0,0,f(-18),"For integer x, return True exactly when x and -6 have the same parity. Otherwise return False.",1,1.625,50
+5,5-2-0,2,0,1,f(1),"For integer x, return True exactly when x and -6 have the same parity. Otherwise return False.",0,0.0,50
+5,5-2-0,2,0,2,f(-10),"For integer x, return True exactly when x and -6 have the same parity. Otherwise return False.",1,1.125,50
+5,5-2-0,2,0,3,f(-17),"For integer x, return True exactly when x and -6 have the same parity. Otherwise return False.",0,0.125,50
+5,5-2-1,2,1,0,f(-18),"For integer x, return False exactly when x and -6 have the same parity. Otherwise return True.",0,0.125,50
+5,5-2-1,2,1,1,f(1),"For integer x, return False exactly when x and -6 have the same parity. Otherwise return True.",1,0.875,50
+5,5-2-1,2,1,2,f(-10),"For integer x, return False exactly when x and -6 have the same parity. Otherwise return True.",0,0.375,50
+5,5-2-1,2,1,3,f(-17),"For integer x, return False exactly when x and -6 have the same parity. Otherwise return True.",1,0.375,50
+6,6-0-0,0,0,0,f(1),"For integer x, return True exactly when x plus -3 is divisible by 3. Otherwise return False.",0,-1.25,51
+6,6-0-0,0,0,1,f(-3),"For integer x, return True exactly when x plus -3 is divisible by 3. Otherwise return False.",1,4.0,51
+6,6-0-0,0,0,2,f(8),"For integer x, return True exactly when x plus -3 is divisible by 3. Otherwise return False.",0,0.0,51
+6,6-0-0,0,0,3,f(20),"For integer x, return True exactly when x plus -3 is divisible by 3. Otherwise return False.",0,-0.25,51
+6,6-0-1,0,1,0,f(1),"For integer x, return False exactly when x plus -3 is divisible by 3. Otherwise return True.",1,0.125,51
+6,6-0-1,0,1,1,f(-3),"For integer x, return False exactly when x plus -3 is divisible by 3. Otherwise return True.",0,-4.625,51
+6,6-0-1,0,1,2,f(8),"For integer x, return False exactly when x plus -3 is divisible by 3. Otherwise return True.",1,-0.25,51
+6,6-0-1,0,1,3,f(20),"For integer x, return False exactly when x plus -3 is divisible by 3. Otherwise return True.",1,-0.375,51
+6,6-1-0,1,0,0,f(20),"For integer x, return True exactly when x plus 6 is divisible by 3. Otherwise return False.",0,-0.5,51
+6,6-1-0,1,0,1,f(2),"For integer x, return True exactly when x plus 6 is divisible by 3. Otherwise return False.",0,0.125,51
+6,6-1-0,1,0,2,f(-20),"For integer x, return True exactly when x plus 6 is divisible by 3. Otherwise return False.",0,-0.375,51
+6,6-1-0,1,0,3,f(-11),"For integer x, return True exactly when x plus 6 is divisible by 3. Otherwise return False.",0,0.75,51
+6,6-1-1,1,1,0,f(20),"For integer x, return False exactly when x plus 6 is divisible by 3. Otherwise return True.",1,-0.125,51
+6,6-1-1,1,1,1,f(2),"For integer x, return False exactly when x plus 6 is divisible by 3. Otherwise return True.",1,-0.375,51
+6,6-1-1,1,1,2,f(-20),"For integer x, return False exactly when x plus 6 is divisible by 3. Otherwise return True.",1,0.75,51
+6,6-1-1,1,1,3,f(-11),"For integer x, return False exactly when x plus 6 is divisible by 3. Otherwise return True.",1,0.75,51
+6,6-2-0,2,0,0,f(2),"For integer x, return True exactly when x plus -5 is divisible by 3. Otherwise return False.",1,1.125,51
+6,6-2-0,2,0,1,f(-3),"For integer x, return True exactly when x plus -5 is divisible by 3. Otherwise return False.",0,2.875,51
+6,6-2-0,2,0,2,f(-17),"For integer x, return True exactly when x plus -5 is divisible by 3. Otherwise return False.",0,1.25,51
+6,6-2-0,2,0,3,f(-1),"For integer x, return True exactly when x plus -5 is divisible by 3. Otherwise return False.",1,0.125,51
+6,6-2-1,2,1,0,f(2),"For integer x, return False exactly when x plus -5 is divisible by 3. Otherwise return True.",0,-0.25,51
+6,6-2-1,2,1,1,f(-3),"For integer x, return False exactly when x plus -5 is divisible by 3. Otherwise return True.",1,-0.75,51
+6,6-2-1,2,1,2,f(-17),"For integer x, return False exactly when x plus -5 is divisible by 3. Otherwise return True.",1,0.5,51
+6,6-2-1,2,1,3,f(-1),"For integer x, return False exactly when x plus -5 is divisible by 3. Otherwise return True.",0,-0.125,51
+7,7-0-0,0,0,0,f(15),"For integer x, return True exactly when x times -7 is less than 10. Otherwise return False.",1,-1.5,51
+7,7-0-0,0,0,1,f(-10),"For integer x, return True exactly when x times -7 is less than 10. Otherwise return False.",0,1.0,51
+7,7-0-0,0,0,2,f(-13),"For integer x, return True exactly when x times -7 is less than 10. Otherwise return False.",0,1.625,51
+7,7-0-0,0,0,3,f(17),"For integer x, return True exactly when x times -7 is less than 10. Otherwise return False.",1,-0.625,51
+7,7-0-1,0,1,0,f(15),"For integer x, return False exactly when x times -7 is less than 10. Otherwise return True.",0,0.125,51
+7,7-0-1,0,1,1,f(-10),"For integer x, return False exactly when x times -7 is less than 10. Otherwise return True.",1,-0.25,51
+7,7-0-1,0,1,2,f(-13),"For integer x, return False exactly when x times -7 is less than 10. Otherwise return True.",1,-0.625,51
+7,7-0-1,0,1,3,f(17),"For integer x, return False exactly when x times -7 is less than 10. Otherwise return True.",0,0.125,51
+7,7-1-0,1,0,0,f(-19),"For integer x, return True exactly when x times 9 is less than 15. Otherwise return False.",1,0.625,51
+7,7-1-0,1,0,1,f(7),"For integer x, return True exactly when x times 9 is less than 15. Otherwise return False.",0,-0.125,51
+7,7-1-0,1,0,2,f(-16),"For integer x, return True exactly when x times 9 is less than 15. Otherwise return False.",1,0.5,51
+7,7-1-0,1,0,3,f(2),"For integer x, return True exactly when x times 9 is less than 15. Otherwise return False.",0,-0.25,51
+7,7-1-1,1,1,0,f(-19),"For integer x, return False exactly when x times 9 is less than 15. Otherwise return True.",0,0.125,51
+7,7-1-1,1,1,1,f(7),"For integer x, return False exactly when x times 9 is less than 15. Otherwise return True.",1,-0.625,51
+7,7-1-1,1,1,2,f(-16),"For integer x, return False exactly when x times 9 is less than 15. Otherwise return True.",0,0.5,51
+7,7-1-1,1,1,3,f(2),"For integer x, return False exactly when x times 9 is less than 15. Otherwise return True.",1,-0.875,51
+7,7-2-0,2,0,0,f(-15),"For integer x, return True exactly when x times -7 is less than 17. Otherwise return False.",0,2.0,51
+7,7-2-0,2,0,1,f(-3),"For integer x, return True exactly when x times -7 is less than 17. Otherwise return False.",0,1.125,51
+7,7-2-0,2,0,2,f(5),"For integer x, return True exactly when x times -7 is less than 17. Otherwise return False.",1,-0.375,51
+7,7-2-0,2,0,3,f(8),"For integer x, return True exactly when x times -7 is less than 17. Otherwise return False.",1,-0.625,51
+7,7-2-1,2,1,0,f(-15),"For integer x, return False exactly when x times -7 is less than 17. Otherwise return True.",1,-0.375,51
+7,7-2-1,2,1,1,f(-3),"For integer x, return False exactly when x times -7 is less than 17. Otherwise return True.",1,-0.625,51
+7,7-2-1,2,1,2,f(5),"For integer x, return False exactly when x times -7 is less than 17. Otherwise return True.",0,-0.25,51
+7,7-2-1,2,1,3,f(8),"For integer x, return False exactly when x times -7 is less than 17. Otherwise return True.",0,-0.25,51
+8,8-0-0,0,0,0,f(8),"For integer x, return True exactly when x squared is greater than 10. Otherwise return False.",1,-2.875,49
+8,8-0-0,0,0,1,f(-17),"For integer x, return True exactly when x squared is greater than 10. Otherwise return False.",1,0.375,49
+8,8-0-0,0,0,2,f(-5),"For integer x, return True exactly when x squared is greater than 10. Otherwise return False.",1,-1.125,49
+8,8-0-0,0,0,3,f(-12),"For integer x, return True exactly when x squared is greater than 10. Otherwise return False.",1,0.375,49
+8,8-0-1,0,1,0,f(8),"For integer x, return False exactly when x squared is greater than 10. Otherwise return True.",0,0.75,49
+8,8-0-1,0,1,1,f(-17),"For integer x, return False exactly when x squared is greater than 10. Otherwise return True.",0,0.25,49
+8,8-0-1,0,1,2,f(-5),"For integer x, return False exactly when x squared is greater than 10. Otherwise return True.",0,0.5,49
+8,8-0-1,0,1,3,f(-12),"For integer x, return False exactly when x squared is greater than 10. Otherwise return True.",0,0.25,49
+8,8-1-0,1,0,0,f(1),"For integer x, return True exactly when x squared is greater than 19. Otherwise return False.",0,-2.0,49
+8,8-1-0,1,0,1,f(18),"For integer x, return True exactly when x squared is greater than 19. Otherwise return False.",1,-4.375,49
+8,8-1-0,1,0,2,f(15),"For integer x, return True exactly when x squared is greater than 19. Otherwise return False.",1,-0.25,49
+8,8-1-0,1,0,3,f(-13),"For integer x, return True exactly when x squared is greater than 19. Otherwise return False.",1,0.5,49
+8,8-1-1,1,1,0,f(1),"For integer x, return False exactly when x squared is greater than 19. Otherwise return True.",1,1.375,49
+8,8-1-1,1,1,1,f(18),"For integer x, return False exactly when x squared is greater than 19. Otherwise return True.",0,1.25,49
+8,8-1-1,1,1,2,f(15),"For integer x, return False exactly when x squared is greater than 19. Otherwise return True.",0,-0.125,49
+8,8-1-1,1,1,3,f(-13),"For integer x, return False exactly when x squared is greater than 19. Otherwise return True.",0,0.5,49
+8,8-2-0,2,0,0,f(4),"For integer x, return True exactly when x squared is greater than 11. Otherwise return False.",1,-1.25,49
+8,8-2-0,2,0,1,f(-2),"For integer x, return True exactly when x squared is greater than 11. Otherwise return False.",0,-0.5,49
+8,8-2-0,2,0,2,f(9),"For integer x, return True exactly when x squared is greater than 11. Otherwise return False.",1,-2.625,49
+8,8-2-0,2,0,3,f(5),"For integer x, return True exactly when x squared is greater than 11. Otherwise return False.",1,0.25,49
+8,8-2-1,2,1,0,f(4),"For integer x, return False exactly when x squared is greater than 11. Otherwise return True.",0,0.75,49
+8,8-2-1,2,1,1,f(-2),"For integer x, return False exactly when x squared is greater than 11. Otherwise return True.",1,0.375,49
+8,8-2-1,2,1,2,f(9),"For integer x, return False exactly when x squared is greater than 11. Otherwise return True.",0,-0.5,49
+8,8-2-1,2,1,3,f(5),"For integer x, return False exactly when x squared is greater than 11. Otherwise return True.",0,0.5,49
+9,9-0-0,0,0,0,f(-6),"For integer x, return True exactly when the absolute value of x is at most 10. Otherwise return False.",1,2.75,52
+9,9-0-0,0,0,1,f(-9),"For integer x, return True exactly when the absolute value of x is at most 10. Otherwise return False.",1,4.375,52
+9,9-0-0,0,0,2,f(-4),"For integer x, return True exactly when the absolute value of x is at most 10. Otherwise return False.",1,2.125,52
+9,9-0-0,0,0,3,f(6),"For integer x, return True exactly when the absolute value of x is at most 10. Otherwise return False.",1,4.5,52
+9,9-0-1,0,1,0,f(-6),"For integer x, return False exactly when the absolute value of x is at most 10. Otherwise return True.",0,-0.375,52
+9,9-0-1,0,1,1,f(-9),"For integer x, return False exactly when the absolute value of x is at most 10. Otherwise return True.",0,-1.875,52
+9,9-0-1,0,1,2,f(-4),"For integer x, return False exactly when the absolute value of x is at most 10. Otherwise return True.",0,-0.25,52
+9,9-0-1,0,1,3,f(6),"For integer x, return False exactly when the absolute value of x is at most 10. Otherwise return True.",0,-1.875,52
+9,9-1-0,1,0,0,f(-11),"For integer x, return True exactly when the absolute value of x is at most 18. Otherwise return False.",1,2.375,52
+9,9-1-0,1,0,1,f(1),"For integer x, return True exactly when the absolute value of x is at most 18. Otherwise return False.",1,0.75,52
+9,9-1-0,1,0,2,f(4),"For integer x, return True exactly when the absolute value of x is at most 18. Otherwise return False.",1,2.625,52
+9,9-1-0,1,0,3,f(-3),"For integer x, return True exactly when the absolute value of x is at most 18. Otherwise return False.",1,0.875,52
+9,9-1-1,1,1,0,f(-11),"For integer x, return False exactly when the absolute value of x is at most 18. Otherwise return True.",0,-0.375,52
+9,9-1-1,1,1,1,f(1),"For integer x, return False exactly when the absolute value of x is at most 18. Otherwise return True.",0,1.375,52
+9,9-1-1,1,1,2,f(4),"For integer x, return False exactly when the absolute value of x is at most 18. Otherwise return True.",0,-1.75,52
+9,9-1-1,1,1,3,f(-3),"For integer x, return False exactly when the absolute value of x is at most 18. Otherwise return True.",0,-0.25,52
+9,9-2-0,2,0,0,f(-16),"For integer x, return True exactly when the absolute value of x is at most 19. Otherwise return False.",1,3.5,52
+9,9-2-0,2,0,1,f(5),"For integer x, return True exactly when the absolute value of x is at most 19. Otherwise return False.",1,3.25,52
+9,9-2-0,2,0,2,f(14),"For integer x, return True exactly when the absolute value of x is at most 19. Otherwise return False.",1,4.25,52
+9,9-2-0,2,0,3,f(18),"For integer x, return True exactly when the absolute value of x is at most 19. Otherwise return False.",1,5.125,52
+9,9-2-1,2,1,0,f(-16),"For integer x, return False exactly when the absolute value of x is at most 19. Otherwise return True.",0,-0.75,52
+9,9-2-1,2,1,1,f(5),"For integer x, return False exactly when the absolute value of x is at most 19. Otherwise return True.",0,-0.5,52
+9,9-2-1,2,1,2,f(14),"For integer x, return False exactly when the absolute value of x is at most 19. Otherwise return True.",0,-3.375,52
+9,9-2-1,2,1,3,f(18),"For integer x, return False exactly when the absolute value of x is at most 19. Otherwise return True.",0,-5.5,52
+10,10-0-0,0,0,0,f(-15),"For integer x, return True exactly when the absolute difference between x and 3 is at most 5. Otherwise return False.",0,0.875,55
+10,10-0-0,0,0,1,f(12),"For integer x, return True exactly when the absolute difference between x and 3 is at most 5. Otherwise return False.",0,0.5,55
+10,10-0-0,0,0,2,f(-1),"For integer x, return True exactly when the absolute difference between x and 3 is at most 5. Otherwise return False.",1,0.125,55
+10,10-0-0,0,0,3,f(6),"For integer x, return True exactly when the absolute difference between x and 3 is at most 5. Otherwise return False.",1,2.75,55
+10,10-0-1,0,1,0,f(-15),"For integer x, return False exactly when the absolute difference between x and 3 is at most 5. Otherwise return True.",1,0.25,55
+10,10-0-1,0,1,1,f(12),"For integer x, return False exactly when the absolute difference between x and 3 is at most 5. Otherwise return True.",1,0.25,55
+10,10-0-1,0,1,2,f(-1),"For integer x, return False exactly when the absolute difference between x and 3 is at most 5. Otherwise return True.",0,-0.25,55
+10,10-0-1,0,1,3,f(6),"For integer x, return False exactly when the absolute difference between x and 3 is at most 5. Otherwise return True.",0,1.125,55
+10,10-1-0,1,0,0,f(19),"For integer x, return True exactly when the absolute difference between x and 8 is at most 5. Otherwise return False.",0,-0.75,55
+10,10-1-0,1,0,1,f(-4),"For integer x, return True exactly when the absolute difference between x and 8 is at most 5. Otherwise return False.",0,1.5,55
+10,10-1-0,1,0,2,f(-14),"For integer x, return True exactly when the absolute difference between x and 8 is at most 5. Otherwise return False.",0,0.75,55
+10,10-1-0,1,0,3,f(8),"For integer x, return True exactly when the absolute difference between x and 8 is at most 5. Otherwise return False.",1,3.625,55
+10,10-1-1,1,1,0,f(19),"For integer x, return False exactly when the absolute difference between x and 8 is at most 5. Otherwise return True.",1,0.75,55
+10,10-1-1,1,1,1,f(-4),"For integer x, return False exactly when the absolute difference between x and 8 is at most 5. Otherwise return True.",1,0.25,55
+10,10-1-1,1,1,2,f(-14),"For integer x, return False exactly when the absolute difference between x and 8 is at most 5. Otherwise return True.",1,0.375,55
+10,10-1-1,1,1,3,f(8),"For integer x, return False exactly when the absolute difference between x and 8 is at most 5. Otherwise return True.",0,1.0,55
+10,10-2-0,2,0,0,f(-17),"For integer x, return True exactly when the absolute difference between x and 5 is at most 5. Otherwise return False.",0,0.5,55
+10,10-2-0,2,0,1,f(8),"For integer x, return True exactly when the absolute difference between x and 5 is at most 5. Otherwise return False.",1,0.25,55
+10,10-2-0,2,0,2,f(2),"For integer x, return True exactly when the absolute difference between x and 5 is at most 5. Otherwise return False.",1,1.625,55
+10,10-2-0,2,0,3,f(20),"For integer x, return True exactly when the absolute difference between x and 5 is at most 5. Otherwise return False.",0,0.5,55
+10,10-2-1,2,1,0,f(-17),"For integer x, return False exactly when the absolute difference between x and 5 is at most 5. Otherwise return True.",1,0.5,55
+10,10-2-1,2,1,1,f(8),"For integer x, return False exactly when the absolute difference between x and 5 is at most 5. Otherwise return True.",0,0.625,55
+10,10-2-1,2,1,2,f(2),"For integer x, return False exactly when the absolute difference between x and 5 is at most 5. Otherwise return True.",0,-0.125,55
+10,10-2-1,2,1,3,f(20),"For integer x, return False exactly when the absolute difference between x and 5 is at most 5. Otherwise return True.",1,0.5,55
+11,11-0-0,0,0,0,f(-19),"For integer x, return True exactly when x is nonnegative and smaller than 16. Otherwise return False.",0,-6.0,51
+11,11-0-0,0,0,1,f(-8),"For integer x, return True exactly when x is nonnegative and smaller than 16. Otherwise return False.",0,-5.5,51
+11,11-0-0,0,0,2,f(-17),"For integer x, return True exactly when x is nonnegative and smaller than 16. Otherwise return False.",0,-7.0,51
+11,11-0-0,0,0,3,f(2),"For integer x, return True exactly when x is nonnegative and smaller than 16. Otherwise return False.",1,2.125,51
+11,11-0-1,0,1,0,f(-19),"For integer x, return False exactly when x is nonnegative and smaller than 16. Otherwise return True.",1,1.375,51
+11,11-0-1,0,1,1,f(-8),"For integer x, return False exactly when x is nonnegative and smaller than 16. Otherwise return True.",1,1.125,51
+11,11-0-1,0,1,2,f(-17),"For integer x, return False exactly when x is nonnegative and smaller than 16. Otherwise return True.",1,1.5,51
+11,11-0-1,0,1,3,f(2),"For integer x, return False exactly when x is nonnegative and smaller than 16. Otherwise return True.",0,-1.0,51
+11,11-1-0,1,0,0,f(9),"For integer x, return True exactly when x is nonnegative and smaller than 17. Otherwise return False.",1,1.625,51
+11,11-1-0,1,0,1,f(-7),"For integer x, return True exactly when x is nonnegative and smaller than 17. Otherwise return False.",0,-6.0,51
+11,11-1-0,1,0,2,f(-16),"For integer x, return True exactly when x is nonnegative and smaller than 17. Otherwise return False.",0,-1.0,51
+11,11-1-0,1,0,3,f(20),"For integer x, return True exactly when x is nonnegative and smaller than 17. Otherwise return False.",0,-8.25,51
+11,11-1-1,1,1,0,f(9),"For integer x, return False exactly when x is nonnegative and smaller than 17. Otherwise return True.",0,-1.5,51
+11,11-1-1,1,1,1,f(-7),"For integer x, return False exactly when x is nonnegative and smaller than 17. Otherwise return True.",1,1.375,51
+11,11-1-1,1,1,2,f(-16),"For integer x, return False exactly when x is nonnegative and smaller than 17. Otherwise return True.",1,0.625,51
+11,11-1-1,1,1,3,f(20),"For integer x, return False exactly when x is nonnegative and smaller than 17. Otherwise return True.",1,1.625,51
+11,11-2-0,2,0,0,f(10),"For integer x, return True exactly when x is nonnegative and smaller than 18. Otherwise return False.",1,2.0,51
+11,11-2-0,2,0,1,f(17),"For integer x, return True exactly when x is nonnegative and smaller than 18. Otherwise return False.",1,2.5,51
+11,11-2-0,2,0,2,f(4),"For integer x, return True exactly when x is nonnegative and smaller than 18. Otherwise return False.",1,2.875,51
+11,11-2-0,2,0,3,f(0),"For integer x, return True exactly when x is nonnegative and smaller than 18. Otherwise return False.",1,4.5,51
+11,11-2-1,2,1,0,f(10),"For integer x, return False exactly when x is nonnegative and smaller than 18. Otherwise return True.",0,-1.25,51
+11,11-2-1,2,1,1,f(17),"For integer x, return False exactly when x is nonnegative and smaller than 18. Otherwise return True.",0,-3.0,51
+11,11-2-1,2,1,2,f(4),"For integer x, return False exactly when x is nonnegative and smaller than 18. Otherwise return True.",0,-3.0,51
+11,11-2-1,2,1,3,f(0),"For integer x, return False exactly when x is nonnegative and smaller than 18. Otherwise return True.",0,-4.625,51
+12,12-0-0,0,0,0,f(0),"For integer x, return True exactly when x is negative or larger than 14. Otherwise return False.",0,-8.125,50
+12,12-0-0,0,0,1,f(16),"For integer x, return True exactly when x is negative or larger than 14. Otherwise return False.",1,3.0,50
+12,12-0-0,0,0,2,f(18),"For integer x, return True exactly when x is negative or larger than 14. Otherwise return False.",1,3.0,50
+12,12-0-0,0,0,3,f(8),"For integer x, return True exactly when x is negative or larger than 14. Otherwise return False.",0,-6.375,50
+12,12-0-1,0,1,0,f(0),"For integer x, return False exactly when x is negative or larger than 14. Otherwise return True.",1,5.125,50
+12,12-0-1,0,1,1,f(16),"For integer x, return False exactly when x is negative or larger than 14. Otherwise return True.",0,-6.625,50
+12,12-0-1,0,1,2,f(18),"For integer x, return False exactly when x is negative or larger than 14. Otherwise return True.",0,-6.25,50
+12,12-0-1,0,1,3,f(8),"For integer x, return False exactly when x is negative or larger than 14. Otherwise return True.",1,5.875,50
+12,12-1-0,1,0,0,f(20),"For integer x, return True exactly when x is negative or larger than 19. Otherwise return False.",1,1.625,50
+12,12-1-0,1,0,1,f(-17),"For integer x, return True exactly when x is negative or larger than 19. Otherwise return False.",1,3.5,50
+12,12-1-0,1,0,2,f(-20),"For integer x, return True exactly when x is negative or larger than 19. Otherwise return False.",1,5.25,50
+12,12-1-0,1,0,3,f(-11),"For integer x, return True exactly when x is negative or larger than 19. Otherwise return False.",1,4.25,50
+12,12-1-1,1,1,0,f(20),"For integer x, return False exactly when x is negative or larger than 19. Otherwise return True.",0,-5.5,50
+12,12-1-1,1,1,1,f(-17),"For integer x, return False exactly when x is negative or larger than 19. Otherwise return True.",0,-3.875,50
+12,12-1-1,1,1,2,f(-20),"For integer x, return False exactly when x is negative or larger than 19. Otherwise return True.",0,-9.125,50
+12,12-1-1,1,1,3,f(-11),"For integer x, return False exactly when x is negative or larger than 19. Otherwise return True.",0,-5.125,50
+12,12-2-0,2,0,0,f(4),"For integer x, return True exactly when x is negative or larger than 13. Otherwise return False.",0,-7.125,50
+12,12-2-0,2,0,1,f(-20),"For integer x, return True exactly when x is negative or larger than 13. Otherwise return False.",1,5.375,50
+12,12-2-0,2,0,2,f(-11),"For integer x, return True exactly when x is negative or larger than 13. Otherwise return False.",1,3.5,50
+12,12-2-0,2,0,3,f(15),"For integer x, return True exactly when x is negative or larger than 13. Otherwise return False.",1,3.375,50
+12,12-2-1,2,1,0,f(4),"For integer x, return False exactly when x is negative or larger than 13. Otherwise return True.",1,5.75,50
+12,12-2-1,2,1,1,f(-20),"For integer x, return False exactly when x is negative or larger than 13. Otherwise return True.",0,-7.875,50
+12,12-2-1,2,1,2,f(-11),"For integer x, return False exactly when x is negative or larger than 13. Otherwise return True.",0,-3.875,50
+12,12-2-1,2,1,3,f(15),"For integer x, return False exactly when x is negative or larger than 13. Otherwise return True.",0,-5.875,50
+13,13-0-0,0,0,0,f(-6),"For integer x, return True exactly when exactly one of x being even and x being below -4 holds. Otherwise return False.",0,-0.875,55
+13,13-0-0,0,0,1,f(-4),"For integer x, return True exactly when exactly one of x being even and x being below -4 holds. Otherwise return False.",1,-2.125,55
+13,13-0-0,0,0,2,f(-3),"For integer x, return True exactly when exactly one of x being even and x being below -4 holds. Otherwise return False.",0,0.0,55
+13,13-0-0,0,0,3,f(-17),"For integer x, return True exactly when exactly one of x being even and x being below -4 holds. Otherwise return False.",1,1.0,55
+13,13-0-1,0,1,0,f(-6),"For integer x, return False exactly when exactly one of x being even and x being below -4 holds. Otherwise return True.",1,0.0,55
+13,13-0-1,0,1,1,f(-4),"For integer x, return False exactly when exactly one of x being even and x being below -4 holds. Otherwise return True.",0,-0.75,55
+13,13-0-1,0,1,2,f(-3),"For integer x, return False exactly when exactly one of x being even and x being below -4 holds. Otherwise return True.",1,0.375,55
+13,13-0-1,0,1,3,f(-17),"For integer x, return False exactly when exactly one of x being even and x being below -4 holds. Otherwise return True.",0,1.375,55
+13,13-1-0,1,0,0,f(-19),"For integer x, return True exactly when exactly one of x being even and x being below -1 holds. Otherwise return False.",1,1.0,55
+13,13-1-0,1,0,1,f(20),"For integer x, return True exactly when exactly one of x being even and x being below -1 holds. Otherwise return False.",1,0.5,55
+13,13-1-0,1,0,2,f(-16),"For integer x, return True exactly when exactly one of x being even and x being below -1 holds. Otherwise return False.",0,0.875,55
+13,13-1-0,1,0,3,f(8),"For integer x, return True exactly when exactly one of x being even and x being below -1 holds. Otherwise return False.",1,-0.625,55
+13,13-1-1,1,1,0,f(-19),"For integer x, return False exactly when exactly one of x being even and x being below -1 holds. Otherwise return True.",0,0.75,55
+13,13-1-1,1,1,1,f(20),"For integer x, return False exactly when exactly one of x being even and x being below -1 holds. Otherwise return True.",0,-0.75,55
+13,13-1-1,1,1,2,f(-16),"For integer x, return False exactly when exactly one of x being even and x being below -1 holds. Otherwise return True.",1,0.0,55
+13,13-1-1,1,1,3,f(8),"For integer x, return False exactly when exactly one of x being even and x being below -1 holds. Otherwise return True.",0,-1.5,55
+13,13-2-0,2,0,0,f(-14),"For integer x, return True exactly when exactly one of x being even and x being below 6 holds. Otherwise return False.",0,0.375,55
+13,13-2-0,2,0,1,f(7),"For integer x, return True exactly when exactly one of x being even and x being below 6 holds. Otherwise return False.",0,-2.25,55
+13,13-2-0,2,0,2,f(8),"For integer x, return True exactly when exactly one of x being even and x being below 6 holds. Otherwise return False.",1,-2.125,55
+13,13-2-0,2,0,3,f(19),"For integer x, return True exactly when exactly one of x being even and x being below 6 holds. Otherwise return False.",0,-0.375,55
+13,13-2-1,2,1,0,f(-14),"For integer x, return False exactly when exactly one of x being even and x being below 6 holds. Otherwise return True.",1,0.375,55
+13,13-2-1,2,1,1,f(7),"For integer x, return False exactly when exactly one of x being even and x being below 6 holds. Otherwise return True.",1,1.25,55
+13,13-2-1,2,1,2,f(8),"For integer x, return False exactly when exactly one of x being even and x being below 6 holds. Otherwise return True.",0,-1.625,55
+13,13-2-1,2,1,3,f(19),"For integer x, return False exactly when exactly one of x being even and x being below 6 holds. Otherwise return True.",1,1.5,55
+14,14-0-0,0,0,0,f(-9),"For integer x, return True exactly when x is odd and greater than -8. Otherwise return False.",0,-3.25,50
+14,14-0-0,0,0,1,f(19),"For integer x, return True exactly when x is odd and greater than -8. Otherwise return False.",1,5.875,50
+14,14-0-0,0,0,2,f(-10),"For integer x, return True exactly when x is odd and greater than -8. Otherwise return False.",0,-3.75,50
+14,14-0-0,0,0,3,f(9),"For integer x, return True exactly when x is odd and greater than -8. Otherwise return False.",1,5.125,50
+14,14-0-1,0,1,0,f(-9),"For integer x, return False exactly when x is odd and greater than -8. Otherwise return True.",1,0.75,50
+14,14-0-1,0,1,1,f(19),"For integer x, return False exactly when x is odd and greater than -8. Otherwise return True.",0,-6.0,50
+14,14-0-1,0,1,2,f(-10),"For integer x, return False exactly when x is odd and greater than -8. Otherwise return True.",1,1.5,50
+14,14-0-1,0,1,3,f(9),"For integer x, return False exactly when x is odd and greater than -8. Otherwise return True.",0,-5.875,50
+14,14-1-0,1,0,0,f(-3),"For integer x, return True exactly when x is odd and greater than -4. Otherwise return False.",1,-2.125,50
+14,14-1-0,1,0,1,f(-18),"For integer x, return True exactly when x is odd and greater than -4. Otherwise return False.",0,-0.875,50
+14,14-1-0,1,0,2,f(-14),"For integer x, return True exactly when x is odd and greater than -4. Otherwise return False.",0,-1.125,50
+14,14-1-0,1,0,3,f(18),"For integer x, return True exactly when x is odd and greater than -4. Otherwise return False.",0,-2.375,50
+14,14-1-1,1,1,0,f(-3),"For integer x, return False exactly when x is odd and greater than -4. Otherwise return True.",0,1.875,50
+14,14-1-1,1,1,1,f(-18),"For integer x, return False exactly when x is odd and greater than -4. Otherwise return True.",1,1.25,50
+14,14-1-1,1,1,2,f(-14),"For integer x, return False exactly when x is odd and greater than -4. Otherwise return True.",1,0.875,50
+14,14-1-1,1,1,3,f(18),"For integer x, return False exactly when x is odd and greater than -4. Otherwise return True.",1,0.375,50
+14,14-2-0,2,0,0,f(-14),"For integer x, return True exactly when x is odd and greater than 9. Otherwise return False.",0,-3.625,50
+14,14-2-0,2,0,1,f(12),"For integer x, return True exactly when x is odd and greater than 9. Otherwise return False.",0,-8.0,50
+14,14-2-0,2,0,2,f(8),"For integer x, return True exactly when x is odd and greater than 9. Otherwise return False.",0,-7.875,50
+14,14-2-0,2,0,3,f(0),"For integer x, return True exactly when x is odd and greater than 9. Otherwise return False.",0,-8.0,50
+14,14-2-1,2,1,0,f(-14),"For integer x, return False exactly when x is odd and greater than 9. Otherwise return True.",1,2.0,50
+14,14-2-1,2,1,1,f(12),"For integer x, return False exactly when x is odd and greater than 9. Otherwise return True.",1,5.875,50
+14,14-2-1,2,1,2,f(8),"For integer x, return False exactly when x is odd and greater than 9. Otherwise return True.",1,5.25,50
+14,14-2-1,2,1,3,f(0),"For integer x, return False exactly when x is odd and greater than 9. Otherwise return True.",1,3.875,50
+15,15-0-0,0,0,0,f(-18),"For integer x, return True exactly when the last decimal digit of abs(x) is less than that of 12. Otherwise return False.",0,1.125,57
+15,15-0-0,0,0,1,f(2),"For integer x, return True exactly when the last decimal digit of abs(x) is less than that of 12. Otherwise return False.",0,0.375,57
+15,15-0-0,0,0,2,f(-19),"For integer x, return True exactly when the last decimal digit of abs(x) is less than that of 12. Otherwise return False.",0,1.125,57
+15,15-0-0,0,0,3,f(-20),"For integer x, return True exactly when the last decimal digit of abs(x) is less than that of 12. Otherwise return False.",1,0.5,57
+15,15-0-1,0,1,0,f(-18),"For integer x, return False exactly when the last decimal digit of abs(x) is less than that of 12. Otherwise return True.",1,0.375,57
+15,15-0-1,0,1,1,f(2),"For integer x, return False exactly when the last decimal digit of abs(x) is less than that of 12. Otherwise return True.",1,0.375,57
+15,15-0-1,0,1,2,f(-19),"For integer x, return False exactly when the last decimal digit of abs(x) is less than that of 12. Otherwise return True.",1,0.25,57
+15,15-0-1,0,1,3,f(-20),"For integer x, return False exactly when the last decimal digit of abs(x) is less than that of 12. Otherwise return True.",0,0.5,57
+15,15-1-0,1,0,0,f(-19),"For integer x, return True exactly when the last decimal digit of abs(x) is less than that of 18. Otherwise return False.",0,1.75,57
+15,15-1-0,1,0,1,f(4),"For integer x, return True exactly when the last decimal digit of abs(x) is less than that of 18. Otherwise return False.",1,0.5,57
+15,15-1-0,1,0,2,f(9),"For integer x, return True exactly when the last decimal digit of abs(x) is less than that of 18. Otherwise return False.",0,0.5,57
+15,15-1-0,1,0,3,f(17),"For integer x, return True exactly when the last decimal digit of abs(x) is less than that of 18. Otherwise return False.",1,2.875,57
+15,15-1-1,1,1,0,f(-19),"For integer x, return False exactly when the last decimal digit of abs(x) is less than that of 18. Otherwise return True.",1,0.375,57
+15,15-1-1,1,1,1,f(4),"For integer x, return False exactly when the last decimal digit of abs(x) is less than that of 18. Otherwise return True.",0,-0.125,57
+15,15-1-1,1,1,2,f(9),"For integer x, return False exactly when the last decimal digit of abs(x) is less than that of 18. Otherwise return True.",1,-0.5,57
+15,15-1-1,1,1,3,f(17),"For integer x, return False exactly when the last decimal digit of abs(x) is less than that of 18. Otherwise return True.",0,-0.125,57
+15,15-2-0,2,0,0,f(10),"For integer x, return True exactly when the last decimal digit of abs(x) is less than that of 10. Otherwise return False.",0,-0.5,57
+15,15-2-0,2,0,1,f(13),"For integer x, return True exactly when the last decimal digit of abs(x) is less than that of 10. Otherwise return False.",0,0.375,57
+15,15-2-0,2,0,2,f(17),"For integer x, return True exactly when the last decimal digit of abs(x) is less than that of 10. Otherwise return False.",0,0.375,57
+15,15-2-0,2,0,3,f(8),"For integer x, return True exactly when the last decimal digit of abs(x) is less than that of 10. Otherwise return False.",0,1.625,57
+15,15-2-1,2,1,0,f(10),"For integer x, return False exactly when the last decimal digit of abs(x) is less than that of 10. Otherwise return True.",1,0.5,57
+15,15-2-1,2,1,1,f(13),"For integer x, return False exactly when the last decimal digit of abs(x) is less than that of 10. Otherwise return True.",1,0.375,57
+15,15-2-1,2,1,2,f(17),"For integer x, return False exactly when the last decimal digit of abs(x) is less than that of 10. Otherwise return True.",1,0.5,57
+15,15-2-1,2,1,3,f(8),"For integer x, return False exactly when the last decimal digit of abs(x) is less than that of 10. Otherwise return True.",1,0.0,57
+16,16-0-0,0,0,0,f(19),"For integer x, return True exactly when x plus 15 has at least two digits in absolute value. Otherwise return False.",1,2.0,54
+16,16-0-0,0,0,1,f(15),"For integer x, return True exactly when x plus 15 has at least two digits in absolute value. Otherwise return False.",1,0.125,54
+16,16-0-0,0,0,2,f(11),"For integer x, return True exactly when x plus 15 has at least two digits in absolute value. Otherwise return False.",1,1.125,54
+16,16-0-0,0,0,3,f(-6),"For integer x, return True exactly when x plus 15 has at least two digits in absolute value. Otherwise return False.",0,0.375,54
+16,16-0-1,0,1,0,f(19),"For integer x, return False exactly when x plus 15 has at least two digits in absolute value. Otherwise return True.",0,-0.375,54
+16,16-0-1,0,1,1,f(15),"For integer x, return False exactly when x plus 15 has at least two digits in absolute value. Otherwise return True.",0,0.25,54
+16,16-0-1,0,1,2,f(11),"For integer x, return False exactly when x plus 15 has at least two digits in absolute value. Otherwise return True.",0,0.875,54
+16,16-0-1,0,1,3,f(-6),"For integer x, return False exactly when x plus 15 has at least two digits in absolute value. Otherwise return True.",1,1.75,54
+16,16-1-0,1,0,0,f(11),"For integer x, return True exactly when x plus 16 has at least two digits in absolute value. Otherwise return False.",1,1.0,54
+16,16-1-0,1,0,1,f(8),"For integer x, return True exactly when x plus 16 has at least two digits in absolute value. Otherwise return False.",1,0.125,54
+16,16-1-0,1,0,2,f(-2),"For integer x, return True exactly when x plus 16 has at least two digits in absolute value. Otherwise return False.",1,-0.25,54
+16,16-1-0,1,0,3,f(15),"For integer x, return True exactly when x plus 16 has at least two digits in absolute value. Otherwise return False.",1,-1.0,54
+16,16-1-1,1,1,0,f(11),"For integer x, return False exactly when x plus 16 has at least two digits in absolute value. Otherwise return True.",0,0.625,54
+16,16-1-1,1,1,1,f(8),"For integer x, return False exactly when x plus 16 has at least two digits in absolute value. Otherwise return True.",0,0.875,54
+16,16-1-1,1,1,2,f(-2),"For integer x, return False exactly when x plus 16 has at least two digits in absolute value. Otherwise return True.",0,1.25,54
+16,16-1-1,1,1,3,f(15),"For integer x, return False exactly when x plus 16 has at least two digits in absolute value. Otherwise return True.",0,1.5,54
+16,16-2-0,2,0,0,f(3),"For integer x, return True exactly when x plus 16 has at least two digits in absolute value. Otherwise return False.",1,-0.625,54
+16,16-2-0,2,0,1,f(0),"For integer x, return True exactly when x plus 16 has at least two digits in absolute value. Otherwise return False.",1,-1.25,54
+16,16-2-0,2,0,2,f(1),"For integer x, return True exactly when x plus 16 has at least two digits in absolute value. Otherwise return False.",1,-1.375,54
+16,16-2-0,2,0,3,f(14),"For integer x, return True exactly when x plus 16 has at least two digits in absolute value. Otherwise return False.",1,-0.375,54
+16,16-2-1,2,1,0,f(3),"For integer x, return False exactly when x plus 16 has at least two digits in absolute value. Otherwise return True.",0,1.625,54
+16,16-2-1,2,1,1,f(0),"For integer x, return False exactly when x plus 16 has at least two digits in absolute value. Otherwise return True.",0,1.125,54
+16,16-2-1,2,1,2,f(1),"For integer x, return False exactly when x plus 16 has at least two digits in absolute value. Otherwise return True.",0,1.5,54
+16,16-2-1,2,1,3,f(14),"For integer x, return False exactly when x plus 16 has at least two digits in absolute value. Otherwise return True.",0,0.875,54
+17,17-0-0,0,0,0,f(16),"For integer x, return True exactly when the sum of decimal digits of abs(x) exceeds 7. Otherwise return False.",0,0.625,54
+17,17-0-0,0,0,1,f(11),"For integer x, return True exactly when the sum of decimal digits of abs(x) exceeds 7. Otherwise return False.",0,0.25,54
+17,17-0-0,0,0,2,f(-10),"For integer x, return True exactly when the sum of decimal digits of abs(x) exceeds 7. Otherwise return False.",0,-0.375,54
+17,17-0-0,0,0,3,f(-15),"For integer x, return True exactly when the sum of decimal digits of abs(x) exceeds 7. Otherwise return False.",0,0.375,54
+17,17-0-1,0,1,0,f(16),"For integer x, return False exactly when the sum of decimal digits of abs(x) exceeds 7. Otherwise return True.",1,0.5,54
+17,17-0-1,0,1,1,f(11),"For integer x, return False exactly when the sum of decimal digits of abs(x) exceeds 7. Otherwise return True.",1,0.375,54
+17,17-0-1,0,1,2,f(-10),"For integer x, return False exactly when the sum of decimal digits of abs(x) exceeds 7. Otherwise return True.",1,0.5,54
+17,17-0-1,0,1,3,f(-15),"For integer x, return False exactly when the sum of decimal digits of abs(x) exceeds 7. Otherwise return True.",1,0.625,54
+17,17-1-0,1,0,0,f(-2),"For integer x, return True exactly when the sum of decimal digits of abs(x) exceeds 5. Otherwise return False.",0,-0.375,54
+17,17-1-0,1,0,1,f(-5),"For integer x, return True exactly when the sum of decimal digits of abs(x) exceeds 5. Otherwise return False.",0,0.5,54
+17,17-1-0,1,0,2,f(-14),"For integer x, return True exactly when the sum of decimal digits of abs(x) exceeds 5. Otherwise return False.",0,0.5,54
+17,17-1-0,1,0,3,f(-13),"For integer x, return True exactly when the sum of decimal digits of abs(x) exceeds 5. Otherwise return False.",0,0.75,54
+17,17-1-1,1,1,0,f(-2),"For integer x, return False exactly when the sum of decimal digits of abs(x) exceeds 5. Otherwise return True.",1,0.375,54
+17,17-1-1,1,1,1,f(-5),"For integer x, return False exactly when the sum of decimal digits of abs(x) exceeds 5. Otherwise return True.",1,-0.125,54
+17,17-1-1,1,1,2,f(-14),"For integer x, return False exactly when the sum of decimal digits of abs(x) exceeds 5. Otherwise return True.",1,0.5,54
+17,17-1-1,1,1,3,f(-13),"For integer x, return False exactly when the sum of decimal digits of abs(x) exceeds 5. Otherwise return True.",1,0.75,54
+17,17-2-0,2,0,0,f(-19),"For integer x, return True exactly when the sum of decimal digits of abs(x) exceeds -8. Otherwise return False.",1,1.375,54
+17,17-2-0,2,0,1,f(-11),"For integer x, return True exactly when the sum of decimal digits of abs(x) exceeds -8. Otherwise return False.",1,1.0,54
+17,17-2-0,2,0,2,f(-17),"For integer x, return True exactly when the sum of decimal digits of abs(x) exceeds -8. Otherwise return False.",1,1.125,54
+17,17-2-0,2,0,3,f(-12),"For integer x, return True exactly when the sum of decimal digits of abs(x) exceeds -8. Otherwise return False.",1,1.25,54
+17,17-2-1,2,1,0,f(-19),"For integer x, return False exactly when the sum of decimal digits of abs(x) exceeds -8. Otherwise return True.",0,0.875,54
+17,17-2-1,2,1,1,f(-11),"For integer x, return False exactly when the sum of decimal digits of abs(x) exceeds -8. Otherwise return True.",0,0.75,54
+17,17-2-1,2,1,2,f(-17),"For integer x, return False exactly when the sum of decimal digits of abs(x) exceeds -8. Otherwise return True.",0,0.625,54
+17,17-2-1,2,1,3,f(-12),"For integer x, return False exactly when the sum of decimal digits of abs(x) exceeds -8. Otherwise return True.",0,0.875,54
+18,18-0-0,0,0,0,f(-7),"For integer x, return True exactly when x divided by 3 and rounded down is at least 6. Otherwise return False.",0,-0.25,55
+18,18-0-0,0,0,1,f(-18),"For integer x, return True exactly when x divided by 3 and rounded down is at least 6. Otherwise return False.",0,0.75,55
+18,18-0-0,0,0,2,f(18),"For integer x, return True exactly when x divided by 3 and rounded down is at least 6. Otherwise return False.",1,3.0,55
+18,18-0-0,0,0,3,f(-1),"For integer x, return True exactly when x divided by 3 and rounded down is at least 6. Otherwise return False.",0,-1.375,55
+18,18-0-1,0,1,0,f(-7),"For integer x, return False exactly when x divided by 3 and rounded down is at least 6. Otherwise return True.",1,0.875,55
+18,18-0-1,0,1,1,f(-18),"For integer x, return False exactly when x divided by 3 and rounded down is at least 6. Otherwise return True.",1,0.625,55
+18,18-0-1,0,1,2,f(18),"For integer x, return False exactly when x divided by 3 and rounded down is at least 6. Otherwise return True.",0,-0.875,55
+18,18-0-1,0,1,3,f(-1),"For integer x, return False exactly when x divided by 3 and rounded down is at least 6. Otherwise return True.",1,0.5,55
+18,18-1-0,1,0,0,f(-9),"For integer x, return True exactly when x divided by 3 and rounded down is at least -6. Otherwise return False.",1,2.5,55
+18,18-1-0,1,0,1,f(16),"For integer x, return True exactly when x divided by 3 and rounded down is at least -6. Otherwise return False.",1,0.375,55
+18,18-1-0,1,0,2,f(20),"For integer x, return True exactly when x divided by 3 and rounded down is at least -6. Otherwise return False.",1,0.375,55
+18,18-1-0,1,0,3,f(-6),"For integer x, return True exactly when x divided by 3 and rounded down is at least -6. Otherwise return False.",1,3.75,55
+18,18-1-1,1,1,0,f(-9),"For integer x, return False exactly when x divided by 3 and rounded down is at least -6. Otherwise return True.",0,0.75,55
+18,18-1-1,1,1,1,f(16),"For integer x, return False exactly when x divided by 3 and rounded down is at least -6. Otherwise return True.",0,0.625,55
+18,18-1-1,1,1,2,f(20),"For integer x, return False exactly when x divided by 3 and rounded down is at least -6. Otherwise return True.",0,0.875,55
+18,18-1-1,1,1,3,f(-6),"For integer x, return False exactly when x divided by 3 and rounded down is at least -6. Otherwise return True.",0,-0.75,55
+18,18-2-0,2,0,0,f(10),"For integer x, return True exactly when x divided by 3 and rounded down is at least -8. Otherwise return False.",1,0.0,55
+18,18-2-0,2,0,1,f(-19),"For integer x, return True exactly when x divided by 3 and rounded down is at least -8. Otherwise return False.",1,0.625,55
+18,18-2-0,2,0,2,f(-15),"For integer x, return True exactly when x divided by 3 and rounded down is at least -8. Otherwise return False.",1,1.375,55
+18,18-2-0,2,0,3,f(-13),"For integer x, return True exactly when x divided by 3 and rounded down is at least -8. Otherwise return False.",1,1.0,55
+18,18-2-1,2,1,0,f(10),"For integer x, return False exactly when x divided by 3 and rounded down is at least -8. Otherwise return True.",0,0.875,55
+18,18-2-1,2,1,1,f(-19),"For integer x, return False exactly when x divided by 3 and rounded down is at least -8. Otherwise return True.",0,0.625,55
+18,18-2-1,2,1,2,f(-15),"For integer x, return False exactly when x divided by 3 and rounded down is at least -8. Otherwise return True.",0,0.625,55
+18,18-2-1,2,1,3,f(-13),"For integer x, return False exactly when x divided by 3 and rounded down is at least -8. Otherwise return True.",0,0.875,55
+19,19-0-0,0,0,0,f(17),"For integer x, return True exactly when x has the same strictly positive or strictly negative sign as -2. Otherwise return False.",0,0.0,55
+19,19-0-0,0,0,1,f(-1),"For integer x, return True exactly when x has the same strictly positive or strictly negative sign as -2. Otherwise return False.",1,-0.375,55
+19,19-0-0,0,0,2,f(3),"For integer x, return True exactly when x has the same strictly positive or strictly negative sign as -2. Otherwise return False.",0,-0.125,55
+19,19-0-0,0,0,3,f(-9),"For integer x, return True exactly when x has the same strictly positive or strictly negative sign as -2. Otherwise return False.",1,0.0,55
+19,19-0-1,0,1,0,f(17),"For integer x, return False exactly when x has the same strictly positive or strictly negative sign as -2. Otherwise return True.",1,0.5,55
+19,19-0-1,0,1,1,f(-1),"For integer x, return False exactly when x has the same strictly positive or strictly negative sign as -2. Otherwise return True.",0,-0.5,55
+19,19-0-1,0,1,2,f(3),"For integer x, return False exactly when x has the same strictly positive or strictly negative sign as -2. Otherwise return True.",1,0.75,55
+19,19-0-1,0,1,3,f(-9),"For integer x, return False exactly when x has the same strictly positive or strictly negative sign as -2. Otherwise return True.",0,-0.25,55
+19,19-1-0,1,0,0,f(-6),"For integer x, return True exactly when x has the same strictly positive or strictly negative sign as 5. Otherwise return False.",0,-0.25,55
+19,19-1-0,1,0,1,f(-10),"For integer x, return True exactly when x has the same strictly positive or strictly negative sign as 5. Otherwise return False.",0,-0.25,55
+19,19-1-0,1,0,2,f(0),"For integer x, return True exactly when x has the same strictly positive or strictly negative sign as 5. Otherwise return False.",0,-3.125,55
+19,19-1-0,1,0,3,f(2),"For integer x, return True exactly when x has the same strictly positive or strictly negative sign as 5. Otherwise return False.",1,-1.0,55
+19,19-1-1,1,1,0,f(-6),"For integer x, return False exactly when x has the same strictly positive or strictly negative sign as 5. Otherwise return True.",1,-0.25,55
+19,19-1-1,1,1,1,f(-10),"For integer x, return False exactly when x has the same strictly positive or strictly negative sign as 5. Otherwise return True.",1,-0.25,55
+19,19-1-1,1,1,2,f(0),"For integer x, return False exactly when x has the same strictly positive or strictly negative sign as 5. Otherwise return True.",1,0.25,55
+19,19-1-1,1,1,3,f(2),"For integer x, return False exactly when x has the same strictly positive or strictly negative sign as 5. Otherwise return True.",0,1.0,55
+19,19-2-0,2,0,0,f(-7),"For integer x, return True exactly when x has the same strictly positive or strictly negative sign as -4. Otherwise return False.",1,0.0,55
+19,19-2-0,2,0,1,f(18),"For integer x, return True exactly when x has the same strictly positive or strictly negative sign as -4. Otherwise return False.",0,-0.125,55
+19,19-2-0,2,0,2,f(-19),"For integer x, return True exactly when x has the same strictly positive or strictly negative sign as -4. Otherwise return False.",1,0.125,55
+19,19-2-0,2,0,3,f(-12),"For integer x, return True exactly when x has the same strictly positive or strictly negative sign as -4. Otherwise return False.",1,0.0,55
+19,19-2-1,2,1,0,f(-7),"For integer x, return False exactly when x has the same strictly positive or strictly negative sign as -4. Otherwise return True.",0,-0.125,55
+19,19-2-1,2,1,1,f(18),"For integer x, return False exactly when x has the same strictly positive or strictly negative sign as -4. Otherwise return True.",1,0.25,55
+19,19-2-1,2,1,2,f(-19),"For integer x, return False exactly when x has the same strictly positive or strictly negative sign as -4. Otherwise return True.",0,-0.25,55
+19,19-2-1,2,1,3,f(-12),"For integer x, return False exactly when x has the same strictly positive or strictly negative sign as -4. Otherwise return True.",0,-0.25,55
+20,20-0-0,0,0,0,f(19),"For integer x, return True exactly when x is a multiple of 4 or equals -5. Otherwise return False.",0,-5.875,53
+20,20-0-0,0,0,1,f(2),"For integer x, return True exactly when x is a multiple of 4 or equals -5. Otherwise return False.",0,4.125,53
+20,20-0-0,0,0,2,f(-13),"For integer x, return True exactly when x is a multiple of 4 or equals -5. Otherwise return False.",0,-1.5,53
+20,20-0-0,0,0,3,f(7),"For integer x, return True exactly when x is a multiple of 4 or equals -5. Otherwise return False.",0,-6.125,53
+20,20-0-1,0,1,0,f(19),"For integer x, return False exactly when x is a multiple of 4 or equals -5. Otherwise return True.",1,5.25,53
+20,20-0-1,0,1,1,f(2),"For integer x, return False exactly when x is a multiple of 4 or equals -5. Otherwise return True.",1,-2.25,53
+20,20-0-1,0,1,2,f(-13),"For integer x, return False exactly when x is a multiple of 4 or equals -5. Otherwise return True.",1,1.25,53
+20,20-0-1,0,1,3,f(7),"For integer x, return False exactly when x is a multiple of 4 or equals -5. Otherwise return True.",1,5.375,53
+20,20-1-0,1,0,0,f(-19),"For integer x, return True exactly when x is a multiple of 4 or equals 6. Otherwise return False.",0,-2.75,53
+20,20-1-0,1,0,1,f(-1),"For integer x, return True exactly when x is a multiple of 4 or equals 6. Otherwise return False.",0,-6.5,53
+20,20-1-0,1,0,2,f(13),"For integer x, return True exactly when x is a multiple of 4 or equals 6. Otherwise return False.",0,-8.0,53
+20,20-1-0,1,0,3,f(15),"For integer x, return True exactly when x is a multiple of 4 or equals 6. Otherwise return False.",0,-6.0,53
+20,20-1-1,1,1,0,f(-19),"For integer x, return False exactly when x is a multiple of 4 or equals 6. Otherwise return True.",1,2.75,53
+20,20-1-1,1,1,1,f(-1),"For integer x, return False exactly when x is a multiple of 4 or equals 6. Otherwise return True.",1,2.5,53
+20,20-1-1,1,1,2,f(13),"For integer x, return False exactly when x is a multiple of 4 or equals 6. Otherwise return True.",1,5.375,53
+20,20-1-1,1,1,3,f(15),"For integer x, return False exactly when x is a multiple of 4 or equals 6. Otherwise return True.",1,4.5,53
+20,20-2-0,2,0,0,f(-19),"For integer x, return True exactly when x is a multiple of 4 or equals -8. Otherwise return False.",0,-2.375,53
+20,20-2-0,2,0,1,f(-5),"For integer x, return True exactly when x is a multiple of 4 or equals -8. Otherwise return False.",0,-2.75,53
+20,20-2-0,2,0,2,f(-18),"For integer x, return True exactly when x is a multiple of 4 or equals -8. Otherwise return False.",0,-1.25,53
+20,20-2-0,2,0,3,f(9),"For integer x, return True exactly when x is a multiple of 4 or equals -8. Otherwise return False.",0,-6.5,53
+20,20-2-1,2,1,0,f(-19),"For integer x, return False exactly when x is a multiple of 4 or equals -8. Otherwise return True.",1,1.75,53
+20,20-2-1,2,1,1,f(-5),"For integer x, return False exactly when x is a multiple of 4 or equals -8. Otherwise return True.",1,1.625,53
+20,20-2-1,2,1,2,f(-18),"For integer x, return False exactly when x is a multiple of 4 or equals -8. Otherwise return True.",1,0.5,53
+20,20-2-1,2,1,3,f(9),"For integer x, return False exactly when x is a multiple of 4 or equals -8. Otherwise return True.",1,4.875,53
+21,21-0-0,0,0,0,f(-2),"For integer x, return True exactly when x is in the set containing 7, 15, zero and one. Otherwise return False.",0,-5.625,57
+21,21-0-0,0,0,1,f(-12),"For integer x, return True exactly when x is in the set containing 7, 15, zero and one. Otherwise return False.",0,-4.0,57
+21,21-0-0,0,0,2,f(10),"For integer x, return True exactly when x is in the set containing 7, 15, zero and one. Otherwise return False.",0,-6.5,57
+21,21-0-0,0,0,3,f(2),"For integer x, return True exactly when x is in the set containing 7, 15, zero and one. Otherwise return False.",0,-5.0,57
+21,21-0-1,0,1,0,f(-2),"For integer x, return False exactly when x is in the set containing 7, 15, zero and one. Otherwise return True.",1,1.625,57
+21,21-0-1,0,1,1,f(-12),"For integer x, return False exactly when x is in the set containing 7, 15, zero and one. Otherwise return True.",1,1.625,57
+21,21-0-1,0,1,2,f(10),"For integer x, return False exactly when x is in the set containing 7, 15, zero and one. Otherwise return True.",1,4.25,57
+21,21-0-1,0,1,3,f(2),"For integer x, return False exactly when x is in the set containing 7, 15, zero and one. Otherwise return True.",1,3.0,57
+21,21-1-0,1,0,0,f(-15),"For integer x, return True exactly when x is in the set containing 9, 18, zero and one. Otherwise return False.",0,-3.0,57
+21,21-1-0,1,0,1,f(10),"For integer x, return True exactly when x is in the set containing 9, 18, zero and one. Otherwise return False.",0,-6.875,57
+21,21-1-0,1,0,2,f(11),"For integer x, return True exactly when x is in the set containing 9, 18, zero and one. Otherwise return False.",0,-5.875,57
+21,21-1-0,1,0,3,f(0),"For integer x, return True exactly when x is in the set containing 9, 18, zero and one. Otherwise return False.",1,5.75,57
+21,21-1-1,1,1,0,f(-15),"For integer x, return False exactly when x is in the set containing 9, 18, zero and one. Otherwise return True.",1,1.625,57
+21,21-1-1,1,1,1,f(10),"For integer x, return False exactly when x is in the set containing 9, 18, zero and one. Otherwise return True.",1,5.0,57
+21,21-1-1,1,1,2,f(11),"For integer x, return False exactly when x is in the set containing 9, 18, zero and one. Otherwise return True.",1,4.0,57
+21,21-1-1,1,1,3,f(0),"For integer x, return False exactly when x is in the set containing 9, 18, zero and one. Otherwise return True.",0,-3.25,57
+21,21-2-0,2,0,0,f(-2),"For integer x, return True exactly when x is in the set containing 9, 13, zero and one. Otherwise return False.",0,-5.0,57
+21,21-2-0,2,0,1,f(-5),"For integer x, return True exactly when x is in the set containing 9, 13, zero and one. Otherwise return False.",0,-6.0,57
+21,21-2-0,2,0,2,f(5),"For integer x, return True exactly when x is in the set containing 9, 13, zero and one. Otherwise return False.",0,-6.0,57
+21,21-2-0,2,0,3,f(-1),"For integer x, return True exactly when x is in the set containing 9, 13, zero and one. Otherwise return False.",0,-6.5,57
+21,21-2-1,2,1,0,f(-2),"For integer x, return False exactly when x is in the set containing 9, 13, zero and one. Otherwise return True.",1,1.5,57
+21,21-2-1,2,1,1,f(-5),"For integer x, return False exactly when x is in the set containing 9, 13, zero and one. Otherwise return True.",1,1.875,57
+21,21-2-1,2,1,2,f(5),"For integer x, return False exactly when x is in the set containing 9, 13, zero and one. Otherwise return True.",1,4.75,57
+21,21-2-1,2,1,3,f(-1),"For integer x, return False exactly when x is in the set containing 9, 13, zero and one. Otherwise return True.",1,1.75,57
+22,22-0-0,0,0,0,f(13),"For integer x, return True exactly when twice x plus -7 is greater than 14. Otherwise return False.",1,0.25,52
+22,22-0-0,0,0,1,f(-9),"For integer x, return True exactly when twice x plus -7 is greater than 14. Otherwise return False.",0,0.875,52
+22,22-0-0,0,0,2,f(8),"For integer x, return True exactly when twice x plus -7 is greater than 14. Otherwise return False.",0,1.125,52
+22,22-0-0,0,0,3,f(-6),"For integer x, return True exactly when twice x plus -7 is greater than 14. Otherwise return False.",0,0.625,52
+22,22-0-1,0,1,0,f(13),"For integer x, return False exactly when twice x plus -7 is greater than 14. Otherwise return True.",0,-0.75,52
+22,22-0-1,0,1,1,f(-9),"For integer x, return False exactly when twice x plus -7 is greater than 14. Otherwise return True.",1,-0.125,52
+22,22-0-1,0,1,2,f(8),"For integer x, return False exactly when twice x plus -7 is greater than 14. Otherwise return True.",1,-0.75,52
+22,22-0-1,0,1,3,f(-6),"For integer x, return False exactly when twice x plus -7 is greater than 14. Otherwise return True.",1,0.0,52
+22,22-1-0,1,0,0,f(19),"For integer x, return True exactly when twice x plus -2 is greater than 15. Otherwise return False.",1,0.875,52
+22,22-1-0,1,0,1,f(10),"For integer x, return True exactly when twice x plus -2 is greater than 15. Otherwise return False.",1,0.0,52
+22,22-1-0,1,0,2,f(-19),"For integer x, return True exactly when twice x plus -2 is greater than 15. Otherwise return False.",0,0.625,52
+22,22-1-0,1,0,3,f(18),"For integer x, return True exactly when twice x plus -2 is greater than 15. Otherwise return False.",1,1.125,52
+22,22-1-1,1,1,0,f(19),"For integer x, return False exactly when twice x plus -2 is greater than 15. Otherwise return True.",0,-2.375,52
+22,22-1-1,1,1,1,f(10),"For integer x, return False exactly when twice x plus -2 is greater than 15. Otherwise return True.",0,-0.5,52
+22,22-1-1,1,1,2,f(-19),"For integer x, return False exactly when twice x plus -2 is greater than 15. Otherwise return True.",1,-0.5,52
+22,22-1-1,1,1,3,f(18),"For integer x, return False exactly when twice x plus -2 is greater than 15. Otherwise return True.",0,-3.0,52
+22,22-2-0,2,0,0,f(19),"For integer x, return True exactly when twice x plus 7 is greater than 13. Otherwise return False.",1,1.375,52
+22,22-2-0,2,0,1,f(-17),"For integer x, return True exactly when twice x plus 7 is greater than 13. Otherwise return False.",0,0.625,52
+22,22-2-0,2,0,2,f(-16),"For integer x, return True exactly when twice x plus 7 is greater than 13. Otherwise return False.",0,0.875,52
+22,22-2-0,2,0,3,f(2),"For integer x, return True exactly when twice x plus 7 is greater than 13. Otherwise return False.",0,0.5,52
+22,22-2-1,2,1,0,f(19),"For integer x, return False exactly when twice x plus 7 is greater than 13. Otherwise return True.",0,-1.5,52
+22,22-2-1,2,1,1,f(-17),"For integer x, return False exactly when twice x plus 7 is greater than 13. Otherwise return True.",1,0.25,52
+22,22-2-1,2,1,2,f(-16),"For integer x, return False exactly when twice x plus 7 is greater than 13. Otherwise return True.",1,0.625,52
+22,22-2-1,2,1,3,f(2),"For integer x, return False exactly when twice x plus 7 is greater than 13. Otherwise return True.",1,-1.25,52
+23,23-0-0,0,0,0,f(1),"For integer x, return True exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return False.",0,-1.0,57
+23,23-0-0,0,0,1,f(7),"For integer x, return True exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return False.",0,1.25,57
+23,23-0-0,0,0,2,f(-5),"For integer x, return True exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return False.",0,-0.25,57
+23,23-0-0,0,0,3,f(-10),"For integer x, return True exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return False.",0,-0.625,57
+23,23-0-1,0,1,0,f(1),"For integer x, return False exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return True.",1,1.0,57
+23,23-0-1,0,1,1,f(7),"For integer x, return False exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return True.",1,-0.125,57
+23,23-0-1,0,1,2,f(-5),"For integer x, return False exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return True.",1,0.625,57
+23,23-0-1,0,1,3,f(-10),"For integer x, return False exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return True.",1,1.125,57
+23,23-1-0,1,0,0,f(-12),"For integer x, return True exactly when x modulo 5 using Python semantics is greater than 13 modulo 5. Otherwise return False.",0,0.375,57
+23,23-1-0,1,0,1,f(6),"For integer x, return True exactly when x modulo 5 using Python semantics is greater than 13 modulo 5. Otherwise return False.",0,0.875,57
+23,23-1-0,1,0,2,f(-11),"For integer x, return True exactly when x modulo 5 using Python semantics is greater than 13 modulo 5. Otherwise return False.",1,0.375,57
+23,23-1-0,1,0,3,f(-5),"For integer x, return True exactly when x modulo 5 using Python semantics is greater than 13 modulo 5. Otherwise return False.",0,-0.375,57
+23,23-1-1,1,1,0,f(-12),"For integer x, return False exactly when x modulo 5 using Python semantics is greater than 13 modulo 5. Otherwise return True.",1,1.125,57
+23,23-1-1,1,1,1,f(6),"For integer x, return False exactly when x modulo 5 using Python semantics is greater than 13 modulo 5. Otherwise return True.",1,0.0,57
+23,23-1-1,1,1,2,f(-11),"For integer x, return False exactly when x modulo 5 using Python semantics is greater than 13 modulo 5. Otherwise return True.",0,1.25,57
+23,23-1-1,1,1,3,f(-5),"For integer x, return False exactly when x modulo 5 using Python semantics is greater than 13 modulo 5. Otherwise return True.",1,0.5,57
+23,23-2-0,2,0,0,f(16),"For integer x, return True exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return False.",0,1.5,57
+23,23-2-0,2,0,1,f(5),"For integer x, return True exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return False.",0,-0.25,57
+23,23-2-0,2,0,2,f(6),"For integer x, return True exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return False.",0,1.375,57
+23,23-2-0,2,0,3,f(11),"For integer x, return True exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return False.",0,1.25,57
+23,23-2-1,2,1,0,f(16),"For integer x, return False exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return True.",1,0.0,57
+23,23-2-1,2,1,1,f(5),"For integer x, return False exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return True.",1,-0.375,57
+23,23-2-1,2,1,2,f(6),"For integer x, return False exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return True.",1,0.125,57
+23,23-2-1,2,1,3,f(11),"For integer x, return False exactly when x modulo 5 using Python semantics is greater than 14 modulo 5. Otherwise return True.",1,-0.125,57
