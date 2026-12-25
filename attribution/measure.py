@@ -13,8 +13,6 @@ from crossover.score import CPU, Qwen, batch, template
 
 @torch.inference_mode()
 def run(model, panel="program"):
-    assert panel in ("program", "schema")
-    name = ("schema_" if panel == "schema" else "") + model
     assert model in MODELS and panel in ("program", "schema", "normal", "inverse")
     polarity = panel in ("normal", "inverse")
     name = panel if polarity else ("schema_" if panel == "schema" else "") + model
