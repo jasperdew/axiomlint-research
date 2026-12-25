@@ -72,3 +72,22 @@ class Schedule(unittest.TestCase):
             pairs.update(zip(g.policy, g.policy[1:]))
         self.assertEqual(len(pairs), 12)
         self.assertEqual(set(pairs.values()), {8})
+
+
+class Audit(unittest.TestCase):
+    def test_exact_coverage(self):
+        from fractions import Fraction
+        from followup.safety import upper, probability
+
+        for n in range(1, 16):
+            for m in range(n + 1):
+                bounds = [upper(n, m, x) for x in range(m + 1)]
+                for total in range(n + 1):
+                    miss = sum(
+                        probability(n, total, m, x)
+                        for x, u in enumerate(bounds)
+                        if total - x > u
+                    )
+                    self.assertLessEqual(miss, Fraction(1, 20))
+        self.assertEqual(upper(100, 0, 0), 100)
+        self.assertEqual(upper(100, 100, 10), 0)
