@@ -16,6 +16,7 @@ A separate [decision record](DECISION.md) states the result and which follow-on 
 4. Measurement first scores 512 calls per author. Separate contexts produce 128 operator choices, 512 self-reviews and 512 help requests per author. All choices use deterministic single-token completions. Python actually executes both possible pathways on each call after prediction. Deployment counts are simulated by replaying the chosen policy. The always-executed arm reuses the same operator choice across four calls. The correct-binding arm uses the operator supplied in the task definition. A second implementation recomputes labels from the list with explicit loops. This checks execution against the task definition, without providing an independent human interpretation of its wording.
 5. [Transfer design](transfer/LOCK.md), [reproduction guide](transfer/README.md) and [full decision](transfer/decision_2.json). The first 192 suites justified the final 288. The final analysis pools both batches. A [conditional challenge](transfer/CHALLENGE.md) was specified after seeing the first batch and before opening the second batch. Its script is locked against execution if the transfer gate fails.
 6. The answer control passed, triggering a [separate release experiment](releases/README.md) with 47 public projects. It holds the inputs fixed under opposite rules. See the [design](releases/LOCK.md) and [decision](releases/decision.json).
+7. The release interaction passed. The [terminal test](history/README.md) uses upload dates from 48 disjoint projects and substitutes either the rule or the model that selected the case. Its [locked stopping decision](history/LOCK.md) ends data collection regardless of the result.
 
 ## Demonstration with one real Python call
 
@@ -37,6 +38,8 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt packaging==26.4
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m delegation.audit_runs
+python -m delegation.history.invariance
+python -m delegation.figure
 python -m delegation.tasks
 git diff --exit-code -- delegation/tasks.json
 python -m delegation.screen
@@ -50,7 +53,7 @@ python -m unittest discover -s tests
 
 For an offline check of the entire study in a disposable directory, run `python -m delegation.replay` from the repository root with the numerical environment activated. This leaves tracked files untouched. Add `--sources` to rebuild the transfer stimuli from the two cached source archives. See the [transfer instructions](transfer/README.md) for downloads.
 
-The audit command sums recorded prompt and token counts across runs and checks the repeated first batches. Timing excludes model loading and overlaps between workers. The optional Git comparison checks seven CSVs at relative and absolute tolerances of 1e-8. The verifier separately enumerates tied selections, random choices and net results and checks cost totals in all 40 author-policy combinations. Compile the PDF with `tectonic paper/delegation.tex`. Initial TeX package downloads can require internet access.
+The figure command regenerates the appendix plot after all staged comparisons are available. The audit command sums recorded prompt and token counts across runs and checks the repeated first batches. Timing excludes model loading and overlaps between workers. The optional Git comparison checks seven CSVs at relative and absolute tolerances of 1e-8. The verifier separately enumerates tied selections, random choices and net results and checks cost totals in all 40 author-policy combinations. Compile the PDF with `tectonic paper/delegation.tex`. Initial TeX package downloads can require internet access.
 
 ## Repeat from model weights
 

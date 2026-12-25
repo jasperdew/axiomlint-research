@@ -41,3 +41,14 @@ A separate search on test assertions, execution feedback and test oracle reliabi
 ## Narrow contribution worth testing
 
 The broad idea that uncertainty can trigger external computation is well established. The testable question here is whether targeting still adds value after holding the number of calls per function fixed and requiring the author to select an executable comparison. We keep inputs and statistics fixed, swap the source of the comparison operator and subtract random routing under each pathway. This reaches a precise conclusion for these contracts even if tools are unreliable. It cannot show that this protocol is historically unique. A small successful pilot would justify transfer work. It could not by itself establish general model self-knowledge or a new training method.
+
+## Author specificity and external observers
+
+The final comparison calls for a separate search on self-prediction, peer prediction and privileged access. These papers delimit claims about the source of the signal.
+
+* [Binder et al., Looking Inward](https://arxiv.org/abs/2410.13787) investigate learning to predict a model's own behavior relative to other models. Our authors are frozen and produce answers. We use a controller that reads the scores.
+* [Ashuach et al., Masked by Consensus](https://arxiv.org/abs/2604.12373) compare own and peer hidden-state classifiers for correctness. They find domain-dependent effects on disagreement subsets. Our outcome is the signed value of an intervention, including damage, across all cases. The peer principle is established.
+* [Blandfort and Pawar, Strangers to Themselves](https://arxiv.org/abs/2609.09899) show how behavioral descriptions can generalize across models. A verbal report may contain generic information about prompts.
+* [Ferrara, 21 December 2026](https://arxiv.org/abs/2612.34280) studies first-person reports and external observers for stereotype bias. Our domain, timing and outcome differ. We cannot infer privileged access by showing that an output score predicts mistakes.
+
+These additions were checked during the terminal measurement, after its protocol was fixed. The search did not identify an exact duplicate of our joint execution, rule substitution and peer substitution design. That observation does not establish historical priority.
