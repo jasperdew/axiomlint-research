@@ -144,3 +144,24 @@ class ExactAudit(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             advise("llama", np.ones(8), "0000")
+
+    def test_strict_opposites_with_same_confusion_matrix(self):
+        from attribution.stress import alternatives
+
+        x = np.array([[[-2, -1, -4, -6], [-6, -2, -2, 1]]])
+        c = coefficients(x)
+        a, b = MAPS[[140, 176]]
+        np.testing.assert_array_equal(a, [1, 0, 0, 0, 1, 1, 0, 0])
+        np.testing.assert_array_equal(b, [1, 0, 1, 1, 0, 0, 0, 0])
+        for e in [a, b]:
+            self.assertAlmostEqual(c["signed"][0] @ e, 0.5)
+            self.assertAlmostEqual(c["local"][0] @ e, 0)
+            self.assertTrue(alternatives(x, c, e[None, :])["strict"][0])
+        np.testing.assert_allclose(
+            c["allocation"] @ np.stack([a, b]).T, [[-0.125, 0.375]]
+        )
+        self.assertEqual(advise("llama", x.ravel(), "10?????0")["status"], "check next")
+        self.assertTrue(advise("llama", x.ravel(), "1000???0")["localization_dominant"])
+        self.assertFalse(
+            advise("llama", x.ravel(), "10110000")["localization_dominant"]
+        )
