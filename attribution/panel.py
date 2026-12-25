@@ -61,11 +61,11 @@ def compose(op, a, b):
     return one, two
 
 
-def programs():
-    rng = random.Random(741852)
-    seen = set()
-    calls = set()
-    while len(seen) < 384:
+def programs(seed=741852, n=384, history=None):
+    rng = random.Random(seed)
+    seen, calls = (set(), set()) if history is None else history
+    start = len(seen)
+    while len(seen) < start + n:
         u, v = [
             (rng.randrange(8), rng.randrange(3), rng.randint(-6, 6)) for _ in range(2)
         ]

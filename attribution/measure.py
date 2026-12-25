@@ -15,21 +15,30 @@ from crossover.score import CPU, Qwen, batch, template
 def run(model, panel="program"):
     assert panel in ("program", "schema")
     name = ("schema_" if panel == "schema" else "") + model
-    assert model in MODELS
+    assert model in MODELS and panel in ("program", "schema", "normal", "inverse")
+    polarity = panel in ("normal", "inverse")
+    name = panel if polarity else ("schema_" if panel == "schema" else "") + model
     torch.manual_seed(108)
     engine = (Qwen if model.startswith("q") else CPU)(model)
-    with (
-        CACHE / ("att_inputs.csv" if panel == "program" else "schema_inputs.csv")
-    ).open() as f:
-        data = list(csv.DictReader(f))
+    if polarity:
+        from attribution.polarity import inputs
+
+        data = inputs(panel)
+    else:
+        with (
+            CACHE / ("att_inputs.csv" if panel == "program" else "schema_inputs.csv")
+        ).open() as f:
+            data = list(csv.DictReader(f))
     out = [{"uid": r["uid"]} for r in data]
     stats = {}
-    for condition in ["full", "hidden"]:
+    for condition in ["first", "last"] if polarity else ["full", "hidden"]:
         start = time.monotonic()
         texts = [
             template(
                 model,
-                r["spec"] if condition == "full" else "Returns a Boolean.",
+                r[condition]
+                if polarity
+                else (r["spec"] if condition == "full" else "Returns a Boolean."),
                 r["call"],
             )
             for r in data
