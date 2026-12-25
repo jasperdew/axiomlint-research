@@ -26,6 +26,7 @@ do
   python -m delegation.transfer.verify "$phase"
 done
 python -m delegation.transfer.tables
+python -m delegation.transfer.challenge
 python -m unittest discover -s tests
 ```
 
@@ -56,3 +57,7 @@ do
   grep -q '"decision": "continue"' "delegation/transfer/decision_${phase}.json" || break
 done
 ```
+
+## Conditional answer controls
+
+The [extra control](CHALLENGE.md) was fixed before reading batch two and run only after the original gate passed. The [implementation](challenge.py) trains the sign-only rule on 192 first-batch suites and evaluates it on the other 288. The [contrasts](challenge.csv) use the second batch only, accounting for shared passage through the pooled gate as a limitation. The [panel counts](challenge_panels.csv) and [decision](challenge.json) keep all models, even the near-zero result on the smaller checkpoint. Same is the within-answer component and Between is the residual versus uniform. Their sum recovers the uniform contrast on the same batch. This is a falsification check on selected data, not a second independent replication.
