@@ -6,6 +6,12 @@ This repository measures how well two small code assistants identify mistakes in
 
 [Read the paper](paper/Paper-4-AxiomLint.md) · [PDF](paper/Paper-4-AxiomLint.pdf) · [Methods and sources](METHODS.md) · [Study log](paper/plan.md)
 
+## Research handoff · 25 December 2026
+
+[Start here for the findings, replication instructions and six follow-up experiments](CODEX.md) · [Additional results](research/local_uncertainty.csv)
+
+On Qwen, local uncertainty alone finds 58 and 41 errors at the same budgets. The signed method adds seven and two hits respectively. The HumanEval interval for this gain includes zero. This exploratory comparison was added after the working paper.
+
 ## Try the queue
 
 Run from the repository root with Python 3.12. The demo reads the checked-in scores using only the standard library.
@@ -33,6 +39,7 @@ source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 python3 -m unittest discover -s tests
 python3 reproduce.py
+python3 research/local_uncertainty.py --check
 ```
 
 The analysis runs on CPU and requires no network after installation. It rewrites derived tables in [research](research/) and checks key results. See [METHODS.md](METHODS.md) for the optional model runs and benchmark provenance.
