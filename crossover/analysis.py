@@ -262,8 +262,14 @@ def paired_tables(x, err, risk, model, source):
     )
 
 
+def combined(first, second):
+    return pd.concat(
+        [pd.read_csv(P / name) for name in (first, second)], ignore_index=True
+    )
+
+
 def main():
-    frame = pd.read_csv(P / "frame.csv")
+    frame = combined("frame.csv", "exercism.csv")
     assert frame.groupby(["source", "task"]).size().eq(4).all()
     bankrows = pd.DataFrame(panel())
     bankrows["uid"] = bankrows.task + "-" + bankrows["item"].astype(str)
@@ -282,7 +288,7 @@ def main():
     for model in MODELS:
         bank = checks(bankrows, pd.read_csv(P / f"bank_{model}.csv"))
         bankerr = (bank > 0) != bankrows.gold.to_numpy().reshape(-1, 4)
-        scores = checks(frame, pd.read_csv(P / f"test_{model}.csv"))
+        scores = checks(frame, combined(f"test_{model}.csv", f"supplement_{model}.csv"))
         classifier = fit(features(bank), bankerr.ravel())
         for source in ["controlled", "algorithms", "exercism", "pypi"]:
             mask = frame.source == source

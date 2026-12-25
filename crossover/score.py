@@ -62,7 +62,11 @@ def run(key, split):
             for r in panel()
         ]
     else:
-        with open(".venv/cross_inputs.csv") as f:
+        with open(
+            ".venv/supplement_inputs.csv"
+            if split == "supplement"
+            else ".venv/cross_inputs.csv"
+        ) as f:
             rows = list(csv.DictReader(f))
     out = [{"uid": r["uid"]} for r in rows]
     texts = [template(key, r["spec"], r["call"]) for r in rows]

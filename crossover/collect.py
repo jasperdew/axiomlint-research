@@ -91,7 +91,7 @@ def exercises(archive, counts):
         if not path.endswith("/canonical-data.json") or SKIP.search(path):
             continue
         parent = path.rsplit("/", 1)[0]
-        instructions = parent + "/.docs/instructions.md"
+        instructions = parent + "/instructions.md"
         if instructions not in files:
             continue
         doc = archive.extractfile(files[instructions]).read().decode()
@@ -145,7 +145,9 @@ def main():
     for row in controlled():
         add(**row, locator=str(len(cache) % 4))
     assert len(public) == 768
-    for meta in json.loads((P / "sources.json").read_text()):
+    entries = json.loads((P / "sources.json").read_text())
+    # Parse the repaired Exercism panel last. Preserve membership of the first batch.
+    for meta in sorted(entries, key=lambda x: x["name"] == "exercism"):
         key = meta["name"]
         source = key if key in ("algorithms", "exercism") else "pypi"
         counts = Counter()
@@ -195,9 +197,12 @@ def main():
             )
         )
     assert len(set(r["uid"] for r in public)) == len(public)
-    write(P / "frame.csv", public)
+    split = next(i for i, row in enumerate(public) if row["source"] == "exercism")
+    write(P / "frame.csv", public[:split])
+    write(P / "exercism.csv", public[split:])
+    write(CACHE.parent / "supplement_inputs.csv", cache[split:])
     write(P / "coverage.csv", manifest)
-    write(CACHE.parent / "cross_inputs.csv", cache)
+    write(CACHE.parent / "cross_inputs.csv", cache[:split])
     print(Counter(r["source"] for r in public))
 
 
