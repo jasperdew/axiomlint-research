@@ -1,0 +1,68 @@
+{
+  "model": "llama",
+  "threads": 9,
+  "direct": {
+    "seconds": 109.516,
+    "inputs": 512,
+    "tokens": 34330,
+    "labels": [
+      "True",
+      "False"
+    ],
+    "ids": [
+      3082,
+      3641
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "binding": {
+    "seconds": 39.696,
+    "inputs": 128,
+    "tokens": 12096,
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "ids": [
+      362,
+      426,
+      356,
+      423
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "review": {
+    "seconds": 153.818,
+    "inputs": 512,
+    "tokens": 50548,
+    "labels": [
+      "True",
+      "False"
+    ],
+    "ids": [
+      3082,
+      3641
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "request": {
+    "seconds": 82.508,
+    "inputs": 512,
+    "tokens": 43546,
+    "labels": [
+      "Yes",
+      "No"
+    ],
+    "ids": [
+      7566,
+      2360
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  }
+}

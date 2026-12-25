@@ -1,0 +1,68 @@
+{
+  "model": "q15",
+  "threads": 9,
+  "direct": {
+    "seconds": 66.364,
+    "inputs": 512,
+    "tokens": 44234,
+    "labels": [
+      "True",
+      "False"
+    ],
+    "ids": [
+      3007,
+      3557
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "binding": {
+    "seconds": 27.684,
+    "inputs": 128,
+    "tokens": 14748,
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "ids": [
+      362,
+      425,
+      356,
+      422
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "review": {
+    "seconds": 107.529,
+    "inputs": 512,
+    "tokens": 60452,
+    "labels": [
+      "True",
+      "False"
+    ],
+    "ids": [
+      3007,
+      3557
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "request": {
+    "seconds": 97.975,
+    "inputs": 512,
+    "tokens": 53450,
+    "labels": [
+      "Yes",
+      "No"
+    ],
+    "ids": [
+      7414,
+      2308
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  }
+}
