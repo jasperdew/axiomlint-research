@@ -24,8 +24,8 @@ python -m disclosure.screen
 python -m disclosure.display
 python -m disclosure.audit compare
 python -m disclosure.evaluate
-python -m disclosure.verify
 python -m disclosure.pairs
+python -m disclosure.verify
 python -m disclosure.tables
 python -m disclosure.demo
 python -m unittest discover -s tests -p test_disclosure.py

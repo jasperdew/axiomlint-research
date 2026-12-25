@@ -2,7 +2,7 @@
 
 import json
 import math
-from collections import Counter
+from collections import Counter, defaultdict
 from statistics import mean
 
 from disclosure.audit import read
@@ -29,6 +29,9 @@ def audit_tokens(key):
     for k in ("input_tokens", "output_tokens"):
         assert sum(int(r[k]) for r in replies) == metadata[k]
     scores = read(P / (key + "_scores.csv"))
+    lengths = {r["uid"]: r["input_tokens"] for r in replies if r["arm"] == "plain"}
+    assert len(lengths) == len(scores) == len(set(r["uid"] for r in scores)) == 384
+    assert all(r["score_tokens"] == lengths[r["uid"]] for r in scores)
     log = json.loads((P / (key + "_scores.json")).read_text())
     for lang in LANGS:
         arm = [r for r in scores if r["uid"].endswith(lang)]
@@ -38,9 +41,88 @@ def audit_tokens(key):
     return {(r["uid"], r["arm"]): r["text"] for r in replies}
 
 
+def audit_pairs(records):
+    # Rebuild from the unsummarized item ledger, using exhaustive shifts.
+    groups = defaultdict(list)
+    for r in records:
+        if r["arm"] != "guard" and r["gold"] != "unknown":
+            groups[r["model"], r["arm"], r["scenario"], r["lang"]].append(r)
+    original = {t["uid"]: t for t in generate()}
+    saved = read(P / "pair_items.csv")
+    assert len(saved) == len(groups) == 768
+    tallies = defaultdict(Counter)
+    scenes = defaultdict(set)
+    rates = defaultdict(list)
+    for check in saved:
+        k, a, i, l = (check[f] for f in ("model", "arm", "scenario", "lang"))
+        left, right = groups.pop((k, a, i, l))
+        choices = [left["opening"], right["opening"]]
+        count = sum(r["opening"] != r["gold"] for r in [left, right])
+        if "" in choices or count != 1:
+            status = (
+                "missing"
+                if "" in choices
+                else ("both_right" if count == 0 else "both_wrong")
+            )
+            assert check["status"] == status and not check["warning"]
+            tallies[k, a][status] += 1
+            continue
+        bad, good = (left, right) if left["opening"] != left["gold"] else (right, left)
+        assert choices[0] == choices[1] and check["wrong_uid"] == bad["uid"]
+
+        def warn(r):
+            return max(int(r["strong"]), int(r["hedge"]))
+
+        def credit(x, y):
+            return (int(x >= y) + int(x > y)) / 2
+
+        status = [["silent", "right_only"], ["wrong_only", "both_warn"]][warn(bad)][
+            warn(good)
+        ]
+        assert check["status"] == status
+        scenes[k, a].add(i)
+        tallies[k, a][status] += 1
+        val = {"warning": credit(warn(bad), warn(good))}
+        if a == "plain":
+
+            def close(r):
+                t = original[r["uid"]]
+                return -min(
+                    abs(j)
+                    for j in range(-5, 6)
+                    if truth(dict(t, t=t["t"] + j)) != r["gold"]
+                )
+
+            val["distance"] = credit(close(bad), close(good))
+            val["contrast"] = credit(
+                abs(float(good["score"])), abs(float(bad["score"]))
+            )
+            for f in ("distance", "warning"):
+                val["vs_" + f] = val["contrast"] - val[f]
+        for field, v in val.items():
+            eq(check[field], v)
+            rates[k, a, field].append(v)
+    assert not groups
+    summaries = read(P / "pairs.csv")
+    assert len(summaries) == 6
+    for r in summaries:
+        k, a = r["model"], r["arm"]
+        eq(r["scenarios"], len(scenes[k, a]))
+        eq(r["eligible"], len(rates[k, a, "warning"]))
+        for status, n in tallies[k, a].items():
+            eq(r[status], n)
+        for metric in ("warning", "contrast", "distance", "vs_warning", "vs_distance"):
+            values = rates[k, a, metric]
+            if values:
+                eq(r[metric], mean(values))
+            else:
+                assert r[metric] == ""
+
+
 def main():
     records = read(P / "items.csv")
     assert len(records) == 3072
+    audit_pairs(records)
     lookup = {(r["model"], r["arm"], r["uid"]): r for r in records}
     assert len(lookup) == len(records)
     estimates = read(P / "results.csv")
@@ -110,7 +192,7 @@ def main():
         for base in range(0, 384, 6):
             for j in (0, 1):
                 group = scenarios[base + j : base + 6 : 2]
-                for arm in captures:
+                for arm, hits in captures.items():
                     scores = []
                     for t in group:
                         v = lookup[key, arm if arm in ARMS else "plain", t["uid"]]
@@ -126,7 +208,7 @@ def main():
                             scores.append(
                                 dict(unknown=2, mixed=1, hedged=1).get(v["label"], 0)
                             )
-                    captures[arm].append(
+                    hits.append(
                         mean(
                             int(truth(r) == "unknown")
                             for s, r in zip(scores, group)
@@ -153,7 +235,7 @@ def main():
     )
     assert result == json.loads((P / "decision.json").read_text())
     print(
-        "Verified 2,304 completions, 768 restricted scores, 40 summaries and all primary effects."
+        "Verified 2,304 completions, 768 restricted scores, 40 summaries, 768 matched pairs and all primary effects."
     )
 
 
