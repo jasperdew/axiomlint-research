@@ -30,6 +30,7 @@ jobs:
           python -m followup.analysis validation
           python -m followup.diagnostics
           python -m followup.robustness
+          python -m followup.challenge
           python -m followup.safety --study
           python -m followup.review.design
           python -m followup.tables
@@ -49,4 +50,5 @@ jobs:
             followup/validation_summary.csv
             followup/prediction.csv
             followup/routing.csv
+            followup/challenge.csv
           retention-days: 1
