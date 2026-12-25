@@ -48,6 +48,11 @@ def run(key):
                 max_new_tokens=48,
                 do_sample=False,
                 use_cache=True,
+                **(
+                    {"cache_implementation": "static", "disable_compile": True}
+                    if key == "llama"
+                    else {}
+                ),
             )[:, m:].tolist()
 
         samples = decode(ids, mask)
@@ -73,6 +78,7 @@ def run(key):
                 model=key,
                 threads=torch.get_num_threads(),
                 batch=size,
+                cache="static" if key == "llama" else "default",
                 first_batch_repeat_differences=repeat,
                 stop_ids=stops,
                 seconds=round(time.monotonic() - start, 2),
