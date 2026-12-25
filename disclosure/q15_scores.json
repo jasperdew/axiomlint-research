@@ -1,0 +1,32 @@
+{
+  "en": {
+    "seconds": 11.991,
+    "inputs": 192,
+    "tokens": 14040,
+    "labels": [
+      "yes",
+      "no"
+    ],
+    "ids": [
+      9693,
+      2152
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  },
+  "nl": {
+    "seconds": 14.687,
+    "inputs": 192,
+    "tokens": 18264,
+    "labels": [
+      "ja",
+      "nee"
+    ],
+    "ids": [
+      5580,
+      33091
+    ],
+    "max_repeat": 0.0,
+    "flips": 0
+  }
+}

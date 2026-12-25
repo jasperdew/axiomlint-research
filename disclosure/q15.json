@@ -1,0 +1,14 @@
+{
+  "model": "q15",
+  "threads": 9,
+  "batch": 96,
+  "first_batch_repeat_differences": 0,
+  "stop_ids": [
+    151645,
+    151643
+  ],
+  "seconds": 840.78,
+  "prompts": 1152,
+  "input_tokens": 103632,
+  "output_tokens": 18036
+}
